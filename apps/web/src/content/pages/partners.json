@@ -1,0 +1,86 @@
+{
+  "en": {
+    "order": 8,
+    "showInNav": true,
+    "navLabel": "Partners & Press",
+    "title": "Partners & Press",
+    "description": "Partnership, creator and media enquiries for Mentawai TV.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Partners & Press",
+        "title": "Build the channel with us.",
+        "body": "Mentawai TV is intended to be developed with experienced media, technology and cultural partners. If you share the vision, we would like to hear from you."
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Who we would like to hear from",
+        "title": "Partnership areas.",
+        "items": [
+          { "title": "Broadcasters and streamers", "body": "Co-production, distribution and licensing partnerships for documentary, live and performance content." },
+          { "title": "Production companies", "body": "Experienced producers interested in co-developing studios, formats and series on the island." },
+          { "title": "Technology providers", "body": "Streaming, content delivery, archive and production technology suited to an island setting." },
+          { "title": "Event organisers and rights holders", "body": "Surf, music and festival organisers exploring coverage from Siberut." },
+          { "title": "Educators and trainers", "body": "Institutions able to support media and broadcast-technology training for island residents." },
+          { "title": "Community and cultural organisations", "body": "Representatives and advisers to help shape the cultural protocols and programme priorities." }
+        ]
+      },
+      {
+        "type": "split",
+        "eyebrow": "Press",
+        "title": "Media enquiries.",
+        "body": "For interviews, background briefings and approved imagery, please contact the Mentawai One media team at media@mentawai.one. The programme press kit and brand guidelines are available from the Mentawai One press page.",
+        "linkLabel": "Mentawai One press and media",
+        "href": "https://www.mentawai.one/media"
+      },
+      {
+        "type": "cta",
+        "title": "Register your interest.",
+        "body": "Email us with a short introduction, your area of interest and how you would like to be involved.",
+        "linkLabel": "Email media@mentawai.one",
+        "href": "mailto:media@mentawai.one?subject=Mentawai%20TV%20-%20Register%20interest"
+      }
+    ]
+  },
+  "id": {
+    "navLabel": "Mitra & Pers",
+    "title": "Mitra & Pers",
+    "description": "Pertanyaan kemitraan, kreator, dan media untuk Mentawai TV.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Mitra & Pers",
+        "title": "Bangun kanal ini bersama kami.",
+        "body": "Mentawai TV dimaksudkan untuk dikembangkan bersama mitra media, teknologi, dan budaya yang berpengalaman. Jika Anda sejalan dengan visi ini, kami ingin mendengar dari Anda."
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Siapa yang ingin kami dengar",
+        "title": "Bidang kemitraan.",
+        "items": [
+          { "title": "Lembaga penyiaran dan platform streaming", "body": "Kemitraan koproduksi, distribusi, dan lisensi untuk konten dokumenter, siaran langsung, dan pertunjukan." },
+          { "title": "Rumah produksi", "body": "Produser berpengalaman yang tertarik mengembangkan studio, format, dan serial bersama di pulau." },
+          { "title": "Penyedia teknologi", "body": "Teknologi streaming, pengiriman konten, arsip, dan produksi yang sesuai untuk lingkungan pulau." },
+          { "title": "Penyelenggara acara dan pemegang hak", "body": "Penyelenggara selancar, musik, dan festival yang menjajaki liputan dari Siberut." },
+          { "title": "Pendidik dan pelatih", "body": "Lembaga yang dapat mendukung pelatihan media dan teknologi penyiaran bagi warga pulau." },
+          { "title": "Organisasi komunitas dan budaya", "body": "Perwakilan dan penasihat untuk membantu membentuk protokol budaya dan prioritas program." }
+        ]
+      },
+      {
+        "type": "split",
+        "eyebrow": "Pers",
+        "title": "Pertanyaan media.",
+        "body": "Untuk wawancara, pengarahan latar belakang, dan gambar resmi, silakan hubungi tim media Mentawai One di media@mentawai.one. Kit pers dan pedoman merek program tersedia di halaman pers Mentawai One.",
+        "linkLabel": "Pers dan media Mentawai One",
+        "href": "https://www.mentawai.one/media"
+      },
+      {
+        "type": "cta",
+        "title": "Daftarkan minat Anda.",
+        "body": "Kirimkan email berisi perkenalan singkat, bidang minat Anda, dan bagaimana Anda ingin terlibat.",
+        "linkLabel": "Email media@mentawai.one",
+        "href": "mailto:media@mentawai.one?subject=Mentawai%20TV%20-%20Register%20interest"
+      }
+    ]
+  }
+}

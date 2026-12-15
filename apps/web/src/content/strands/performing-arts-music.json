@@ -1,0 +1,55 @@
+{
+  "en": {
+    "order": 3,
+    "title": "Performing Arts & Music",
+    "tagline": "Concerts, theatre, comedy and dance from the island's stages.",
+    "status": "Planned",
+    "description": "The planned Mentawai Academy of Performing Arts and the island's music venues are intended to give performers a world-class home. This strand would bring their work to audiences everywhere through recorded specials, livestreamed concerts and festival coverage.\n\nRecorded performances are planned to be made in partnership with the artists, who would share ownership of the work.",
+    "formats": [
+      "Livestreamed concerts",
+      "Recorded specials",
+      "Festival coverage",
+      "Comedy and music podcasts"
+    ],
+    "partners": [
+      "Mentawai Academy of Performing Arts",
+      "Moho @ Mentawai",
+      "Mentawai Fringe"
+    ],
+    "blocks": [
+      {
+        "type": "cta",
+        "title": "Have a story for this strand?",
+        "body": "We would like to hear from creators, communities and partners.",
+        "linkLabel": "Get in touch",
+        "href": "/partners"
+      }
+    ]
+  },
+  "id": {
+    "title": "Seni Pertunjukan & Musik",
+    "tagline": "Konser, teater, komedi, dan tari dari panggung-panggung pulau.",
+    "status": "Direncanakan",
+    "description": "Mentawai Academy of Performing Arts yang direncanakan dan tempat-tempat musik di pulau dimaksudkan untuk menjadi rumah kelas dunia bagi para penampil. Alur ini akan membawa karya mereka ke penonton di mana saja melalui rekaman spesial, konser yang disiarkan langsung, dan liputan festival.\n\nRekaman pertunjukan direncanakan dibuat bersama para seniman, yang akan ikut memiliki karya tersebut.",
+    "formats": [
+      "Konser siaran langsung",
+      "Rekaman spesial",
+      "Liputan festival",
+      "Podcast komedi dan musik"
+    ],
+    "partners": [
+      "Mentawai Academy of Performing Arts",
+      "Moho @ Mentawai",
+      "Mentawai Fringe"
+    ],
+    "blocks": [
+      {
+        "type": "cta",
+        "title": "Punya kisah untuk alur ini?",
+        "body": "Kami ingin mendengar dari kreator, komunitas, dan mitra.",
+        "linkLabel": "Hubungi kami",
+        "href": "/partners"
+      }
+    ]
+  }
+}

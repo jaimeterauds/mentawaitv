@@ -1,0 +1,51 @@
+{
+  "en": {
+    "order": 5,
+    "title": "Food",
+    "tagline": "Island ingredients, Indonesian kitchens and the cooks who bring them together.",
+    "status": "Planned",
+    "description": "Food is planned to be one of the island's great draws. This strand would follow cooks, growers and fishers, the culinary academy's students, and an annual gastronomy festival, with documentary-style films featuring the holders of traditional food knowledge.",
+    "formats": [
+      "Documentary films",
+      "Cooking series",
+      "Festival coverage",
+      "Producer and grower profiles"
+    ],
+    "partners": [
+      "Island culinary academy"
+    ],
+    "blocks": [
+      {
+        "type": "cta",
+        "title": "Have a story for this strand?",
+        "body": "We would like to hear from creators, communities and partners.",
+        "linkLabel": "Get in touch",
+        "href": "/partners"
+      }
+    ]
+  },
+  "id": {
+    "title": "Kuliner",
+    "tagline": "Bahan pangan pulau, dapur Indonesia, dan juru masak yang memadukannya.",
+    "status": "Direncanakan",
+    "description": "Kuliner direncanakan menjadi salah satu daya tarik utama pulau. Alur ini akan mengikuti juru masak, petani, dan nelayan, para siswa akademi kuliner, serta festival gastronomi tahunan, dengan film bergaya dokumenter yang menampilkan para pemegang pengetahuan pangan tradisional.",
+    "formats": [
+      "Film dokumenter",
+      "Serial memasak",
+      "Liputan festival",
+      "Profil produsen dan petani"
+    ],
+    "partners": [
+      "Akademi kuliner pulau"
+    ],
+    "blocks": [
+      {
+        "type": "cta",
+        "title": "Punya kisah untuk alur ini?",
+        "body": "Kami ingin mendengar dari kreator, komunitas, dan mitra.",
+        "linkLabel": "Hubungi kami",
+        "href": "/partners"
+      }
+    ]
+  }
+}

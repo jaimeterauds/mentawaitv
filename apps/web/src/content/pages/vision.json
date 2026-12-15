@@ -1,0 +1,96 @@
+{
+  "en": {
+    "order": 1,
+    "showInNav": true,
+    "navLabel": "Vision",
+    "title": "The Vision",
+    "description": "Why Mentawai One plans a media platform of its own, and what Mentawai TV is intended to achieve.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "The Vision",
+        "title": "A media voice for a place in transition.",
+        "body": "Over the coming decades Siberut is planned to become a model for development that advances with nature and culture. Mentawai TV is intended to document that journey as it happens, openly, and from the island itself."
+      },
+      {
+        "type": "intro",
+        "eyebrow": "Purpose",
+        "title": "Document, celebrate, distribute.",
+        "body": "Mentawai TV is planned as both a content studio and a distribution platform. Its purpose is to record the island's progress, showcase its venues, performers and events, and share authentic stories with audiences in Indonesia and around the world.\n\nOwning the platform matters. It allows the programme to tell its story with care, reduces reliance on outside media, and means that the value created by Mentawai stories, whether rights, revenue or skills, can stay with the island."
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Objectives",
+        "title": "What Mentawai TV is planned to do.",
+        "items": [
+          { "title": "Record the transformation", "body": "Follow the development of Mentawai One from first consultation to opening, including the difficult decisions, in a long-running documentary record." },
+          { "title": "Amplify culture and the arts", "body": "Give Mentawai performers, makers, cooks and storytellers a professional stage and a global audience." },
+          { "title": "Support the island economy", "body": "Promote venues, events and local businesses, and help guide visitors towards a balanced spread of destinations across the island." },
+          { "title": "Build local capability", "body": "Train island residents in production and broadcast technology so the channel is increasingly made by the community it serves." },
+          { "title": "Champion conservation", "body": "Carry the story of Siberut's forests, reefs and wildlife, and the effort to protect them, to the audiences that can help." },
+          { "title": "Become a lasting voice", "body": "Grow over time into a recognised voice on sustainable development from Southeast Asia, with an archive that outlives any single programme." }
+        ]
+      },
+      {
+        "type": "split",
+        "eyebrow": "Principles",
+        "title": "Honest, local, consented.",
+        "body": "Mentawai TV is planned around three principles. Show places as they are, and label concepts as concepts. Put island voices first, on screen and behind the camera. And film nothing of cultural significance without the informed consent of the people it belongs to.\n\nThese principles are set out in more detail in our proposed cultural protocols.",
+        "linkLabel": "Read the cultural protocols",
+        "href": "/cultural-protocols"
+      },
+      {
+        "type": "cta",
+        "title": "See what is planned on screen.",
+        "linkLabel": "Explore programming",
+        "href": "/programming"
+      }
+    ]
+  },
+  "id": {
+    "navLabel": "Visi",
+    "title": "Visi",
+    "description": "Mengapa Mentawai One merencanakan platform media sendiri, dan apa yang ingin dicapai Mentawai TV.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Visi",
+        "title": "Suara media bagi tempat yang sedang berubah.",
+        "body": "Dalam beberapa dekade ke depan, Siberut direncanakan menjadi model pembangunan yang maju bersama alam dan budaya. Mentawai TV dimaksudkan untuk mendokumentasikan perjalanan itu saat terjadi, secara terbuka, dan dari pulau itu sendiri."
+      },
+      {
+        "type": "intro",
+        "eyebrow": "Tujuan",
+        "title": "Mendokumentasikan, merayakan, menyebarkan.",
+        "body": "Mentawai TV direncanakan sebagai studio konten sekaligus platform distribusi. Tujuannya adalah merekam kemajuan pulau, menampilkan tempat, penampil, dan acaranya, serta membagikan kisah otentik kepada penonton di Indonesia dan seluruh dunia.\n\nMemiliki platform sendiri itu penting. Dengan begitu, program dapat menceritakan kisahnya dengan cermat, mengurangi ketergantungan pada media luar, dan memastikan nilai yang tercipta dari kisah Mentawai, baik hak, pendapatan, maupun keterampilan, tetap berada di pulau."
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Sasaran",
+        "title": "Rencana kerja Mentawai TV.",
+        "items": [
+          { "title": "Merekam perubahan", "body": "Mengikuti pembangunan Mentawai One dari konsultasi pertama hingga peresmian, termasuk keputusan-keputusan sulit, dalam catatan dokumenter jangka panjang." },
+          { "title": "Mengangkat budaya dan seni", "body": "Memberi penampil, perajin, juru masak, dan pencerita Mentawai panggung profesional dan penonton global." },
+          { "title": "Mendukung ekonomi pulau", "body": "Mempromosikan tempat, acara, dan usaha lokal, serta membantu mengarahkan pengunjung agar tersebar seimbang di seluruh pulau." },
+          { "title": "Membangun kemampuan lokal", "body": "Melatih warga pulau dalam produksi dan teknologi penyiaran agar kanal ini semakin dibuat oleh komunitas yang dilayaninya." },
+          { "title": "Memperjuangkan konservasi", "body": "Membawa kisah hutan, terumbu karang, dan satwa liar Siberut, serta upaya melindunginya, kepada penonton yang dapat membantu." },
+          { "title": "Menjadi suara yang bertahan", "body": "Tumbuh menjadi suara yang diakui tentang pembangunan berkelanjutan dari Asia Tenggara, dengan arsip yang bertahan melampaui satu program." }
+        ]
+      },
+      {
+        "type": "split",
+        "eyebrow": "Prinsip",
+        "title": "Jujur, lokal, dengan persetujuan.",
+        "body": "Mentawai TV direncanakan berdasarkan tiga prinsip. Tampilkan tempat apa adanya, dan beri label konsep sebagai konsep. Utamakan suara pulau, di depan maupun di belakang kamera. Dan jangan merekam apa pun yang bermakna budaya tanpa persetujuan berdasarkan informasi dari pemiliknya.\n\nPrinsip-prinsip ini dijelaskan lebih rinci dalam protokol budaya yang kami usulkan.",
+        "linkLabel": "Baca protokol budaya",
+        "href": "/cultural-protocols"
+      },
+      {
+        "type": "cta",
+        "title": "Lihat apa yang direncanakan tayang.",
+        "linkLabel": "Jelajahi program",
+        "href": "/programming"
+      }
+    ]
+  }
+}

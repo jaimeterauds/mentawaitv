@@ -1,0 +1,53 @@
+{
+  "en": {
+    "order": 2,
+    "title": "Surf",
+    "tagline": "The waves that put the Mentawais on the map, and the culture growing around them.",
+    "status": "Planned",
+    "description": "The Mentawai Islands are among the most celebrated surf destinations on earth. This strand is planned to cover contests and invitational events, the work of the Mentawai Surf Institute, and the local surfers, guides and boat crews who make the islands what they are.\n\nForecasts, live cams and break guides remain at home on The Ments, the Mentawai One surf resource. Mentawai TV is intended to carry the stories, events and films.",
+    "formats": [
+      "Event livestreams and highlights",
+      "Surf documentaries",
+      "Coaching and safety series",
+      "Local surfer profiles"
+    ],
+    "partners": [
+      "Mentawai Surf Institute",
+      "The Ments"
+    ],
+    "blocks": [
+      {
+        "type": "cta",
+        "title": "Have a story for this strand?",
+        "body": "We would like to hear from creators, communities and partners.",
+        "linkLabel": "Get in touch",
+        "href": "/partners"
+      }
+    ]
+  },
+  "id": {
+    "title": "Selancar",
+    "tagline": "Ombak yang membuat Mentawai dikenal dunia, dan budaya yang tumbuh di sekitarnya.",
+    "status": "Direncanakan",
+    "description": "Kepulauan Mentawai termasuk destinasi selancar paling terkenal di dunia. Alur ini direncanakan untuk meliput kompetisi dan acara undangan, kerja Mentawai Surf Institute, serta peselancar lokal, pemandu, dan awak kapal yang menjadikan kepulauan ini seperti sekarang.\n\nPrakiraan ombak, kamera langsung, dan panduan lokasi selancar tetap berada di The Ments, sumber informasi selancar Mentawai One. Mentawai TV dimaksudkan untuk membawa kisah, acara, dan filmnya.",
+    "formats": [
+      "Siaran langsung dan sorotan acara",
+      "Dokumenter selancar",
+      "Serial pelatihan dan keselamatan",
+      "Profil peselancar lokal"
+    ],
+    "partners": [
+      "Mentawai Surf Institute",
+      "The Ments"
+    ],
+    "blocks": [
+      {
+        "type": "cta",
+        "title": "Punya kisah untuk alur ini?",
+        "body": "Kami ingin mendengar dari kreator, komunitas, dan mitra.",
+        "linkLabel": "Hubungi kami",
+        "href": "/partners"
+      }
+    ]
+  }
+}

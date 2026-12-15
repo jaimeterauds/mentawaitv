@@ -1,0 +1,88 @@
+{
+  "en": {
+    "order": 5,
+    "showInNav": true,
+    "navLabel": "Creators",
+    "title": "Creators",
+    "description": "How Mentawai TV plans to train, incubate and launch island creators, from first workshop to global audience.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Creators",
+        "title": "A home for people who make things.",
+        "body": "Mentawai TV is planned as the final step in a pathway that takes creators from learning their craft on the island to sharing their work with the world."
+      },
+      {
+        "type": "timeline",
+        "eyebrow": "The creator pathway",
+        "title": "Learn, make, launch, export.",
+        "items": [
+          { "label": "01", "title": "Education", "body": "Courses and workshops through the island's academies in performance, music, film, sound and digital production." },
+          { "label": "02", "title": "Incubation", "body": "Access to studios, rehearsal rooms, recording facilities, residencies and small grants to develop new work." },
+          { "label": "03", "title": "Launch", "body": "Showcases at island venues and festivals, with promotion and recorded releases on Mentawai TV." },
+          { "label": "04", "title": "Export", "body": "Support to take Mentawai-made work to international festivals, streaming platforms, galleries and touring circuits." }
+        ]
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Opportunities",
+        "title": "Ways to take part.",
+        "items": [
+          { "title": "Island residents", "body": "Planned training in camera, sound, editing and broadcast operations, with a commitment to growing the share of local hires over time." },
+          { "title": "Visiting filmmakers", "body": "Residencies for documentary makers and artists, working under the cultural protocols and in partnership with local crews." },
+          { "title": "Musicians and performers", "body": "Recorded specials and livestreams made with, and co-owned by, the artists who perform them." },
+          { "title": "Podcasters", "body": "A proposed incubator to develop comedy, music and conversation podcasts with island voices." }
+        ]
+      },
+      {
+        "type": "cta",
+        "title": "Want to create with us?",
+        "body": "Tell us about your work and how you would like to be involved as the channel develops.",
+        "linkLabel": "Register your interest",
+        "href": "/partners"
+      }
+    ]
+  },
+  "id": {
+    "navLabel": "Kreator",
+    "title": "Kreator",
+    "description": "Bagaimana Mentawai TV berencana melatih, menginkubasi, dan meluncurkan kreator pulau, dari lokakarya pertama hingga penonton global.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Kreator",
+        "title": "Rumah bagi para pencipta karya.",
+        "body": "Mentawai TV direncanakan sebagai langkah akhir dalam jalur yang membawa kreator dari belajar keterampilan di pulau hingga membagikan karyanya ke dunia."
+      },
+      {
+        "type": "timeline",
+        "eyebrow": "Jalur kreator",
+        "title": "Belajar, berkarya, meluncurkan, mendunia.",
+        "items": [
+          { "label": "01", "title": "Pendidikan", "body": "Kursus dan lokakarya melalui akademi-akademi pulau dalam bidang pertunjukan, musik, film, suara, dan produksi digital." },
+          { "label": "02", "title": "Inkubasi", "body": "Akses ke studio, ruang latihan, fasilitas rekaman, residensi, dan hibah kecil untuk mengembangkan karya baru." },
+          { "label": "03", "title": "Peluncuran", "body": "Pertunjukan di tempat dan festival pulau, dengan promosi dan rilis rekaman di Mentawai TV." },
+          { "label": "04", "title": "Mendunia", "body": "Dukungan untuk membawa karya buatan Mentawai ke festival internasional, platform streaming, galeri, dan sirkuit tur." }
+        ]
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Peluang",
+        "title": "Cara ikut serta.",
+        "items": [
+          { "title": "Warga pulau", "body": "Rencana pelatihan kamera, suara, penyuntingan, dan operasi penyiaran, dengan komitmen meningkatkan porsi tenaga kerja lokal dari waktu ke waktu." },
+          { "title": "Pembuat film tamu", "body": "Residensi bagi pembuat dokumenter dan seniman, bekerja sesuai protokol budaya dan bermitra dengan kru lokal." },
+          { "title": "Musisi dan penampil", "body": "Rekaman spesial dan siaran langsung yang dibuat bersama, dan dimiliki bersama, oleh para seniman yang tampil." },
+          { "title": "Podcaster", "body": "Inkubator yang diusulkan untuk mengembangkan podcast komedi, musik, dan percakapan dengan suara-suara pulau." }
+        ]
+      },
+      {
+        "type": "cta",
+        "title": "Ingin berkarya bersama kami?",
+        "body": "Ceritakan tentang karya Anda dan bagaimana Anda ingin terlibat seiring kanal ini berkembang.",
+        "linkLabel": "Daftarkan minat Anda",
+        "href": "/partners"
+      }
+    ]
+  }
+}

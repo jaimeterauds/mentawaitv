@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Mentawai TV CMS</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #06090d; color: #f1f5f9; }
+    #admin-fallback[hidden] { display: none; }
+    #admin-fallback { position: fixed; inset: 0; display: grid; place-items: center; padding: 2rem; }
+    .card { width: min(100%, 28rem); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 2rem; background: #0d131a; }
+    .eyebrow { margin: 0 0 .75rem; color: #f26d5b; font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    button { width: 100%; border: 0; border-radius: 999px; padding: .95rem 1.2rem; color: #06090d; background: #f26d5b; font: inherit; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <!-- Same pattern as the Mentawai One CMS: Decap CMS with Netlify Identity + Git Gateway, site hosted on Vercel. -->
+  <div id="admin-fallback" hidden>
+    <div class="card">
+      <p class="eyebrow">Mentawai TV CMS</p>
+      <h1>Open CMS login</h1>
+      <p>The content editor is protected by the Mentawai One Identity service. If the login panel does not load automatically, open it here.</p>
+      <button id="identity-login" type="button">Open CMS Login</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Netlify site that provides Identity and Git Gateway for this repository. Replace once created.
+      var identitySiteUrl = "https://mentawai-tv.netlify.app";
+      var isLocal = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+      if (!isLocal) {
+        try { window.localStorage.setItem("netlifySiteURL", identitySiteUrl); } catch (e) {}
+      }
+      window.__initIdentity = function () {
+        if (isLocal || !window.netlifyIdentity) return;
+        window.netlifyIdentity.init({ APIUrl: identitySiteUrl + "/.netlify/identity" });
+        window.netlifyIdentity.on("login", function () { window.location.href = "/admin/index.html"; });
+      };
+      document.getElementById("identity-login").addEventListener("click", function () {
+        window.netlifyIdentity && window.netlifyIdentity.open("login");
+      });
+      setTimeout(function () {
+        var root = document.getElementById("nc-root");
+        if (!root || !root.querySelector("button, a, input, form")) document.getElementById("admin-fallback").removeAttribute("hidden");
+      }, 8000);
+    })();
+  </script>
+  <script defer src="https://identity.netlify.com/v1/netlify-identity-widget.js" onload="window.__initIdentity && window.__initIdentity()"></script>
+  <script defer src="https://unpkg.com/decap-cms@3.12.2/dist/decap-cms.js"></script>
+</body>
+</html>

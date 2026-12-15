@@ -1,0 +1,51 @@
+{
+  "en": {
+    "order": 6,
+    "title": "Building Mentawai One",
+    "tagline": "The long-running record of an island in transformation.",
+    "status": "In development",
+    "description": "Mentawai One is planned over decades. This strand is intended to document the journey openly, from consultation and design through construction to opening: the people, the decisions, the setbacks and the progress.\n\nIt is planned as the first strand to begin, since the story starts well before the venues open.",
+    "formats": [
+      "Long-form documentary record",
+      "Progress updates",
+      "Design and engineering explainers",
+      "Community voices"
+    ],
+    "partners": [
+      "Mentawai One"
+    ],
+    "blocks": [
+      {
+        "type": "cta",
+        "title": "Have a story for this strand?",
+        "body": "We would like to hear from creators, communities and partners.",
+        "linkLabel": "Get in touch",
+        "href": "/partners"
+      }
+    ]
+  },
+  "id": {
+    "title": "Membangun Mentawai One",
+    "tagline": "Catatan jangka panjang tentang pulau yang sedang berubah.",
+    "status": "Dalam pengembangan",
+    "description": "Mentawai One direncanakan selama beberapa dekade. Alur ini dimaksudkan untuk mendokumentasikan perjalanan itu secara terbuka, dari konsultasi dan desain hingga konstruksi dan pembukaan: orang-orangnya, keputusan, hambatan, dan kemajuannya.\n\nAlur ini direncanakan menjadi yang pertama dimulai, karena kisahnya berawal jauh sebelum tempat-tempatnya dibuka.",
+    "formats": [
+      "Catatan dokumenter panjang",
+      "Pembaruan kemajuan",
+      "Penjelas desain dan rekayasa",
+      "Suara komunitas"
+    ],
+    "partners": [
+      "Mentawai One"
+    ],
+    "blocks": [
+      {
+        "type": "cta",
+        "title": "Punya kisah untuk alur ini?",
+        "body": "Kami ingin mendengar dari kreator, komunitas, dan mitra.",
+        "linkLabel": "Hubungi kami",
+        "href": "/partners"
+      }
+    ]
+  }
+}

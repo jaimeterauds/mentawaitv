@@ -1,0 +1,82 @@
+{
+  "en": {
+    "order": 6,
+    "showInNav": true,
+    "navLabel": "Protocols",
+    "title": "Cultural Protocols",
+    "description": "The proposed principles that will govern how Mentawai TV films, owns and shares cultural content, developed with Mentawai communities.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Cultural Protocols",
+        "title": "Consent comes before the camera.",
+        "body": "Mentawai culture belongs to the people and clans who carry it. These proposed protocols set out how Mentawai TV intends to respect that, and they will be finalised with community representatives before any cultural filming begins."
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Proposed commitments",
+        "title": "How we intend to work.",
+        "items": [
+          { "title": "Free, prior and informed consent", "body": "No filming of people, ceremonies, sacred places or traditional knowledge without consent given freely, in advance, and with a clear understanding of how the material will be used." },
+          { "title": "Community ownership", "body": "Communities retain rights in their cultural material. Mentawai TV seeks a licence to share it, on terms agreed with them, and it can be withdrawn." },
+          { "title": "Fair benefit", "body": "Where cultural content earns revenue, an agreed share is intended to return to the communities and individuals involved." },
+          { "title": "Restricted knowledge", "body": "Some knowledge, places and rituals are not for public audiences. These will be identified with communities and respected without negotiation." },
+          { "title": "Language and attribution", "body": "Contributors are credited by name and clan where they wish, and programmes are planned with Indonesian, English and, where appropriate, Mentawai-language subtitles." },
+          { "title": "Independent oversight", "body": "An advisory group including Mentawai community representatives is proposed to review cultural programming and to hold a right of refusal." }
+        ]
+      },
+      {
+        "type": "intro",
+        "eyebrow": "Honest imagery",
+        "title": "Concepts are labelled as concepts.",
+        "body": "Much of Mentawai One is still planned. Until places are built, Mentawai TV will show them as concepts and say so. We will not present generated scenery as evidence of the site, or invent Indigenous motifs, costumes or rituals for visual effect."
+      },
+      {
+        "type": "cta",
+        "title": "Community representative or cultural adviser?",
+        "body": "We would value your input as these protocols are developed.",
+        "linkLabel": "Get in touch",
+        "href": "/partners"
+      }
+    ]
+  },
+  "id": {
+    "navLabel": "Protokol",
+    "title": "Protokol Budaya",
+    "description": "Prinsip-prinsip yang diusulkan untuk mengatur cara Mentawai TV merekam, memiliki, dan membagikan konten budaya, disusun bersama komunitas Mentawai.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Protokol Budaya",
+        "title": "Persetujuan sebelum kamera.",
+        "body": "Budaya Mentawai milik masyarakat dan suku yang menjaganya. Protokol yang diusulkan ini menjelaskan bagaimana Mentawai TV bermaksud menghormatinya, dan akan difinalisasi bersama perwakilan komunitas sebelum perekaman budaya apa pun dimulai."
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Komitmen yang diusulkan",
+        "title": "Cara kami bermaksud bekerja.",
+        "items": [
+          { "title": "Persetujuan atas dasar informasi di awal tanpa paksaan", "body": "Tidak ada perekaman orang, upacara, tempat sakral, atau pengetahuan tradisional tanpa persetujuan yang diberikan secara bebas, sebelumnya, dan dengan pemahaman jelas tentang penggunaan materi tersebut." },
+          { "title": "Kepemilikan komunitas", "body": "Komunitas tetap memegang hak atas materi budaya mereka. Mentawai TV meminta lisensi untuk membagikannya, dengan syarat yang disepakati bersama, dan lisensi itu dapat ditarik kembali." },
+          { "title": "Manfaat yang adil", "body": "Jika konten budaya menghasilkan pendapatan, bagian yang disepakati dimaksudkan untuk kembali kepada komunitas dan individu yang terlibat." },
+          { "title": "Pengetahuan terbatas", "body": "Sebagian pengetahuan, tempat, dan ritual tidak untuk khalayak umum. Hal ini akan diidentifikasi bersama komunitas dan dihormati tanpa tawar-menawar." },
+          { "title": "Bahasa dan atribusi", "body": "Kontributor dicantumkan nama dan sukunya bila mereka berkenan, dan program direncanakan dengan subtitel bahasa Indonesia, Inggris, serta bahasa Mentawai bila sesuai." },
+          { "title": "Pengawasan independen", "body": "Kelompok penasihat yang melibatkan perwakilan komunitas Mentawai diusulkan untuk meninjau program budaya dan memegang hak menolak." }
+        ]
+      },
+      {
+        "type": "intro",
+        "eyebrow": "Gambar yang jujur",
+        "title": "Konsep diberi label sebagai konsep.",
+        "body": "Sebagian besar Mentawai One masih dalam tahap rencana. Sampai tempat-tempat itu dibangun, Mentawai TV akan menampilkannya sebagai konsep dan menyatakannya. Kami tidak akan menyajikan pemandangan buatan sebagai bukti lokasi, atau menciptakan motif, busana, maupun ritual adat demi efek visual."
+      },
+      {
+        "type": "cta",
+        "title": "Perwakilan komunitas atau penasihat budaya?",
+        "body": "Kami sangat menghargai masukan Anda selama protokol ini disusun.",
+        "linkLabel": "Hubungi kami",
+        "href": "/partners"
+      }
+    ]
+  }
+}

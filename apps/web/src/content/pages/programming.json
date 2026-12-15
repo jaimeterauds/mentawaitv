@@ -1,0 +1,66 @@
+{
+  "en": {
+    "order": 2,
+    "showInNav": true,
+    "navLabel": "Programming",
+    "title": "Programming",
+    "description": "The planned programme strands of Mentawai TV, from Indigenous storytelling and surf to performing arts, conservation and food.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Programming",
+        "title": "What is planned on screen.",
+        "body": "Six programme strands are proposed, each rooted in a part of island life and linked to an institution or venue in the Mentawai One masterplan. Formats range from long-form documentary to livestreams, short films and podcasts."
+      },
+      {
+        "type": "strands",
+        "eyebrow": "Programme strands",
+        "title": "Choose a strand."
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Formats",
+        "title": "Planned formats across the channel.",
+        "items": [
+          { "title": "Documentary series", "body": "Long-form and episodic documentaries on culture, community life, conservation and the building of Mentawai One." },
+          { "title": "Livestreams", "body": "Planned live coverage of concerts, festivals, surf events and selected performances from island venues." },
+          { "title": "Recorded performances", "body": "Professionally filmed productions, made and owned in partnership with the artists who create them." },
+          { "title": "Short films and explainers", "body": "Short, shareable pieces for social channels, schools and visitors planning a trip." },
+          { "title": "Podcasts", "body": "A proposed podcast incubator for comedy, music and conversation, produced on the island." },
+          { "title": "Educational programming", "body": "Content made with the island's academies for learners in Indonesia and beyond." }
+        ]
+      }
+    ]
+  },
+  "id": {
+    "navLabel": "Program",
+    "title": "Program",
+    "description": "Alur program Mentawai TV yang direncanakan, dari penceritaan adat dan selancar hingga seni pertunjukan, konservasi, dan kuliner.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Program",
+        "title": "Apa yang direncanakan tayang.",
+        "body": "Enam alur program diusulkan, masing-masing berakar pada satu sisi kehidupan pulau dan terhubung dengan lembaga atau tempat dalam rencana induk Mentawai One. Formatnya mulai dari dokumenter panjang hingga siaran langsung, film pendek, dan podcast."
+      },
+      {
+        "type": "strands",
+        "eyebrow": "Alur program",
+        "title": "Pilih alur."
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Format",
+        "title": "Format yang direncanakan di seluruh kanal.",
+        "items": [
+          { "title": "Serial dokumenter", "body": "Dokumenter panjang dan berseri tentang budaya, kehidupan komunitas, konservasi, dan pembangunan Mentawai One." },
+          { "title": "Siaran langsung", "body": "Rencana liputan langsung konser, festival, acara selancar, dan pertunjukan pilihan dari tempat-tempat di pulau." },
+          { "title": "Rekaman pertunjukan", "body": "Produksi yang direkam secara profesional, dibuat dan dimiliki bersama para seniman yang menciptakannya." },
+          { "title": "Film pendek dan penjelas", "body": "Karya singkat yang mudah dibagikan untuk media sosial, sekolah, dan pengunjung yang merencanakan perjalanan." },
+          { "title": "Podcast", "body": "Inkubator podcast yang diusulkan untuk komedi, musik, dan percakapan, diproduksi di pulau." },
+          { "title": "Program edukasi", "body": "Konten yang dibuat bersama akademi-akademi pulau untuk pelajar di Indonesia dan sekitarnya." }
+        ]
+      }
+    ]
+  }
+}

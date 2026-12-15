@@ -1,0 +1,55 @@
+{
+  "en": {
+    "order": 1,
+    "title": "Indigenous Stories",
+    "tagline": "Mentawai life, knowledge and craft, told by the people who hold them.",
+    "status": "Planned",
+    "description": "Mentawai culture is one of the oldest living traditions in Indonesia. This strand is planned to share it on its own terms: documentary portraits, oral histories, craft and music, made with clans and communities under the cultural protocols.\n\nEvery programme in this strand is intended to be developed with community advisers, with contributors credited and sharing in any benefit the work creates.",
+    "formats": [
+      "Documentary portraits",
+      "Oral history series",
+      "Craft and making films",
+      "Language and music recordings"
+    ],
+    "partners": [
+      "Mentawai community representatives",
+      "Mentawai Conservation",
+      "Island academies"
+    ],
+    "blocks": [
+      {
+        "type": "cta",
+        "title": "Have a story for this strand?",
+        "body": "We would like to hear from creators, communities and partners.",
+        "linkLabel": "Get in touch",
+        "href": "/partners"
+      }
+    ]
+  },
+  "id": {
+    "title": "Kisah Adat",
+    "tagline": "Kehidupan, pengetahuan, dan kerajinan Mentawai, diceritakan oleh mereka yang menjaganya.",
+    "status": "Direncanakan",
+    "description": "Budaya Mentawai adalah salah satu tradisi hidup tertua di Indonesia. Alur ini direncanakan untuk membagikannya menurut cara mereka sendiri: potret dokumenter, sejarah lisan, kerajinan, dan musik, dibuat bersama suku dan komunitas sesuai protokol budaya.\n\nSetiap program dalam alur ini dimaksudkan untuk dikembangkan bersama penasihat komunitas, dengan kontributor yang dicantumkan namanya dan ikut menikmati manfaat dari karya tersebut.",
+    "formats": [
+      "Potret dokumenter",
+      "Serial sejarah lisan",
+      "Film kerajinan dan pembuatan",
+      "Rekaman bahasa dan musik"
+    ],
+    "partners": [
+      "Perwakilan komunitas Mentawai",
+      "Mentawai Conservation",
+      "Akademi-akademi pulau"
+    ],
+    "blocks": [
+      {
+        "type": "cta",
+        "title": "Punya kisah untuk alur ini?",
+        "body": "Kami ingin mendengar dari kreator, komunitas, dan mitra.",
+        "linkLabel": "Hubungi kami",
+        "href": "/partners"
+      }
+    ]
+  }
+}

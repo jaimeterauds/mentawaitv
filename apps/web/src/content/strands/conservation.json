@@ -1,0 +1,51 @@
+{
+  "en": {
+    "order": 4,
+    "title": "Conservation",
+    "tagline": "Forests, reefs and wildlife, and the people working to protect them.",
+    "status": "Planned",
+    "description": "Siberut's rainforests and reefs hold species found nowhere else. This strand is planned to follow the work of protecting them: expanded protected areas, restoration, research and the communities whose stewardship comes first.\n\nShort films and a documentary series are proposed, made with conservation partners and designed to reach audiences who can support the work.",
+    "formats": [
+      "Documentary series",
+      "Short films for social channels",
+      "Field research diaries",
+      "Explainers for schools"
+    ],
+    "partners": [
+      "Mentawai Conservation"
+    ],
+    "blocks": [
+      {
+        "type": "cta",
+        "title": "Have a story for this strand?",
+        "body": "We would like to hear from creators, communities and partners.",
+        "linkLabel": "Get in touch",
+        "href": "/partners"
+      }
+    ]
+  },
+  "id": {
+    "title": "Konservasi",
+    "tagline": "Hutan, terumbu karang, dan satwa liar, serta orang-orang yang berupaya melindunginya.",
+    "status": "Direncanakan",
+    "description": "Hutan hujan dan terumbu karang Siberut menyimpan spesies yang tidak ditemukan di tempat lain. Alur ini direncanakan untuk mengikuti upaya melindunginya: perluasan kawasan lindung, restorasi, penelitian, dan komunitas yang penjagaannya menjadi yang utama.\n\nFilm pendek dan serial dokumenter diusulkan, dibuat bersama mitra konservasi dan dirancang untuk menjangkau penonton yang dapat mendukung upaya ini.",
+    "formats": [
+      "Serial dokumenter",
+      "Film pendek untuk media sosial",
+      "Catatan penelitian lapangan",
+      "Penjelas untuk sekolah"
+    ],
+    "partners": [
+      "Mentawai Conservation"
+    ],
+    "blocks": [
+      {
+        "type": "cta",
+        "title": "Punya kisah untuk alur ini?",
+        "body": "Kami ingin mendengar dari kreator, komunitas, dan mitra.",
+        "linkLabel": "Hubungi kami",
+        "href": "/partners"
+      }
+    ]
+  }
+}

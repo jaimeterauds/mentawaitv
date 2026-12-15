@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Blocks } from "@/components/Blocks";
+import { getSite, getStrand, getStrands, strandSlugs } from "@/lib/content";
+import { isLocale, localisedPath, locales } from "@/lib/i18n";
+import { alternates } from "@/lib/meta";
+
+type Props = { params: Promise<{ locale: string; strand: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return locales.flatMap((locale) => strandSlugs().map((strand) => ({ locale, strand })));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, strand } = await params;
+  if (!isLocale(locale)) return {};
+  const item = getStrand(strand, locale);
+  return item ? { title: item.title, description: item.tagline, alternates: alternates(locale, `programming/${strand}`) } : {};
+}
+
+export default async function StrandPage({ params }: Props) {
+  const { locale, strand } = await params;
+  if (!isLocale(locale)) notFound();
+  const item = getStrand(strand, locale);
+  if (!item) notFound();
+  const site = getSite(locale);
+  return (
+    <>
+      <section className="hero hero--compact">
+        <div className="hero__signal" aria-hidden="true" />
+        <div className="hero__content">
+          <p className="eyebrow">
+            <Link href={localisedPath(locale, "programming")}>{site.ui.programming}</Link> / {item.status}
+          </p>
+          <h1>{item.title}</h1>
+          <p className="lede">{item.tagline}</p>
+        </div>
+      </section>
+      <section className="section split">
+        <div className="prose">
+          {item.description.split(/\n\n+/).map((para, i) => (
+            <p key={i}>{para}</p>
+          ))}
+        </div>
+        <aside className="facts">
+          <p className="facts__heading">{site.ui.plannedFormats}</p>
+          <ul>
+            {item.formats.map((format) => (
+              <li key={format}>{format}</li>
+            ))}
+          </ul>
+          {item.partners?.length ? (
+            <>
+              <p className="facts__heading">{site.ui.linkedInstitutions}</p>
+              <ul>
+                {item.partners.map((partner) => (
+                  <li key={partner}>{partner}</li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </aside>
+      </section>
+      <Blocks blocks={item.blocks ?? []} locale={locale} site={site} strands={getStrands(locale)} />
+    </>
+  );
+}

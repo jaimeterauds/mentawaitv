@@ -1,0 +1,88 @@
+{
+  "en": {
+    "order": 4,
+    "showInNav": true,
+    "navLabel": "Studios",
+    "title": "Studios & Technology",
+    "description": "The planned production facilities, broadcast technology and digital infrastructure behind Mentawai TV.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Studios & Technology",
+        "title": "Built on the island's digital backbone.",
+        "body": "Mentawai TV is planned as part of Mentawai One's wider technology strategy, sharing its data centres, fibre and connectivity, and delivered in phases as that infrastructure comes online."
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Facilities",
+        "title": "Planned production spaces.",
+        "items": [
+          { "title": "Digital studio", "body": "A proposed multi-camera capture and post-production studio, linked to the performing arts campus, for performances, interviews and studio programmes." },
+          { "title": "Venue-ready capture", "body": "Main halls and theatres planned with camera positions, projection and livestream capability built in from the design stage." },
+          { "title": "Content creation studios", "body": "Production space for documentary, digital media and immersive formats, intended to be developed with experienced media partners." },
+          { "title": "Broadcast-tech and media centre", "body": "A planned training and media centre within the island's education campus, for the next generation of producers and engineers." }
+        ]
+      },
+      {
+        "type": "timeline",
+        "eyebrow": "Delivery",
+        "title": "A phased build.",
+        "body": "Phases are indicative and will be confirmed through feasibility work.",
+        "items": [
+          { "label": "Phase 1", "title": "Assess", "body": "Stakeholder engagement, feasibility study and integration of broadcasting into the programme's technology roadmap." },
+          { "label": "Phase 2", "title": "Pilot", "body": "Pilot programming on the island's development, conservation work and cultural storytelling, using shared and temporary facilities." },
+          { "label": "Phase 3", "title": "Launch", "body": "Full service aligned with the opening of the island's core facilities, with livestreams from flagship venues." },
+          { "label": "Phase 4", "title": "Integrate and grow", "body": "Integration with the island's digital services and expansion of training, partnerships and distribution." }
+        ]
+      },
+      {
+        "type": "split",
+        "eyebrow": "Infrastructure",
+        "title": "Local hosting, global reach.",
+        "body": "Content is planned to be hosted in the island's own data centres and cached locally for residents and visitors, reducing international bandwidth while content delivery networks carry it to audiences worldwide.\n\nDistribution is intended to combine an on-demand library, livestreaming, social platforms and partnerships with regional and international broadcasters."
+      }
+    ]
+  },
+  "id": {
+    "navLabel": "Studio",
+    "title": "Studio & Teknologi",
+    "description": "Fasilitas produksi, teknologi penyiaran, dan infrastruktur digital yang direncanakan untuk Mentawai TV.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Studio & Teknologi",
+        "title": "Dibangun di atas tulang punggung digital pulau.",
+        "body": "Mentawai TV direncanakan sebagai bagian dari strategi teknologi Mentawai One yang lebih luas, berbagi pusat data, jaringan serat optik, dan konektivitasnya, serta diwujudkan secara bertahap seiring infrastruktur itu beroperasi."
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Fasilitas",
+        "title": "Ruang produksi yang direncanakan.",
+        "items": [
+          { "title": "Studio digital", "body": "Studio perekaman multi-kamera dan pascaproduksi yang diusulkan, terhubung dengan kampus seni pertunjukan, untuk pertunjukan, wawancara, dan program studio." },
+          { "title": "Tempat siap rekam", "body": "Aula utama dan teater direncanakan dengan posisi kamera, proyeksi, dan kemampuan siaran langsung sejak tahap desain." },
+          { "title": "Studio kreasi konten", "body": "Ruang produksi untuk dokumenter, media digital, dan format imersif, yang dimaksudkan untuk dikembangkan bersama mitra media berpengalaman." },
+          { "title": "Pusat teknologi penyiaran dan media", "body": "Pusat pelatihan dan media yang direncanakan di kampus pendidikan pulau, untuk generasi baru produser dan teknisi." }
+        ]
+      },
+      {
+        "type": "timeline",
+        "eyebrow": "Pelaksanaan",
+        "title": "Pembangunan bertahap.",
+        "body": "Tahapan bersifat indikatif dan akan dipastikan melalui studi kelayakan.",
+        "items": [
+          { "label": "Tahap 1", "title": "Kaji", "body": "Pelibatan pemangku kepentingan, studi kelayakan, dan integrasi penyiaran ke dalam peta jalan teknologi program." },
+          { "label": "Tahap 2", "title": "Uji coba", "body": "Program uji coba tentang pembangunan pulau, kerja konservasi, dan penceritaan budaya, menggunakan fasilitas bersama dan sementara." },
+          { "label": "Tahap 3", "title": "Peluncuran", "body": "Layanan penuh yang selaras dengan pembukaan fasilitas inti pulau, dengan siaran langsung dari tempat-tempat unggulan." },
+          { "label": "Tahap 4", "title": "Integrasi dan pertumbuhan", "body": "Integrasi dengan layanan digital pulau serta perluasan pelatihan, kemitraan, dan distribusi." }
+        ]
+      },
+      {
+        "type": "split",
+        "eyebrow": "Infrastruktur",
+        "title": "Hosting lokal, jangkauan global.",
+        "body": "Konten direncanakan untuk disimpan di pusat data milik pulau dan di-cache secara lokal bagi warga dan pengunjung, sehingga mengurangi kebutuhan bandwidth internasional, sementara jaringan pengiriman konten membawanya ke penonton di seluruh dunia.\n\nDistribusi dimaksudkan untuk menggabungkan perpustakaan sesuai permintaan, siaran langsung, platform sosial, dan kemitraan dengan lembaga penyiaran regional maupun internasional."
+      }
+    ]
+  }
+}

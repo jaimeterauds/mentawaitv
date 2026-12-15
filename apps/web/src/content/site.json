@@ -1,0 +1,108 @@
+{
+  "en": {
+    "siteName": "Mentawai TV",
+    "siteUrl": "https://www.mentawai.tv",
+    "tagline": "Stories from Siberut, told from Siberut",
+    "description": "Mentawai TV is the planned media and broadcasting platform of Mentawai One: documentaries, live events, performing arts, surf and conservation stories from Siberut Island, produced with the communities who live them.",
+    "disclaimer": "Mentawai TV is a planned initiative of the Mentawai One programme. Programmes, facilities, partnerships and timelines described on this site are proposed and subject to feasibility, approvals and community consultation. Imagery may include artist impressions, conceptual renders and AI-assisted visuals.",
+    "contactEmail": "media@mentawai.one",
+    "family": [
+      { "label": "Mentawai One", "href": "https://www.mentawai.one" },
+      { "label": "Mentawai Bay", "href": "https://www.mentawaibay.com" },
+      { "label": "Conservation", "href": "https://www.mentawaiconservation.org" },
+      { "label": "The Ments", "href": "https://www.thements.one" },
+      { "label": "The MAC", "href": "https://www.themac.one" }
+    ],
+    "footerGroups": [
+      {
+        "title": "Mentawai TV",
+        "links": [
+          { "label": "The Vision", "href": "/vision" },
+          { "label": "Programming", "href": "/programming" },
+          { "label": "Live Events", "href": "/live-events" },
+          { "label": "Roadmap", "href": "/roadmap" }
+        ]
+      },
+      {
+        "title": "Get involved",
+        "links": [
+          { "label": "Creators", "href": "/creators" },
+          { "label": "Cultural Protocols", "href": "/cultural-protocols" },
+          { "label": "Partners & Press", "href": "/partners" },
+          { "label": "Studios & Technology", "href": "/studios" }
+        ]
+      },
+      {
+        "title": "Ecosystem",
+        "links": [
+          { "label": "Mentawai One", "href": "https://www.mentawai.one" },
+          { "label": "The Ments (surf)", "href": "https://www.thements.one" },
+          { "label": "The MAC", "href": "https://www.themac.one" },
+          { "label": "Mentawai Conservation", "href": "https://www.mentawaiconservation.org" }
+        ]
+      }
+    ],
+    "ui": {
+      "familyLabel": "The Mentawai One family",
+      "mainNav": "Main navigation",
+      "menu": "Menu",
+      "language": "Language",
+      "skip": "Skip to content",
+      "contact": "Media enquiries",
+      "rights": "All rights reserved.",
+      "programming": "Programming",
+      "plannedFormats": "Planned formats",
+      "linkedInstitutions": "Linked institutions",
+      "filmPending": "Film in development",
+      "play": "Play film"
+    }
+  },
+  "id": {
+    "tagline": "Kisah dari Siberut, diceritakan dari Siberut",
+    "description": "Mentawai TV adalah platform media dan penyiaran yang direncanakan oleh Mentawai One: dokumenter, acara langsung, seni pertunjukan, selancar, dan kisah konservasi dari Pulau Siberut, diproduksi bersama komunitas yang menjalaninya.",
+    "disclaimer": "Mentawai TV adalah inisiatif yang direncanakan dalam program Mentawai One. Program, fasilitas, kemitraan, dan jadwal yang dijelaskan di situs ini masih berupa usulan dan bergantung pada studi kelayakan, perizinan, serta konsultasi dengan masyarakat. Gambar dapat berupa ilustrasi seniman, render konseptual, dan visual yang dibantu AI.",
+    "footerGroups": [
+      {
+        "title": "Mentawai TV",
+        "links": [
+          { "label": "Visi", "href": "/vision" },
+          { "label": "Program", "href": "/programming" },
+          { "label": "Acara Langsung", "href": "/live-events" },
+          { "label": "Peta Jalan", "href": "/roadmap" }
+        ]
+      },
+      {
+        "title": "Ikut terlibat",
+        "links": [
+          { "label": "Kreator", "href": "/creators" },
+          { "label": "Protokol Budaya", "href": "/cultural-protocols" },
+          { "label": "Mitra & Pers", "href": "/partners" },
+          { "label": "Studio & Teknologi", "href": "/studios" }
+        ]
+      },
+      {
+        "title": "Ekosistem",
+        "links": [
+          { "label": "Mentawai One", "href": "https://www.mentawai.one" },
+          { "label": "The Ments (selancar)", "href": "https://www.thements.one" },
+          { "label": "The MAC", "href": "https://www.themac.one" },
+          { "label": "Mentawai Conservation", "href": "https://www.mentawaiconservation.org" }
+        ]
+      }
+    ],
+    "ui": {
+      "familyLabel": "Keluarga Mentawai One",
+      "mainNav": "Navigasi utama",
+      "menu": "Menu",
+      "language": "Bahasa",
+      "skip": "Langsung ke konten",
+      "contact": "Pertanyaan media",
+      "rights": "Hak cipta dilindungi.",
+      "programming": "Program",
+      "plannedFormats": "Format yang direncanakan",
+      "linkedInstitutions": "Lembaga terkait",
+      "filmPending": "Film dalam pengembangan",
+      "play": "Putar film"
+    }
+  }
+}

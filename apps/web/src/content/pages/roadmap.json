@@ -1,0 +1,68 @@
+{
+  "en": {
+    "order": 7,
+    "showInNav": true,
+    "navLabel": "Roadmap",
+    "title": "Roadmap",
+    "description": "The indicative path for Mentawai TV, from feasibility to a recognised regional media voice.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Roadmap",
+        "title": "From first footage to lasting voice.",
+        "body": "Mentawai TV is planned to grow alongside Mentawai One. The stages below are indicative targets and remain subject to feasibility, approvals, funding and community consultation."
+      },
+      {
+        "type": "timeline",
+        "eyebrow": "Indicative stages",
+        "title": "How the channel is planned to grow.",
+        "items": [
+          { "label": "Now", "title": "Plan and consult", "body": "Define the channel, consult communities on cultural protocols, scope feasibility and begin documenting the programme's early work." },
+          { "label": "Construction", "title": "Pilot", "body": "Pilot documentary and short-form programming on the island's development, conservation and culture, alongside first training cohorts." },
+          { "label": "Opening", "title": "Launch", "body": "Launch the on-demand library and livestreams from flagship venues, aligned with the opening of the island's core facilities." },
+          { "label": "Expansion", "title": "Broaden", "body": "Expand documentary series on community life, broadcast partnerships and the island's media training centre." },
+          { "label": "Maturity", "title": "Endure", "body": "Establish Mentawai TV as a recognised voice on sustainable development, with a cultural archive that serves future generations." }
+        ]
+      },
+      {
+        "type": "cta",
+        "title": "Follow the journey.",
+        "body": "Programme updates are published by Mentawai One as each stage is confirmed.",
+        "linkLabel": "Visit Mentawai One",
+        "href": "https://www.mentawai.one"
+      }
+    ]
+  },
+  "id": {
+    "navLabel": "Peta Jalan",
+    "title": "Peta Jalan",
+    "description": "Jalur indikatif Mentawai TV, dari studi kelayakan hingga menjadi suara media regional yang diakui.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Peta Jalan",
+        "title": "Dari rekaman pertama menuju suara yang bertahan.",
+        "body": "Mentawai TV direncanakan tumbuh bersama Mentawai One. Tahapan di bawah ini merupakan target indikatif dan tetap bergantung pada studi kelayakan, perizinan, pendanaan, serta konsultasi dengan masyarakat."
+      },
+      {
+        "type": "timeline",
+        "eyebrow": "Tahapan indikatif",
+        "title": "Rencana pertumbuhan kanal.",
+        "items": [
+          { "label": "Kini", "title": "Merencanakan dan berkonsultasi", "body": "Mendefinisikan kanal, berkonsultasi dengan komunitas tentang protokol budaya, menyusun lingkup kelayakan, dan mulai mendokumentasikan kerja awal program." },
+          { "label": "Konstruksi", "title": "Uji coba", "body": "Uji coba program dokumenter dan format pendek tentang pembangunan, konservasi, dan budaya pulau, bersamaan dengan angkatan pelatihan pertama." },
+          { "label": "Pembukaan", "title": "Peluncuran", "body": "Meluncurkan perpustakaan sesuai permintaan dan siaran langsung dari tempat-tempat unggulan, selaras dengan pembukaan fasilitas inti pulau." },
+          { "label": "Ekspansi", "title": "Memperluas", "body": "Memperluas serial dokumenter tentang kehidupan komunitas, kemitraan penyiaran, dan pusat pelatihan media pulau." },
+          { "label": "Kematangan", "title": "Bertahan", "body": "Menjadikan Mentawai TV suara yang diakui tentang pembangunan berkelanjutan, dengan arsip budaya yang melayani generasi mendatang." }
+        ]
+      },
+      {
+        "type": "cta",
+        "title": "Ikuti perjalanannya.",
+        "body": "Pembaruan program diterbitkan oleh Mentawai One seiring setiap tahap dikonfirmasi.",
+        "linkLabel": "Kunjungi Mentawai One",
+        "href": "https://www.mentawai.one"
+      }
+    ]
+  }
+}

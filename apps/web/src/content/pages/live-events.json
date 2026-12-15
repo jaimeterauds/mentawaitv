@@ -1,0 +1,88 @@
+{
+  "en": {
+    "order": 3,
+    "showInNav": true,
+    "navLabel": "Live Events",
+    "title": "Live Events",
+    "description": "The surf contests, concerts, festivals and performances Mentawai TV plans to bring to audiences live from Siberut.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Live Events",
+        "title": "Front row, from anywhere.",
+        "body": "Mentawai TV plans to broadcast and stream the island's flagship moments, so that audiences who cannot travel can still share them, and those who can are inspired to come."
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Planned coverage",
+        "title": "Events in development.",
+        "body": "Event names, formats and dates are proposals and will be confirmed with organisers and rights holders.",
+        "items": [
+          { "tag": "Surf", "title": "International surf events", "body": "Proposed coverage of professional and invitational contests on world-renowned Mentawai breaks, together with the Mentawai Surf Institute." },
+          { "tag": "Music", "title": "Concerts at Moho @ Mentawai", "body": "Planned livestreams of headline performances from the island's flagship music and dining venue." },
+          { "tag": "Performing arts", "title": "MAPA seasons", "body": "Selected productions from the planned Mentawai Academy of Performing Arts, including a regular programme of livestreamed concerts." },
+          { "tag": "Festival", "title": "Mentawai Fringe", "body": "A proposed festival of comedy, theatre and music with a digital programme for audiences who join online." },
+          { "tag": "Food", "title": "Gastronomy festival", "body": "Planned coverage of an annual celebration of Mentawai and Indonesian food, cooks and growers." },
+          { "tag": "Culture", "title": "Community celebrations", "body": "Coverage only where communities invite it, under the cultural protocols, and never by default." }
+        ]
+      },
+      {
+        "type": "split",
+        "eyebrow": "Beyond the broadcast",
+        "title": "Helping visitors find their way.",
+        "body": "Live and curated programming is also planned as a practical tool for the island: showing what is on, where, and when, so visitors spread across venues and districts instead of crowding into a few. It is intended to work alongside the island's digital services and visitor information.",
+        "linkLabel": "See the technology plan",
+        "href": "/studios"
+      },
+      {
+        "type": "cta",
+        "title": "Organising an event on the island?",
+        "body": "Talk to us about planned coverage, rights and partnership.",
+        "linkLabel": "Contact the team",
+        "href": "/partners"
+      }
+    ]
+  },
+  "id": {
+    "navLabel": "Acara Langsung",
+    "title": "Acara Langsung",
+    "description": "Kompetisi selancar, konser, festival, dan pertunjukan yang direncanakan Mentawai TV untuk disiarkan langsung dari Siberut.",
+    "blocks": [
+      {
+        "type": "hero",
+        "eyebrow": "Acara Langsung",
+        "title": "Barisan terdepan, dari mana saja.",
+        "body": "Mentawai TV berencana menyiarkan dan mengalirkan momen-momen unggulan pulau, agar penonton yang tidak dapat datang tetap bisa ikut merasakannya, dan mereka yang bisa datang terinspirasi untuk berkunjung."
+      },
+      {
+        "type": "cards",
+        "eyebrow": "Liputan yang direncanakan",
+        "title": "Acara dalam pengembangan.",
+        "body": "Nama, format, dan tanggal acara masih berupa usulan dan akan dikonfirmasi bersama penyelenggara serta pemegang hak.",
+        "items": [
+          { "tag": "Selancar", "title": "Acara selancar internasional", "body": "Usulan liputan kompetisi profesional dan undangan di ombak-ombak Mentawai yang terkenal di dunia, bersama Mentawai Surf Institute." },
+          { "tag": "Musik", "title": "Konser di Moho @ Mentawai", "body": "Rencana siaran langsung pertunjukan utama dari tempat musik dan kuliner unggulan pulau." },
+          { "tag": "Seni pertunjukan", "title": "Musim MAPA", "body": "Produksi pilihan dari Mentawai Academy of Performing Arts yang direncanakan, termasuk program rutin konser yang disiarkan langsung." },
+          { "tag": "Festival", "title": "Mentawai Fringe", "body": "Usulan festival komedi, teater, dan musik dengan program digital bagi penonton daring." },
+          { "tag": "Kuliner", "title": "Festival gastronomi", "body": "Rencana liputan perayaan tahunan kuliner, juru masak, dan petani Mentawai serta Indonesia." },
+          { "tag": "Budaya", "title": "Perayaan komunitas", "body": "Diliput hanya jika komunitas mengundang, sesuai protokol budaya, dan tidak pernah secara otomatis." }
+        ]
+      },
+      {
+        "type": "split",
+        "eyebrow": "Lebih dari siaran",
+        "title": "Membantu pengunjung menemukan arah.",
+        "body": "Program langsung dan pilihan juga direncanakan sebagai alat praktis bagi pulau: menunjukkan apa yang berlangsung, di mana, dan kapan, sehingga pengunjung tersebar ke berbagai tempat dan kawasan alih-alih berkerumun di beberapa titik saja. Ini dimaksudkan untuk bekerja berdampingan dengan layanan digital dan informasi pengunjung pulau.",
+        "linkLabel": "Lihat rencana teknologi",
+        "href": "/studios"
+      },
+      {
+        "type": "cta",
+        "title": "Menyelenggarakan acara di pulau?",
+        "body": "Bicarakan dengan kami tentang rencana liputan, hak siar, dan kemitraan.",
+        "linkLabel": "Hubungi tim",
+        "href": "/partners"
+      }
+    ]
+  }
+}
