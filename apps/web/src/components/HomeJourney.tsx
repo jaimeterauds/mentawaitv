@@ -59,7 +59,7 @@ export function HomeJourney({ locale, title, strands }: {
           </div>
         ) : null;
       case 1:
-        return phase < 3 ? (
+        return phase !== 3 ? (
           <div className={styles.actions}>
             <Link className={styles.action} href={url("programming/" + montageLinks[phase])}>{copy.programme[phase]} ↗</Link>
           </div>
