@@ -10,38 +10,13 @@
         "type": "hero",
         "eyebrow": "A planned Mentawai One initiative",
         "title": "Stories from Siberut, told from Siberut.",
-        "body": "Mentawai TV is the proposed home for every film, broadcast, livestream and podcast to come out of Mentawai One. It is planned as one channel for the island's culture, performances, waves and conservation work, made with the people who live there.",
-        "ctaLabel": "Explore the vision",
-        "ctaHref": "/vision"
-      },
-      {
-        "type": "intro",
-        "eyebrow": "Why a channel of our own",
-        "title": "An island that tells its own story.",
-        "body": "Most stories about the Mentawai Islands have been told by visitors. Mentawai TV is planned to change the balance: a studio and distribution platform on Siberut that documents the island's transformation honestly, gives local creators a professional path, and keeps the rights and the revenue close to the people on screen.\n\nIt brings together several media ambitions set out across the Mentawai One programme, from broadcast infrastructure and a digital content studio to livestreamed performances, documentary series and a training hub for the next generation of island producers."
+        "body": "Follow an imagined evening on Siberut and see how Mentawai TV would take live music from one room to the rest of the island."
       },
       {
         "type": "strands",
         "eyebrow": "Planned programming",
         "title": "Six strands, one island.",
         "body": "Each strand is linked to an institution or venue in the Mentawai One masterplan."
-      },
-      {
-        "type": "film",
-        "eyebrow": "Concept film",
-        "title": "What is Mentawai TV?",
-        "body": "A short introduction to the channel is in development. Until approved footage from the island is available, we would rather show nothing than show the wrong place."
-      },
-      {
-        "type": "cards",
-        "eyebrow": "How it is planned to work",
-        "title": "From the island to the world.",
-        "items": [
-          { "tag": "Create", "title": "Island studios", "body": "A proposed digital studio for capturing and post-producing performances, documentaries and events, linked to the performing arts campus." },
-          { "tag": "Train", "title": "Local talent first", "body": "Training pathways in camera, sound, editing and broadcast technology, so the people telling Mentawai stories increasingly come from Mentawai." },
-          { "tag": "Share", "title": "On demand and live", "body": "Explore the pilot guide and sample music schedule for Mentawai TV’s planned livestreams and on-demand library.", "href": "/pilot" },
-          { "tag": "Protect", "title": "Consent by design", "body": "Cultural protocols developed with Mentawai communities govern what is filmed, who owns it and how it may be shared." }
-        ]
       },
       {
         "type": "cta",
@@ -60,38 +35,13 @@
         "type": "hero",
         "eyebrow": "Inisiatif Mentawai One yang direncanakan",
         "title": "Kisah dari Siberut, diceritakan dari Siberut.",
-        "body": "Mentawai TV diusulkan sebagai rumah bagi setiap film, siaran, siaran langsung, dan podcast yang lahir dari Mentawai One. Satu kanal yang direncanakan untuk budaya, pertunjukan, ombak, dan kerja konservasi pulau ini, dibuat bersama orang-orang yang tinggal di sana.",
-        "ctaLabel": "Jelajahi visinya",
-        "ctaHref": "/vision"
-      },
-      {
-        "type": "intro",
-        "eyebrow": "Mengapa kanal sendiri",
-        "title": "Pulau yang menceritakan kisahnya sendiri.",
-        "body": "Sebagian besar kisah tentang Kepulauan Mentawai selama ini diceritakan oleh pendatang. Mentawai TV direncanakan untuk mengubah keseimbangan itu: sebuah studio dan platform distribusi di Siberut yang mendokumentasikan perubahan pulau secara jujur, membuka jalur profesional bagi kreator lokal, dan menjaga hak serta pendapatan tetap dekat dengan orang-orang yang tampil di layar.\n\nInisiatif ini menyatukan berbagai ambisi media dalam program Mentawai One, mulai dari infrastruktur penyiaran dan studio konten digital hingga siaran langsung pertunjukan, serial dokumenter, dan pusat pelatihan bagi generasi baru produser pulau."
+        "body": "Ikuti gambaran satu malam di Siberut dan lihat bagaimana Mentawai TV dapat membawa musik langsung dari panggung ke layar di seluruh pulau."
       },
       {
         "type": "strands",
         "eyebrow": "Program yang direncanakan",
         "title": "Enam alur, satu pulau.",
         "body": "Setiap alur terkait dengan lembaga atau tempat dalam rencana induk Mentawai One."
-      },
-      {
-        "type": "film",
-        "eyebrow": "Film konsep",
-        "title": "Apa itu Mentawai TV?",
-        "body": "Film pengantar singkat tentang kanal ini sedang dikembangkan. Sampai rekaman resmi dari pulau tersedia, kami memilih untuk tidak menampilkan apa pun daripada menampilkan tempat yang salah."
-      },
-      {
-        "type": "cards",
-        "eyebrow": "Rencana cara kerjanya",
-        "title": "Dari pulau ke dunia.",
-        "items": [
-          { "tag": "Cipta", "title": "Studio pulau", "body": "Studio digital yang diusulkan untuk merekam dan menyunting pertunjukan, dokumenter, dan acara, terhubung dengan kampus seni pertunjukan." },
-          { "tag": "Latih", "title": "Talenta lokal lebih dulu", "body": "Jalur pelatihan kamera, suara, penyuntingan, dan teknologi penyiaran, agar pencerita kisah Mentawai semakin banyak berasal dari Mentawai sendiri." },
-          { "tag": "Bagikan", "title": "Siaran langsung dan tayangan ulang", "body": "Jelajahi panduan uji coba dan contoh jadwal musik untuk siaran langsung dan pustaka tayangan Mentawai TV yang direncanakan.", "href": "/pilot" },
-          { "tag": "Lindungi", "title": "Persetujuan sejak awal", "body": "Protokol budaya yang disusun bersama komunitas Mentawai mengatur apa yang direkam, siapa pemiliknya, dan bagaimana boleh dibagikan." }
-        ]
       },
       {
         "type": "cta",
