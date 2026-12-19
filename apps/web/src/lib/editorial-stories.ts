@@ -153,7 +153,7 @@ export function editorialChapters(kind: EditorialStoryKind, locale: Locale): Cha
     const [label, titles, detail] = locale === "id" ? beat.idCopy : beat.en;
     return {
       id: beat.id, desktop: beat.pace[0], mobile: beat.pace[1],
-      mobilePanelAt: 0.63, shots: beat.shots, label, titles, detail,
+      mobilePanelAt: 1.04, shots: beat.shots, label, titles, detail,
     };
   });
 }
