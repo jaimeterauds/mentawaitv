@@ -1,0 +1,197 @@
+.sequence {
+  --enter: clamp(0, (var(--shot-progress) - .015) * 10, 1);
+  --capture: clamp(0, (var(--shot-progress) - .1) * 4.35, 1);
+  --send: clamp(0, (var(--shot-progress) - .34) * 2.95, 1);
+  --receive: clamp(0, (var(--shot-progress) - .68) * 8, 1);
+  --replay: clamp(0, (var(--shot-progress) - .84) * 8, 1);
+  --ink: #e5eae1;
+  --hot: #ffa17e;
+  position: absolute;
+  inset: 0 0 0;
+  margin: 0;
+  pointer-events: none;
+  opacity: var(--enter);
+  background: linear-gradient(180deg, #071816e8 0%, #071816fc 70%, #07181600 100%);
+}
+
+.deck {
+  --device-width: min(34%, 37svh);
+  --camera-left: 5%;
+  --receiver-right: 4%;
+  position: absolute;
+  inset: clamp(1.9rem, 5vh, 4rem) 0 auto;
+  width: min(86%, 1000px);
+  height: min(38%, 330px);
+  margin-inline: auto;
+  color: var(--ink);
+  font-size: clamp(.78rem, 1.35vw, 1rem);
+  line-height: 1.2;
+}
+
+.camera, .receiver {
+  position: absolute;
+  top: 45%;
+  width: var(--device-width);
+  aspect-ratio: 16 / 10;
+  transform: translateY(-50%);
+}
+
+.camera { left: var(--camera-left); }
+.receiver { right: var(--receiver-right); }
+.housing, .screen {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #779a92;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #263d38, #101c1c 62%);
+  box-shadow: 0 .6rem 1.6rem #020807b0, inset 0 0 0 3px #0b1615;
+}
+
+.housing {
+  opacity: var(--capture);
+  transform: translateX(calc((1 - var(--capture)) * -15%));
+}
+
+.housing::before {
+  position: absolute;
+  inset: 22% auto 22% -10%;
+  width: 15%;
+  content: "";
+  background: repeating-linear-gradient(90deg, #668781 0 1px, #203a35 1px 5px);
+  clip-path: polygon(0 0, 100% 22%, 100% 78%, 0 100%);
+}
+
+.viewfinder {
+  position: absolute;
+  inset: 9% 7%;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #182b26;
+  transform: translate3d(calc((1 - var(--capture)) * 22%), calc((1 - var(--capture)) * 12%), 0)
+    scale(calc(1 + (1 - var(--capture)) * .38));
+  box-shadow: 0 .7rem 2.2rem #0007;
+}
+
+.picture { object-fit: cover; object-position: 44% 48%; }
+.frame {
+  position: absolute;
+  inset: calc(3% + 11% * var(--capture));
+  opacity: var(--capture);
+  background:
+    linear-gradient(var(--ink), var(--ink)) top left / 17px 1px,
+    linear-gradient(var(--ink), var(--ink)) top left / 1px 17px,
+    linear-gradient(var(--ink), var(--ink)) top right / 17px 1px,
+    linear-gradient(var(--ink), var(--ink)) top right / 1px 17px,
+    linear-gradient(var(--ink), var(--ink)) bottom left / 17px 1px,
+    linear-gradient(var(--ink), var(--ink)) bottom left / 1px 17px,
+    linear-gradient(var(--ink), var(--ink)) bottom right / 17px 1px,
+    linear-gradient(var(--ink), var(--ink)) bottom right / 1px 17px;
+  background-repeat: no-repeat;
+}
+
+.recording {
+  position: absolute;
+  top: 9%;
+  right: 8%;
+  width: 7px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--hot);
+  box-shadow: 0 0 12px var(--hot);
+  opacity: var(--capture);
+}
+
+.cable {
+  position: absolute;
+  left: calc(var(--camera-left) + var(--device-width));
+  top: 45%;
+  width: calc(100% - var(--camera-left) - var(--receiver-right) - 2 * var(--device-width));
+  height: 2px;
+  background: #678b80;
+  opacity: var(--capture);
+}
+
+.illuminated {
+  height: 100%;
+  background: var(--hot);
+  box-shadow: 0 0 14px var(--hot);
+  transform: scaleX(var(--send));
+  transform-origin: left;
+}
+
+.signal {
+  position: absolute;
+  top: 50%;
+  left: calc(100% * var(--send));
+  width: clamp(12px, 2.5vw, 28px);
+  height: 9px;
+  border-radius: 20px;
+  background: #ffdac9;
+  box-shadow: 0 0 14px 3px var(--hot);
+  opacity: clamp(0, min(var(--send), 1 - var(--send)) * 18, 1);
+  transform: translate(-50%, -50%);
+}
+
+.receiver { opacity: clamp(0, var(--capture) * 2, 1); }
+.screen { border-radius: 11px; }
+.screen::after {
+  position: absolute;
+  inset: auto 8% 3% auto;
+  width: 4px;
+  aspect-ratio: 1;
+  content: "";
+  border-radius: 50%;
+  background: var(--hot);
+  opacity: calc(.25 + var(--receive) * .75);
+}
+
+.feed {
+  position: absolute;
+  inset: 8% 5% 10%;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #081314;
+  box-shadow: 0 0 calc(1.25rem * var(--receive)) #fbb48a65;
+}
+
+.feed img {
+  opacity: var(--receive);
+  clip-path: inset(calc((1 - var(--receive)) * 49%) 0);
+  transform: scale(calc(1.15 - var(--receive) * .15));
+}
+
+.venue, .capture, .channel {
+  position: absolute;
+  top: calc(100% + .45rem);
+  left: 0;
+  width: 100%;
+  font-weight: 700;
+}
+
+.venue { opacity: calc(1 - var(--capture)); transform: translateX(calc((1 - var(--capture)) * 22%)); }
+.capture { opacity: var(--capture); }
+.channel { opacity: var(--receive); }
+.replay {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  margin-top: 2.5em;
+  color: var(--hot);
+  opacity: var(--replay);
+  transform: translateY(calc((1 - var(--replay)) * 10px));
+}
+
+.credit { position: absolute; top: .7rem; left: 1rem; font-size: .65rem; }
+.summary { display: none; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 1023px) {
+  .deck { --device-width: min(37%, 29svh); inset-block-start: 1.55rem; width: 94%; height: 55%; }
+  .credit { top: .5rem; left: .65rem; }
+}
+
+@media (max-width: 1023px) and (max-height: 570px), (prefers-reduced-motion: reduce) {
+  .summary { display: block; max-width: 52ch; }
+  .sequence { display: none; }
+}

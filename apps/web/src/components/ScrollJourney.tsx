@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode 
 import { conceptLabel } from "@/lib/editorial-art";
 import type { Locale } from "@/lib/i18n";
 import type { Asset, Chapter, Phase } from "@/lib/prototype-story";
+import { BroadcastSequence, BroadcastSummary } from "./BroadcastSequence";
 import styles from "./ScrollJourney.module.css";
 
 type Props = {
@@ -181,6 +182,7 @@ export function ScrollJourney({ kind, locale, title, introLabel, chapters, ancho
             ) : null}
           </div>
           <span className={styles.caption}>{conceptLabel(locale, shot.review)}</span>
+          {kind === "home" && current.index === 0 ? <BroadcastSequence locale={locale} /> : null}
           {guideTurnsOn ? <div className={styles.guideScreen} aria-hidden="true"><strong>{labels.guide}</strong><span>{labels.channels}</span></div> : null}
           <div className={styles.desktop} data-panel={Boolean(panel)}>
             <div className={styles.headline}>
@@ -229,6 +231,7 @@ export function ScrollJourney({ kind, locale, title, introLabel, chapters, ancho
                     <p className={styles.eyebrow}>{item.label}</p>
                     <h2>{item.titles[0]}</h2>
                     <p>{item.detail}</p>
+                    {kind === "home" && index === 0 ? <BroadcastSummary locale={locale} /> : null}
                   </div>
                 </div>
                 {renderPanel(index, reducedMotion || index !== current.index ? 3 : current.phase, true)}

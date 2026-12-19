@@ -42,7 +42,7 @@ const makingImage = concept("H06", "field-record", "60% 55%", "65% 55%");
 export const makingPath = "programming/building-mentawai-one";
 
 const homeLayout: ChapterLayout[] = [
-  { id: "arrival", desktop: 85, mobile: 65, shots: hold(shoreline) },
+  { id: "arrival", desktop: 145, mobile: 127, mobilePanelAt: 0.89, shots: hold(shoreline) },
   { id: "island-programmes", desktop: 115, mobile: 100, mobilePanelAt: 0.72, shots: [
     concept("H02A", "surf", "53% 49%"), concept("H02B", "food", "51% 48%"),
     concept("H02C", "conservation", "59% 46%"), concept("H02D", "waterfront", "53% 50%")
@@ -68,7 +68,7 @@ const pilotLayout: ChapterLayout[] = [
 
 const homeText: Record<Locale, ChapterText[]> = {
   en: [
-    { label: "Arrival", titles: ["A return to the real.", "Siberut, at first light.", "Stories told from the island.", "A day on the island."],
+    { label: "Arrival", titles: ["A return to the real.", "The room becomes a broadcast.", "One performance. Two ways to watch.", "From the stage to your screen."],
       detail: "An island home for people who make, perform and learn together. Mentawai TV would share that life through stories and performances made with the people who live here." },
     { label: "Island life", titles: ["First light on the water.", "Where our food comes from.", "The work of conservation.", "Six ways into island life."],
       detail: "Life on the island reaches the screen through surf, food, conservation, Indigenous stories, performance and the making of Mentawai One." },
@@ -82,7 +82,7 @@ const homeText: Record<Locale, ChapterText[]> = {
       detail: "Can Mentawai One create opportunity while protecting what makes Siberut distinctive? Follow the people and decisions shaping that question through to opening." },
   ],
   id: [
-    { label: "Tiba", titles: ["Kembali pada yang nyata.", "Fajar di Siberut.", "Kisah yang dituturkan dari pulau.", "Sehari di pulau ini."],
+    { label: "Tiba", titles: ["Kembali pada yang nyata.", "Pertunjukan masuk ke siaran.", "Satu pertunjukan. Dua cara menonton.", "Dari panggung ke layar Anda."],
       detail: "Sebuah rumah bagi mereka yang berkarya, tampil, dan belajar bersama. Mentawai TV ingin membawa kehidupan itu ke layar lewat kisah dan pertunjukan yang dibuat bersama warga pulau." },
     { label: "Kehidupan pulau", titles: ["Cahaya pertama di laut.", "Dari mana makanan kita berasal.", "Kerja konservasi.", "Enam cara mengenal kehidupan pulau."],
       detail: "Kehidupan pulau hadir di layar lewat selancar, kuliner, konservasi, kisah masyarakat adat, seni pertunjukan, dan perjalanan pembangunan Mentawai One." },
