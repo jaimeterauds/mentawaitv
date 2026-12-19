@@ -2,130 +2,123 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { storyChoices, storyCopy, storyScenes, type StoryChoice } from "@/lib/home-story";
+import { chapters, makingPath, type Phase } from "@/lib/prototype-story";
 import { localisedPath, type Locale } from "@/lib/i18n";
-import styles from "./HomeJourney.module.css";
+import type { Strand } from "@/lib/content";
+import { ScrollJourney } from "./ScrollJourney";
+import styles from "./ScrollJourney.module.css";
 
-const choiceStorageKey = "mentawaitv-story-viewing-choice";
+const covers: Record<string, string> = {
+  "indigenous-stories": "/images/prototype/waterfront.webp",
+  surf: "/images/prototype/surf.webp",
+  food: "/images/prototype/food.webp",
+  conservation: "/images/prototype/conservation.webp",
+  "performing-arts-music": "/images/story/listening-room.webp",
+  "building-mentawai-one": "/images/prototype/field-record.webp",
+};
+const montageLinks = ["surf", "food", "conservation"] as const;
 
-type Props = {
-  locale: Locale;
-  eyebrow?: string;
-  title: string;
-  description?: string;
+const text = {
+  en: {
+    browse: "Browse programming", pilot: "Explore the pilot", making: "Follow the documentary",
+    guide: "Island guide", rooms: "Live music", services: ["Transport", "Dining", "Activities"],
+    tonight: "Friday evening · 19:30 WIB", schedule: "See the sample week",
+    programme: ["Explore surf", "Explore food", "Explore conservation"], feature: "See the featured set",
+    free: "Free opening on the island channel", full: "Full set and replay on the venue station",
+    support: "Where the subscription goes", recipients: ["Venue", "Mentawai TV", "Universal Artist Fund"],
+    fund: "See the worked payout", doc: "Documentary in development",
+    docSteps: ["Early conversations", "Decisions and work on the ground", "Preparations for launch"]
+  },
+  id: {
+    browse: "Jelajahi program", pilot: "Jelajahi uji coba", making: "Ikuti dokumenternya",
+    guide: "Panduan pulau", rooms: "Musik langsung", services: ["Transportasi", "Kuliner", "Aktivitas"],
+    tonight: "Jumat malam · 19.30 WIB", schedule: "Lihat contoh jadwal mingguan",
+    programme: ["Jelajahi selancar", "Jelajahi kuliner", "Jelajahi konservasi"], feature: "Lihat siaran pilihan",
+    free: "Bagian pembuka gratis di kanal pulau", full: "Siaran lengkap dan tayangan ulang di kanal tempat",
+    support: "Ke mana dana langganan mengalir", recipients: ["Pengelola tempat", "Mentawai TV", "Dana Artis Universal"],
+    fund: "Lihat contoh bagi hasil", doc: "Dokumenter dalam pengembangan",
+    docSteps: ["Percakapan awal", "Keputusan dan pekerjaan di lapangan", "Persiapan peluncuran"]
+  }
 };
 
-export function HomeJourney({ locale, eyebrow, title, description }: Props) {
-  const copy = storyCopy[locale];
-  const [active, setActive] = useState<string>(storyScenes[0].id);
-  const [choice, setChoice] = useState<StoryChoice | null>(null);
+export function HomeJourney({ locale, title, strands }: {
+  locale: Locale;
+  title: string;
+  strands: Strand[];
+}) {
+  const copy = text[locale];
+  const url = (path: string) => localisedPath(locale, path);
 
-  useEffect(() => {
-    try {
-      const saved = window.sessionStorage.getItem(choiceStorageKey);
-      if (saved === "visit" || saved === "watch") setChoice(saved);
-    } catch {
-      // The choice still works for the current page when storage is unavailable.
+  function panel(index: number, phase: Phase, compact: boolean) {
+    switch (index) {
+      case 0:
+        return phase >= 2 && !compact ? (
+          <div className={styles.actions}>
+            <Link className={styles.action} href={url("pilot")}>{copy.pilot} ↗</Link>
+            <Link className={styles.quietLink} href={url(makingPath)}>{copy.making}</Link>
+          </div>
+        ) : null;
+      case 1:
+        return phase < 3 ? (
+          <div className={styles.actions}>
+            <Link className={styles.action} href={url("programming/" + montageLinks[phase])}>{copy.programme[phase]} ↗</Link>
+          </div>
+        ) : (
+          <div className={styles.box}>
+            <p className={styles.tag}>{copy.browse}</p>
+            <div className={styles.listLinks}>
+              {strands.map(strand => (
+                <Link className={styles.programmeCover} key={strand.slug} href={url("programming/" + strand.slug)}>
+                  {covers[strand.slug] ? <Image src={covers[strand.slug]} alt="" fill sizes="(max-width: 1023px) 45vw, 20vw" /> : null}
+                  <span>{strand.title}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        );
+      case 2:
+        return phase >= 1 ? (
+          <div className={styles.box}>
+            <h3>{copy.guide}</h3>
+            <ul className={styles.rows}>
+              {copy.services.map(service => <li key={service}>{service}</li>)}
+              <li className={phase >= 2 ? styles.featured : undefined}>
+                {copy.rooms}{phase >= 2 ? <small>{copy.tonight}</small> : null}
+              </li>
+            </ul>
+            {phase === 3 ? <div className={styles.actions}><Link className={styles.action} href={url("pilot#music-schedule")}>{copy.schedule} ↗</Link></div> : null}
+          </div>
+        ) : null;
+      case 3:
+        return phase >= 2 ? (
+          <div className={styles.box}>
+            <ul className={styles.rows}><li>{copy.free}</li><li>{copy.full}</li></ul>
+            {phase === 3 ? <div className={styles.actions}><Link className={styles.action} href={url("pilot#friday-feature")}>{copy.feature} ↗</Link></div> : null}
+          </div>
+        ) : null;
+      case 4:
+        return phase >= 1 ? (
+          <div className={styles.box}>
+            <p className={styles.tag}>{copy.support}</p>
+            {phase >= 2 ? <ul className={styles.rows}>{copy.recipients.map(name => <li key={name}>{name}</li>)}</ul> : <p>{copy.rooms} · {copy.guide}</p>}
+            {phase === 3 ? <div className={styles.actions}><Link className={styles.action} href={url("pilot#revenue-share")}>{copy.fund} ↗</Link></div> : null}
+          </div>
+        ) : null;
+      case 5:
+        return (
+          <div className={styles.box}>
+            <p className={styles.tag}>{copy.doc}</p>
+            {phase >= 2 ? <ul className={styles.rows}>{copy.docSteps.map(step => <li key={step}>{step}</li>)}</ul> : null}
+            <div className={styles.actions}>
+              <Link className={styles.action} href={url(makingPath)}>{copy.making} ↗</Link>
+              {phase === 3 ? <Link className={styles.quietLink} href={url("programming")}>{copy.browse}</Link> : null}
+            </div>
+          </div>
+        );
+      default:
+        return null;
     }
-
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.find((entry) => entry.isIntersecting);
-      if (visible) setActive(visible.target.id);
-    }, { rootMargin: "-25% 0px -50% 0px" });
-
-    for (const scene of storyScenes) {
-      const section = document.getElementById(scene.id);
-      if (section) observer.observe(section);
-    }
-    return () => observer.disconnect();
-  }, []);
-
-  function choose(next: StoryChoice) {
-    setChoice(next);
-    try {
-      window.sessionStorage.setItem(choiceStorageKey, next);
-    } catch {
-      // Session storage is a convenience for language changes and revisits.
-    }
-    window.history.replaceState(window.history.state, "", "#beyond-the-room");
-    const nextScene = document.getElementById("beyond-the-room");
-    nextScene?.focus({ preventScroll: true });
-    nextScene?.scrollIntoView({ block: "start" });
   }
 
-  return (
-    <div className={styles.journey}>
-      <section className={styles.hero} aria-labelledby="story-title">
-        <Image src="/images/story/first-note.webp" alt={copy.heroAlt} fill priority sizes="100vw" className={styles.heroImage} />
-        <div className={styles.heroCopy}>
-          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <h1 id="story-title">{title}</h1>
-          {description && <p className={styles.lede}>{description}</p>}
-          <div className={styles.actions}>
-            <a className="button" href="#arrival">{copy.start} <span aria-hidden="true">↓</span></a>
-            <Link className={styles.secondary} href={localisedPath(locale, "pilot")}>{copy.pilotLink} <span aria-hidden="true">↗</span></Link>
-          </div>
-        </div>
-        <span className={styles.heroCaption}>{copy.concept}</span>
-      </section>
-
-      <div className={styles.story}>
-        <nav className={styles.rail} aria-label={copy.chapterNav}>
-          <div>
-            {storyScenes.map((scene) => (
-              <a key={scene.id} href={`#${scene.id}`} aria-current={active === scene.id ? "step" : undefined}>{copy.scenes[scene.id].nav}</a>
-            ))}
-          </div>
-        </nav>
-
-        {storyScenes.map((scene) => {
-          const text = copy.scenes[scene.id];
-          const outcome = choice && "outcomes" in text ? text.outcomes[choice] : null;
-          return (
-            <section key={scene.id} id={scene.id} tabIndex={-1} className={styles.scene} data-active={active === scene.id} aria-labelledby={`${scene.id}-title`}>
-              <figure className={styles.picture}>
-                <Image src={`/images/story/${scene.image}`} alt={text.alt} fill sizes="(max-width: 760px) 100vw, 60vw" style={{ objectPosition: scene.position }} />
-                <figcaption>{copy.concept}</figcaption>
-              </figure>
-              <div className={styles.sceneCopy}>
-                <h2 id={`${scene.id}-title`}>{text.title}</h2>
-                <p>{text.body}</p>
-
-                {scene.id === "first-set" && (
-                  <fieldset className={styles.choices}>
-                    <legend>{copy.choiceLabel}</legend>
-                    {storyChoices.map((option) => (
-                      <button type="button" key={option} aria-pressed={choice === option} onClick={() => choose(option)}>
-                        {copy.choices[option]} <span aria-hidden="true">↘</span>
-                      </button>
-                    ))}
-                  </fieldset>
-                )}
-                {outcome && (
-                  <div className={styles.outcome}>
-                    <h3>{outcome.title}</h3>
-                    <p>{outcome.body}</p>
-                    <Link href={localisedPath(locale, outcome.href)}>{outcome.link} <span aria-hidden="true">↗</span></Link>
-                  </div>
-                )}
-                {scene.id === "after-the-show" && <Link className="text-link" href={localisedPath(locale, "pilot#revenue-share")}>{copy.pilotLink} <span aria-hidden="true">↗</span></Link>}
-              </div>
-            </section>
-          );
-        })}
-      </div>
-
-      <section className={styles.editions}>
-        <div>
-          <h2>{copy.editionsTitle}</h2>
-          <p className="lede">{copy.editionsBody}</p>
-          <div className={styles.editionLinks}>
-            <Link className="text-link" href={localisedPath(locale, "creators")}>{copy.creatorsLink} <span aria-hidden="true">↗</span></Link>
-            <Link className="text-link" href={localisedPath(locale, "cultural-protocols")}>{copy.protocolLink} <span aria-hidden="true">↗</span></Link>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+  return <ScrollJourney kind="home" locale={locale} title={title} chapters={chapters.home[locale]} renderPanel={panel} />;
 }

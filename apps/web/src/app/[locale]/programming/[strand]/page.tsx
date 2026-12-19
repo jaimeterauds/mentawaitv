@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Blocks } from "@/components/Blocks";
+import { MakingDocumentary } from "@/components/MakingDocumentary";
 import { getSite, getStrand, getStrands, strandSlugs } from "@/lib/content";
 import { isLocale, localisedPath, locales } from "@/lib/i18n";
 import { alternates } from "@/lib/meta";
@@ -26,6 +27,7 @@ export default async function StrandPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const item = getStrand(strand, locale);
   if (!item) notFound();
+  if (strand === "building-mentawai-one") return <MakingDocumentary locale={locale} />;
   const site = getSite(locale);
   return (
     <>

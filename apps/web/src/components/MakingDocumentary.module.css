@@ -1,0 +1,30 @@
+.documentary { background: #0b1918; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(36rem, 81svh, 54rem);
+  background: #172422;
+}
+.art { object-fit: cover; object-position: 66% 54%; z-index: -2; }
+.hero::after {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg,#0a1513e8,#0a15135f 70%), linear-gradient(0deg,#0b1918ea,transparent 59%);
+}
+.caption { position: absolute; top: .85rem; right: 1rem; padding: .22rem .48rem; border-radius: .25rem; background: #11201fe6; color: #eeede4; font-size: .7rem; }
+.heroBody { width: min(100%, 1380px); margin: 0 auto; padding: clamp(2rem, 7vw, 5.5rem) clamp(1.2rem, 6vw, 5rem); }
+.heroBody h1 { max-width: 10ch; font-size: clamp(3.65rem, 11vw, 9rem); line-height: .86; letter-spacing: -.055em; margin-bottom: .2em; }
+.heroBody :global(.lede) { max-width: 37rem; margin-bottom: 1.3rem; }
+.chapters { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); padding: 0; margin: 0; list-style: none; }
+.chapters li { padding: .85rem .1rem 0; border-top: 2px solid var(--family); }
+.chapters p { color: var(--text-2); }
+.documentary section[id] { scroll-margin-top: var(--tv-header-height); }
+@media (max-width: 680px) {
+  .hero { min-height: 34rem; }
+  .art { object-position: 69% center; }
+  .hero::after { background: linear-gradient(0deg,#0b1918f5,#0b19187a 58%,#0b19182b); }
+}

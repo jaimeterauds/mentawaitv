@@ -18,7 +18,13 @@ export function LanguageSwitch({ current, label }: { current: Locale; label: str
           aria-current={locale === current ? "true" : undefined}
           onClick={(event) => {
             document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; samesite=lax`;
-            if (window.location.hash) event.currentTarget.hash = window.location.hash;
+            const journey = document.querySelector<HTMLElement>("[data-scroll-chapter-current]");
+            const active = journey?.dataset.scrollChapterCurrent;
+            const hash = window.location.hash;
+            const target = hash ? document.getElementById(hash.slice(1)) : null;
+            if (target && !journey?.contains(target)) event.currentTarget.hash = hash;
+            else if (active) event.currentTarget.hash = active;
+            else if (hash) event.currentTarget.hash = hash;
           }}
         >
           {localeLabels[locale].short}

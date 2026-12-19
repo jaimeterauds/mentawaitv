@@ -21,10 +21,11 @@ export default async function HomePage({ params }: Props) {
   const page = getPage("home", locale);
   if (!page) notFound();
   const hero = page.blocks.find((block) => block.type === "hero");
+  const strands = getStrands(locale);
   return (
     <>
-      <HomeJourney locale={locale} eyebrow={hero?.eyebrow} title={hero?.title ?? page.title} description={hero?.body ?? page.description} />
-      <Blocks blocks={page.blocks.filter((block) => block !== hero)} locale={locale} site={getSite(locale)} strands={getStrands(locale)} />
+      <HomeJourney locale={locale} title={hero?.title ?? page.title} strands={strands} />
+      <Blocks blocks={page.blocks.filter((block) => block !== hero)} locale={locale} site={getSite(locale)} strands={strands} />
     </>
   );
 }

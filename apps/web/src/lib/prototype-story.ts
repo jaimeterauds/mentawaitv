@@ -1,0 +1,131 @@
+import type { Locale } from "./i18n";
+
+export type ViewMode = "visit" | "watch";
+export type Phase = 0 | 1 | 2 | 3;
+export type Asset = { src: string; focus?: string; mobileFocus?: string };
+export type Shot = Asset & { inset?: Asset };
+type Four<T> = readonly [T, T, T, T];
+
+export type Chapter = {
+  id: string;
+  desktop: number;
+  mobile: number;
+  mobilePanelAt?: number;
+  shots: Four<Shot>;
+  label: string;
+  titles: Four<string>;
+  detail: string;
+};
+
+type ChapterLayout = Pick<Chapter, "id" | "desktop" | "mobile" | "mobilePanelAt" | "shots">;
+type ChapterText = Pick<Chapter, "label" | "titles" | "detail">;
+
+const concept = (name: string, focus?: string, mobileFocus?: string): Asset => ({
+  src: "/images/prototype/" + name + ".webp", focus, mobileFocus
+});
+const existing = (name: string, focus?: string, mobileFocus?: string): Asset => ({
+  src: "/images/story/" + name + ".webp", focus, mobileFocus
+});
+const hold = (shot: Shot): Four<Shot> => [shot, shot, shot, shot];
+
+const shoreline = concept("approach", "50% 49%", "58% 52%");
+const soundcheck = existing("listening-room", "51% 44%", "38% 46%");
+const camera = existing("beyond-the-room", "55% 44%", "59% 48%");
+const stage = existing("first-note", "61% 46%", "72% 50%");
+export const makingImage = concept("field-record", "60% 55%", "65% 55%");
+export const makingPath = "programming/building-mentawai-one";
+
+const homeLayout: ChapterLayout[] = [
+  { id: "arrival", desktop: 85, mobile: 65, shots: hold(shoreline) },
+  { id: "island-programmes", desktop: 115, mobile: 100, mobilePanelAt: 0.72, shots: [
+    concept("surf", "53% 49%"), concept("food", "51% 48%"),
+    concept("conservation", "59% 46%"), concept("waterfront", "53% 50%")
+  ] },
+  { id: "island-guide", desktop: 90, mobile: 70, mobilePanelAt: 0.54, shots: hold(concept("guide-room", "66% 48%", "67% 46%")) },
+  { id: "beyond-the-room", desktop: 95, mobile: 76, mobilePanelAt: 0.66, shots: [
+    soundcheck, soundcheck, { ...camera, inset: soundcheck }, camera
+  ] },
+  { id: "after-the-show", desktop: 85, mobile: 66, mobilePanelAt: 0.64, shots: hold(existing("after-the-show", "52% 43%")) },
+  { id: "the-making", desktop: 95, mobile: 74, mobilePanelAt: 0.43, shots: hold(makingImage) },
+];
+
+const pilotLayout: ChapterLayout[] = [
+  { id: "island-guide", desktop: 85, mobile: 66, mobilePanelAt: 0.66, shots: hold(concept("guest-room", "60% 50%", "66% 49%")) },
+  { id: "music-schedule", desktop: 100, mobile: 82, mobilePanelAt: 0.38, shots: hold(existing("arriving-at-dusk", "58% 45%", "57% 49%")) },
+  { id: "friday-feature", desktop: 95, mobile: 76, mobilePanelAt: 0.68, shots: [
+    stage, stage, { ...stage, inset: camera }, stage
+  ] },
+  { id: "venue-station", desktop: 100, mobile: 78, mobilePanelAt: 0.57, shots: hold(concept("station", "59% 52%")) },
+  { id: "revenue-share", desktop: 110, mobile: 84, mobilePanelAt: 0.76, shots: hold(concept("settlement", "60% 46%", "66% 47%")) },
+  { id: "artist-fund", desktop: 95, mobile: 74, mobilePanelAt: 0.61, shots: hold(concept("artist-travel", "56% 46%")) },
+];
+
+const homeText: Record<Locale, ChapterText[]> = {
+  en: [
+    { label: "Arrival", titles: ["Siberut, at first light.", "Stories from Siberut.", "Told from Siberut.", "A day on the island."],
+      detail: "A channel shaped by the people who live here. Mentawai TV would bring the island’s stories, performances and everyday life into view." },
+    { label: "Island life", titles: ["First light on the water.", "Where our food comes from.", "The work of conservation.", "Six ways into island life."],
+      detail: "Life on the island reaches the screen through surf, food, conservation, Indigenous stories, performance and the making of Mentawai One." },
+    { label: "Island guide", titles: ["Turn on the TV.", "Find your way around Siberut.", "Who’s playing tonight?", "Open the weekly guide."],
+      detail: "On a participating television, the proposed guide would open at startup. One free screen for transport, food, activities and tonight’s music." },
+    { label: "The live set", titles: ["One last check before the set.", "Then the room goes quiet.", "The room meets the camera.", "The set can travel."],
+      detail: "A local crew carries the sound of the room to another screen. The island channel would carry the featured opening, and venue stations would offer the full set and agreed replays." },
+    { label: "After the show", titles: ["The room empties.", "Follow the room you found.", "Who earns from the next set?", "Give the next show a start."],
+      detail: "A share of each subscription would return to the venue. The Universal Artist Fund would pool its share across stations to support agreed fees and travel." },
+    { label: "The documentary", titles: ["Long before opening.", "The Making of Mentawai", "A record of the choices that shape a place.", "Follow the documentary."],
+      detail: "The documentary follows the development of Mentawai One through to launch, from early conversations and decisions to work on the ground and preparations to open." },
+  ],
+  id: [
+    { label: "Tiba", titles: ["Fajar di Siberut.", "Kisah dari Siberut.", "Diceritakan dari Siberut.", "Sehari di pulau ini."],
+      detail: "Sebuah kanal yang dibentuk oleh orang-orang yang tinggal di sini. Mentawai TV direncanakan membawa kisah, pertunjukan, dan kehidupan sehari-hari di pulau ini ke layar." },
+    { label: "Kehidupan pulau", titles: ["Cahaya pertama di laut.", "Dari mana makanan kita berasal.", "Kerja konservasi.", "Enam cara mengenal kehidupan pulau."],
+      detail: "Kehidupan pulau hadir di layar lewat selancar, kuliner, konservasi, kisah masyarakat adat, seni pertunjukan, dan perjalanan pembangunan Mentawai One." },
+    { label: "Panduan pulau", titles: ["Nyalakan TV.", "Temukan jalan Anda di Siberut.", "Siapa yang tampil malam ini?", "Buka panduan mingguan."],
+      detail: "Panduan ini direncanakan terbuka saat TV peserta uji coba dinyalakan. Informasi transportasi, tempat makan, kegiatan, dan musik malam ini dapat diakses gratis." },
+    { label: "Pertunjukan", titles: ["Pemeriksaan terakhir sebelum tampil.", "Lalu ruangan hening.", "Pertunjukan masuk ke bingkai kamera.", "Musik terdengar lebih jauh."],
+      detail: "Kru lokal membawa suara panggung ke layar lain. Kanal pulau akan menayangkan bagian pembuka, sementara kanal tempat pertunjukan menyediakan siaran lengkap dan tayangan ulang yang disetujui." },
+    { label: "Usai acara", titles: ["Ruangan mulai kosong.", "Ikuti panggung yang Anda temukan.", "Siapa yang menerima bagi hasil?", "Dukung pertunjukan berikutnya."],
+      detail: "Sebagian langganan kembali ke pengelola tempat. Dana Artis Universal menghimpun bagiannya dari semua kanal untuk mendukung honor dan perjalanan sesuai kesepakatan." },
+    { label: "Dokumenter", titles: ["Jauh sebelum pembukaan.", "The Making of Mentawai", "Catatan keputusan yang membentuk sebuah tempat.", "Ikuti dokumenternya."],
+      detail: "Dokumenter ini mengikuti pembangunan Mentawai One hingga peluncuran, dari percakapan awal dan keputusan hingga pekerjaan di lapangan dan persiapan pembukaan." },
+  ],
+};
+
+const pilotText: Record<Locale, ChapterText[]> = {
+  en: [
+    { label: "Island guide", titles: ["You’ve just arrived.", "The island guide opens.", "See what’s happening tonight.", "Explore the island guide."],
+      detail: "An eight-week pilot would put the free island guide on participating TVs. Transport, dining, activities and live music would all be available without an account." },
+    { label: "Sample week", titles: ["Three venues.", "Six shows you can attend.", "One stream from each room.", "The Friday feature rotates."],
+      detail: "Each of the three sample venues hosts two in-person shows and streams one set. The free opening segment rotates between the venues. Times are local (WIB)." },
+    { label: "Friday feature", titles: ["Friday, 19:30 WIB.", "The opening set goes live.", "In the room or on TV?", "Continue to the venue station."],
+      detail: "A visiting artist and local opener take the stage. See how the guide would help you go in person or watch the free opening on TV." },
+    { label: "Venue station", titles: ["Open the venue station.", "Follow for free.", "Unlock more of the set.", "Keep watching after your stay."],
+      detail: "Follow a venue for reminders. A station subscription would unlock its full streams and approved replays. The subscription would belong to the viewer’s account." },
+    { label: "Revenue share", titles: ["A month for one station.", "Start with receipts and deductions.", "Split what the station actually receives.", "Try the monthly split."],
+      detail: "The venue, Mentawai TV and the pooled artist fund share net receipts. The price, deductions and amounts shown are illustrative." },
+    { label: "Artist fund", titles: ["One fund across the island.", "Agree the fee before travel.", "Help cover the cost of the trip.", "What the pilot would measure."],
+      detail: "The Universal Artist Fund could top up an agreed artist fee or cover approved travel and accommodation. A starting reserve backs the first commitments." },
+  ],
+  id: [
+    { label: "Panduan pulau", titles: ["Anda baru saja tiba.", "Panduan pulau terbuka.", "Lihat agenda malam ini.", "Jelajahi panduan pulau."],
+      detail: "Dalam uji coba delapan minggu, panduan pulau akan tersedia gratis di TV peserta. Informasi transportasi, kuliner, kegiatan, dan musik bisa dibuka tanpa akun." },
+    { label: "Contoh jadwal", titles: ["Tiga tempat pertunjukan.", "Enam pertunjukan di lokasi.", "Satu siaran dari tiap panggung.", "Siaran pilihan Jumat bergilir."],
+      detail: "Ketiga tempat contoh masing-masing mengadakan dua pertunjukan dan menyiarkan satu sesi. Bagian pembuka gratis bergilir di antara ketiganya. Semua waktu dalam WIB." },
+    { label: "Pilihan Jumat", titles: ["Jumat, 19.30 WIB.", "Sesi pembuka mulai disiarkan.", "Datang langsung atau lewat TV?", "Lanjutkan ke kanal tempat."],
+      detail: "Artis tamu dan penampil pembuka lokal naik panggung. Lihat cara panduan mengarahkan Anda untuk datang atau menyaksikan bagian pembuka gratis di TV." },
+    { label: "Kanal tempat", titles: ["Buka kanal tempat pertunjukan.", "Ikuti gratis.", "Buka akses ke siaran lengkap.", "Terus menonton setelah pulang."],
+      detail: "Ikuti sebuah tempat untuk mendapat pengingat. Langganan kanal membuka siaran lengkap dan tayangan ulang yang disetujui. Langganan melekat pada akun penonton." },
+    { label: "Pembagian pendapatan", titles: ["Sebulan untuk satu kanal.", "Mulai dari penerimaan dan potongan.", "Bagikan penerimaan bersih.", "Coba pembagian bulanan."],
+      detail: "Penerimaan bersih dibagi antara pengelola tempat, Mentawai TV, dan dana bersama untuk artis. Harga, potongan, dan jumlah pembayaran di sini merupakan contoh." },
+    { label: "Dana artis", titles: ["Satu dana untuk seluruh pulau.", "Sepakati honor sebelum berangkat.", "Bantu menanggung biaya perjalanan.", "Apa yang diuji dalam pilot."],
+      detail: "Dana Artis Universal dapat menambah honor yang disepakati atau menutup biaya perjalanan dan penginapan yang disetujui. Dana awal menjamin komitmen pertama." },
+  ],
+};
+
+const build = (layout: ChapterLayout[], copy: ChapterText[]) =>
+  layout.map((scene, index): Chapter => ({ ...scene, ...copy[index] }));
+
+export const chapters = {
+  home: { en: build(homeLayout, homeText.en), id: build(homeLayout, homeText.id) },
+  pilot: { en: build(pilotLayout, pilotText.en), id: build(pilotLayout, pilotText.id) }
+};
