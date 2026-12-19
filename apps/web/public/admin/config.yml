@@ -96,6 +96,11 @@ collections:
         widget: "list"
         i18n: true
         types:
+          - label: "Mentawai TV pilot preview"
+            name: "pilot"
+            widget: "object"
+            fields:
+              - {label: "Preview", name: "preview", widget: "hidden", default: "pilot", required: false}
           - label: "Hero"
             name: "hero"
             widget: "object"

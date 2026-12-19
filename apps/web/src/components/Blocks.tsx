@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Block, Site, Strand } from "@/lib/content";
 import { localisedPath, type Locale } from "@/lib/i18n";
 import { FilmPlayer } from "./FilmPlayer";
+import { Pilot } from "./Pilot";
 
 type Ctx = { locale: Locale; site: Site; strands: Strand[] };
 
@@ -23,6 +24,8 @@ function Heading({ eyebrow, title, body, level = 2 }: { eyebrow?: string; title?
 function renderBlock(block: Block, index: number, ctx: Ctx) {
   const { locale, site, strands } = ctx;
   switch (block.type) {
+    case "pilot":
+      return <Pilot key={index} locale={locale} />;
     case "hero":
       return (
         <section className="hero" key={index}>

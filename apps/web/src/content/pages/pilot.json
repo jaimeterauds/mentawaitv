@@ -1,0 +1,16 @@
+{
+  "en": {
+    "order": 9,
+    "showInNav": true,
+    "navLabel": "Pilot",
+    "title": "The Mentawai TV Pilot",
+    "description": "Explore the proposed Mentawai TV pilot, from the Siberut island guide and weekly live music to venue subscriptions, revenue sharing and the Universal Artist Fund.",
+    "blocks": [{ "type": "pilot" }]
+  },
+  "id": {
+    "navLabel": "Uji Coba",
+    "title": "Uji Coba Mentawai TV",
+    "description": "Jelajahi usulan uji coba Mentawai TV, dari panduan Pulau Siberut dan jadwal musik hingga langganan kanal, pembagian pendapatan, dan Dana Artis Universal.",
+    "blocks": [{ "type": "pilot" }]
+  }
+}
