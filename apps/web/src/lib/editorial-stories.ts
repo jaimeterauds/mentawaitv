@@ -112,38 +112,38 @@ const beats: Record<EditorialStoryKind, Beat[]> = {
   making: [
     {
       id: "documentary-opening", pace: [89, 68], shots: [record, record, record, questions],
-      en: ["The documentary", ["The Making of Mentawai", "A record from the beginning.", "Follow the development to launch.", "Start with the first questions."],
-        "An in-development documentary about the people and decisions shaping Mentawai One. The film follows the work through to launch."],
-      idCopy: ["Dokumenter", ["The Making of Mentawai", "Catatan sejak awal.", "Ikuti pembangunan hingga peluncuran.", "Mulai dari pertanyaan pertama."],
-        "Dokumenter dalam pengembangan tentang orang-orang dan keputusan yang membentuk Mentawai One. Film ini mengikuti pekerjaannya hingga peluncuran."]
+      en: ["The documentary", ["The Making of Mentawai", "An island with much to protect.", "What could development make possible?", "What must it protect?"],
+        "Can Mentawai One create more opportunity for people on Siberut while protecting the forests, reefs and ways of life they value? The documentary follows that question through to opening."],
+      idCopy: ["Dokumenter", ["The Making of Mentawai", "Banyak yang perlu dijaga di pulau ini.", "Peluang apa yang bisa tercipta?", "Apa yang harus dijaga?"],
+        "Bisakah Mentawai One membuka lebih banyak peluang bagi warga Siberut sambil menjaga hutan, terumbu karang, dan cara hidup yang mereka hargai? Dokumenter ini mengikuti pertanyaan itu hingga pembukaan."]
     },
     {
       id: "first-questions", pace: [83, 65], shots: [questions, questions, questions, plans],
-      en: ["First questions", ["Begin by listening.", "Record the questions people raise.", "Follow what is still open.", "Bring those questions into the decisions."],
-        "Early conversations and visits shape what the documentary should follow. The chapter would use dated, permission-cleared field records."],
-      idCopy: ["Pertanyaan awal", ["Mulai dengan mendengarkan.", "Catat pertanyaan yang diajukan.", "Ikuti hal yang masih terbuka.", "Bawa pertanyaan itu ke proses pengambilan keputusan."],
-        "Percakapan dan kunjungan awal membentuk arah dokumenter. Bab ini akan memakai catatan lapangan bertanggal yang telah mendapat izin."]
+      en: ["The island", ["Long before the surf boats arrived.", "Lives shaped by forest and sea.", "The waves drew a new audience.", "Who decides what comes next?"],
+        "The series begins with Mentawai communities and their relationship with the land and sea. It follows how surf tourism changed the islands’ profile and what forest loss and pressures on reefs mean for people who live there."],
+      idCopy: ["Pulau", ["Jauh sebelum kapal peselancar tiba.", "Kehidupan yang dibentuk hutan dan laut.", "Ombak menarik perhatian dunia.", "Siapa yang menentukan arah selanjutnya?"],
+        "Serial ini bermula dari masyarakat Mentawai dan hubungan mereka dengan darat dan laut. Kisahnya menelusuri bagaimana wisata selancar membuat kepulauan ini semakin dikenal, serta dampak hilangnya hutan dan tekanan terhadap terumbu karang bagi warga."]
     },
     {
       id: "plans-and-decisions", pace: [94, 72], shots: still(plans),
-      en: ["Decisions and work", ["A plan meets the place.", "Compare the options.", "Return to the same places as work unfolds.", "Record what changed and why."],
-        "Pair dated observations with clearly identified drawings. The record distinguishes proposed work, actual milestones and decisions that remain open."],
-      idCopy: ["Keputusan dan pekerjaan", ["Rencana bertemu kondisi di lapangan.", "Bandingkan pilihannya.", "Kembali ke tempat yang sama seiring pekerjaan berjalan.", "Catat perubahan dan alasannya."],
-        "Pasangkan pengamatan bertanggal dengan gambar rencana berlabel. Catatan membedakan usulan pekerjaan, capaian yang terjadi, dan keputusan yang masih terbuka."]
+      en: ["How it began", ["A visit to Siberut in 2014.", "A scholarship opens a wider question.", "A partnership reshapes the plans in 2024.", "The plans meet the place."],
+        "Mentawai One traces its beginnings to Boedi Sentosa’s scholarship visit in 2014 and a partnership formed in 2024. The series follows the choices that came out of those years and the decisions still ahead."],
+      idCopy: ["Awal mula", ["Kunjungan ke Siberut pada 2014.", "Beasiswa memunculkan pertanyaan yang lebih luas.", "Kemitraan membentuk ulang rencana pada 2024.", "Rencana bertemu kenyataan di lapangan."],
+        "Mentawai One berawal dari kunjungan Boedi Sentosa terkait program beasiswa pada 2014 dan kemitraan yang terbentuk pada 2024. Serial ini mengikuti pilihan yang lahir dari perjalanan itu dan keputusan yang masih harus diambil."]
     },
     {
       id: "getting-ready", pace: [89, 70], shots: [plans, readiness, readiness, readiness],
-      en: ["Readiness", ["Readiness is work of its own.", "Follow testing and rehearsals.", "Show the people doing the checks.", "Carry the record toward opening."],
-        "A readiness chapter would document the work of testing, commissioning and rehearsing as those events are filmed and cleared."],
-      idCopy: ["Kesiapan", ["Kesiapan memerlukan pekerjaan tersendiri.", "Ikuti pengujian dan latihan.", "Perlihatkan orang yang melakukan pemeriksaan.", "Lanjutkan catatan menuju pembukaan."],
-        "Bab kesiapan akan mendokumentasikan pengujian, persiapan operasional, dan latihan setelah kegiatan tersebut direkam dan mendapat izin."]
+      en: ["Forest protection", ["A larger park is the long-term goal.", "Start with the forest that stands today.", "Follow the work to restore what was lost.", "What would lasting protection look like?"],
+        "Mentawai One aims to help extend Siberut National Park to cover 85% of the island and restore degraded forest. The film will follow how communities shape that work and what is delivered over time."],
+      idCopy: ["Perlindungan hutan", ["Memperluas taman nasional adalah tujuan jangka panjang.", "Mulai dari hutan yang masih berdiri.", "Ikuti upaya memulihkan hutan.", "Seperti apa perlindungan yang bertahan lama?"],
+        "Mentawai One bertujuan membantu memperluas Taman Nasional Siberut hingga mencakup 85% pulau dan memulihkan hutan yang rusak. Film ini akan mengikuti peran masyarakat dalam membentuk upaya tersebut dan hasilnya dari waktu ke waktu."]
     },
     {
       id: "launch-record", pace: [86, 64], shots: still(readiness),
-      en: ["Launch", ["Follow the journey through to launch.", "Record what was ready to open.", "Hear how people experienced it.", "Add the opening chapter to the record."],
-        "The launch chapter joins the documentary once opening has happened and the footage is verified. Field notes and films will carry dates and appropriate credits."],
-      idCopy: ["Peluncuran", ["Ikuti perjalanan hingga peluncuran.", "Catat apa yang siap dibuka.", "Dengarkan pengalaman orang-orang.", "Tambahkan bab pembukaan ke catatan."],
-        "Bab peluncuran akan ditambahkan setelah pembukaan berlangsung dan rekaman terverifikasi. Film dan catatan lapangan akan memuat tanggal dan kredit yang sesuai."]
+      en: ["To opening", ["Follow the work through to opening.", "See what gets tested and changed.", "Find out what is ready to open.", "Return to the people who were there at the start."],
+        "The film returns to the same people and places through setbacks, fieldwork and preparations to open. At opening, it asks what was delivered and what still needs work."],
+      idCopy: ["Menuju pembukaan", ["Ikuti prosesnya hingga pembukaan.", "Lihat apa yang diuji dan diubah.", "Cari tahu apa yang siap dibuka.", "Temui kembali orang-orang yang mengikuti proses ini sejak awal."],
+        "Film ini kembali menemui orang-orang dan mengunjungi tempat yang sama selama menghadapi kendala, bekerja di lapangan, dan bersiap untuk pembukaan. Saat pembukaan, film ini menanyakan apa yang sudah terwujud dan apa yang masih perlu dikerjakan."]
     }
   ],
 };

@@ -4,27 +4,43 @@ import { EditorialScrollStory } from "./EditorialScrollStory";
 
 const copy = {
   en: {
+    conservation: "What protection would mean for Siberut",
+    conservationBody: "For communities on Siberut, the forest is tied to food, water, livelihoods and ways of life. The documentary will follow how residents want the forest protected, how conservation is funded, and what happens as work on the ground begins.",
+    baseline: "47.3%",
+    parkToday: "Siberut National Park today, approximately 190,500 hectares",
+    target: "85%",
+    parkGoal: "Mentawai One’s long-term target for national park coverage",
+    parkSource: "Siberut National Park profile",
+    goalSource: "Mentawai One’s conservation goal",
     record: "The field record",
-    note: "The documentary follows Mentawai One through launch. This is the proposed editorial order for the films and dated field notes, which will be added after recording and clearance.",
+    note: "Mentawai TV is the documentary’s first home. Films and dated field notes will be added as they are recorded, verified and cleared for release.",
     format: [
-      ["Early visits", "Dated notes on questions, contributions and commitments from the first field visits."],
-      ["Decisions", "A record of the options, the decision and the evidence or feedback that shaped it."],
-      ["Work on the ground", "Documented progress alongside clearly marked plans and proposals."],
-      ["Preparation to open", "Records of readiness, testing and rehearsals as they are filmed."],
-      ["Launch", "Opening coverage after filming, verification and clearance."]
+      ["Mentawai before the project", "Island history, the rise of surf tourism and how changes to forests and reefs are experienced by people who live here."],
+      ["Where the idea began", "The 2014 scholarship visit, the partnership formed in 2024, and the choices that shaped the plans."],
+      ["What changes on the ground", "Dated visits that show what is proposed, what has been approved and what work has taken place."],
+      ["Preparing to open", "The tests, setbacks and decisions that shape what can open."],
+      ["The first opening", "A return to the people and places from the start to see what has changed and what remains to be done."]
     ],
     mediaTerms: "Published records will include a filming date, appropriate location and contributor credits. Cultural material requires agreement from the people it belongs to.",
     programming: "Explore the rest of the programming",
   },
   id: {
+    conservation: "Apa arti perlindungan bagi Siberut?",
+    conservationBody: "Bagi masyarakat Siberut, hutan berkaitan erat dengan pangan, air, mata pencaharian, dan cara hidup. Dokumenter ini akan mengikuti bagaimana warga ingin hutannya dilindungi, bagaimana konservasi didanai, dan apa yang terjadi saat pekerjaan di lapangan dimulai.",
+    baseline: "47,3%",
+    parkToday: "Cakupan Taman Nasional Siberut saat ini, sekitar 190.500 hektare",
+    target: "85%",
+    parkGoal: "Target jangka panjang Mentawai One untuk cakupan taman nasional",
+    parkSource: "Profil Taman Nasional Siberut",
+    goalSource: "Tujuan konservasi Mentawai One",
     record: "Catatan lapangan",
-    note: "Dokumenter mengikuti Mentawai One hingga peluncuran. Berikut urutan editorial untuk film dan catatan lapangan bertanggal yang akan ditambahkan setelah direkam dan disetujui.",
+    note: "Dokumenter ini pertama kali diperkenalkan melalui Mentawai TV. Film dan catatan lapangan bertanggal akan ditambahkan setelah direkam, diverifikasi, dan disetujui untuk diterbitkan.",
     format: [
-      ["Kunjungan awal", "Catatan bertanggal tentang pertanyaan, masukan, dan komitmen dari kunjungan lapangan pertama."],
-      ["Keputusan", "Rekam pilihan, keputusan, serta bukti atau masukan yang membentuknya."],
-      ["Pekerjaan di lapangan", "Perkembangan yang didokumentasikan, bersama rencana dan usulan yang diberi label jelas."],
-      ["Persiapan pembukaan", "Catatan kesiapan, pengujian, dan latihan seiring kegiatan tersebut direkam."],
-      ["Peluncuran", "Liputan pembukaan setelah perekaman, verifikasi, dan persetujuan."]
+      ["Mentawai sebelum proyek ini", "Sejarah kepulauan, perkembangan wisata selancar, serta bagaimana warga mengalami perubahan pada hutan dan terumbu karang."],
+      ["Dari mana gagasan ini bermula", "Kunjungan terkait beasiswa pada 2014, kemitraan yang terbentuk pada 2024, dan pilihan-pilihan yang membentuk rencana."],
+      ["Perubahan di lapangan", "Kunjungan bertanggal yang menunjukkan apa yang diusulkan, apa yang disetujui, dan pekerjaan apa yang sudah dilakukan."],
+      ["Bersiap untuk pembukaan", "Pengujian, kendala, dan keputusan yang menentukan apa saja yang siap dibuka."],
+      ["Pembukaan pertama", "Kembali menemui orang-orang dan mengunjungi tempat yang sama untuk melihat apa yang sudah berubah dan apa yang masih perlu dikerjakan."]
     ],
     mediaTerms: "Catatan yang diterbitkan akan memuat tanggal perekaman, lokasi yang boleh disebutkan, dan kredit kontributor. Materi budaya memerlukan persetujuan dari orang-orang yang memilikinya.",
     programming: "Jelajahi program lainnya",
@@ -36,6 +52,29 @@ export function MakingDocumentary({ locale }: { locale: Locale }) {
   return (
     <article data-documentary>
       <EditorialScrollStory kind="making" locale={locale} title="The Making of Mentawai" />
+      <section className="section split" id="conservation-goal" style={{ scrollMarginTop: "var(--tv-header-height)" }}>
+        <div className="prose">
+          <h2>{text.conservation}</h2>
+          <p className="lede">{text.conservationBody}</p>
+        </div>
+        <div className="facts">
+          <dl className="stats">
+            <div>
+              <dt>{text.parkToday}</dt>
+              <dd>{text.baseline}</dd>
+            </div>
+            <div>
+              <dt>{text.parkGoal}</dt>
+              <dd>{text.target}</dd>
+            </div>
+          </dl>
+          <p style={{ margin: "1rem 0 0" }}>
+            <a className="text-link" href="https://ksdae.kehutanan.go.id/kawasan-konservasi/100241003/">{text.parkSource} ↗</a>
+            {" · "}
+            <a className="text-link" href="https://www.mentawai.one/impact/conservation">{text.goalSource} ↗</a>
+          </p>
+        </div>
+      </section>
       <section className="section" id="documentary-chapters" style={{ scrollMarginTop: "var(--tv-header-height)" }}>
         <div className="heading"><h2>{text.record}</h2><p className="lede">{text.note}</p></div>
         <ol className="timeline">
