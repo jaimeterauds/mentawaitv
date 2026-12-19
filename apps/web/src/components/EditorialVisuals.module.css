@@ -13,7 +13,13 @@
 .coverMotion { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .coverMotion .art {
-    transform: translate3d(0, calc((var(--cover-progress, 0) - .4) * 13%), 0) scale(1.17);
+    transform: translate3d(
+      calc(-11% * var(--cover-progress, 0)),
+      calc(6% * var(--cover-progress, 0)), 0
+    ) scale(calc(1.10 + .19 * var(--cover-progress, 0)));
+  }
+  .coverMotion {
+    clip-path: inset(0 calc(6% * var(--cover-progress, 0)) 0 0);
   }
 }
 .cover::after {
@@ -62,6 +68,27 @@
 .shelf { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.15rem; }
 .collaborationCards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.15rem; }
 .collaborationCards .cardCopy { padding: 1.15rem clamp(1rem,3vw,1.6rem) 1.4rem; }
+@supports (view-timeline-name: --programme-card) {
+  @media (prefers-reduced-motion: no-preference) {
+    .collaborationCards .shelfCard { view-timeline-name: --programme-card; }
+    .collaborationCards .cardPicture .art {
+      animation: programme-arrival linear both;
+      animation-timeline: --programme-card;
+      animation-range: entry 0% cover 37%;
+    }
+    .collaborationCards .shelfCard:nth-child(even) { --programme-arrival-x: 10%; }
+    @keyframes programme-arrival {
+      from {
+        transform: translate3d(var(--programme-arrival-x, -10%), 9%, 0) scale(1.24);
+        clip-path: inset(17% 0 0);
+      }
+      to {
+        transform: translate3d(0, 0, 0) scale(1);
+        clip-path: inset(0);
+      }
+    }
+  }
+}
 .shelfCard {
   display: grid;
   align-content: start;
@@ -75,7 +102,7 @@
 }
 .shelfCard:hover { border-color: var(--signal); }
 .shelfCard[data-featured="true"] { grid-column: span 2; }
-.cardPicture { position: relative; aspect-ratio: 16/9; min-height: 170px; background: #142a25; }
+.cardPicture { position: relative; aspect-ratio: 16/9; min-height: 170px; overflow: hidden; background: #142a25; }
 .shelfCard[data-featured="true"] .cardPicture { aspect-ratio: 23/9; }
 .cardPicture .imageStatus { top: .48rem; right: .5rem; font-size: .68rem; }
 .cardCopy { padding: .88rem clamp(.9rem,2vw,1.35rem) 1.1rem; }

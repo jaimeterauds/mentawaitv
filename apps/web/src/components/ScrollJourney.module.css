@@ -31,18 +31,45 @@
 .art, .incoming { object-fit: cover; object-position: var(--focus); transform: scale(calc(1 + .045 * var(--shot-progress))); }
 .incoming { opacity: var(--shot-fade); transform: scale(1.012); }
 .journey[data-journey="home"] {
-  --parallax-progress: 0;
-  --parallax-span: 11%;
-  --parallax-scale: 1.14;
+  --camera-progress: 0;
+  --scene-crossing: 0;
+  --camera-pan: 16%;
+  --camera-rise: 8%;
+  --camera-scale: 1.19;
+  --camera-push: .1;
 }
-.journey[data-journey="home"] :is(.art, .incoming) {
-  transform: translate3d(0, calc((.5 - var(--parallax-progress)) * var(--parallax-span)), 0) scale(var(--parallax-scale));
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.media[data-next-scene] .scene[data-scene="current"] {
+  transform: translate3d(calc(-28% * var(--scene-crossing)), 0, 0);
 }
-.journey[data-journey="home"][data-scroll-phase="3"] .incoming {
-  transform: translate3d(0, calc(.5 * var(--parallax-span)), 0) scale(var(--parallax-scale));
+.scene[data-scene="incoming"] {
+  --incoming-progress: var(--camera-progress);
+  clip-path: inset(0 0 0 calc(100% * (1 - var(--scene-crossing))));
+}
+@supports (mask-image: linear-gradient(transparent, #000)) {
+  .scene[data-scene="incoming"] {
+    --scene-edge: calc(100% * (1 - var(--scene-crossing)));
+    --scene-feather: calc(26% * var(--scene-crossing) * (1 - var(--scene-crossing)));
+    clip-path: none;
+    mask-image: linear-gradient(var(--scene-direction, to right), transparent calc(var(--scene-edge) - var(--scene-feather)), #000 var(--scene-edge));
+  }
+}
+.journey[data-scroll-phase="3"] .scene[data-scene="incoming"] { --incoming-progress: 0; }
+.scene .art {
+  transform: translate3d(
+    calc((.5 - var(--camera-progress)) * var(--camera-pan)),
+    calc((.5 - var(--camera-progress)) * var(--camera-rise)), 0
+  ) scale(calc(var(--camera-scale) + var(--camera-progress) * var(--camera-push)));
+}
+.scene .incoming {
+  opacity: 1;
+  transform: translate3d(
+    calc((.5 - var(--incoming-progress)) * var(--camera-pan) + (1 - var(--scene-crossing)) * 6%),
+    calc((.5 - var(--incoming-progress)) * var(--camera-rise)), 0
+  ) scale(calc(var(--camera-scale) + var(--incoming-progress) * var(--camera-push) + (1 - var(--scene-crossing)) * .12));
 }
 .journey[data-journey="home"] :is(.headline, .mobileTitle) {
-  transform: translateY(calc(-10px * var(--parallax-progress)));
+  transform: translate3d(calc(-1.6rem * var(--scene-crossing)), calc(-1.25rem * var(--camera-progress)), 0);
 }
 .stage::after {
   position: absolute;
@@ -228,7 +255,25 @@
 
 @media (max-width: 1023px) {
   .journey { --pin-height: clamp(235px, 42svh, 380px); --chapter-hold: 8svh; }
-  .journey[data-journey="home"] { --parallax-span: 9%; --parallax-scale: 1.12; }
+  .journey[data-journey="home"] {
+    --camera-pan: 10%;
+    --camera-rise: 12%;
+    --camera-scale: 1.17;
+    --camera-push: .07;
+    --scene-direction: to bottom;
+  }
+  .media[data-next-scene] .scene[data-scene="current"] {
+    transform: translate3d(0, calc(-24% * var(--scene-crossing)), 0);
+  }
+  .scene[data-scene="incoming"] {
+    clip-path: inset(calc(100% * (1 - var(--scene-crossing))) 0 0);
+  }
+  @supports (mask-image: linear-gradient(transparent, #000)) {
+    .scene[data-scene="incoming"] { clip-path: none; }
+  }
+  .journey[data-journey="home"] .mobileTitle {
+    transform: translateY(calc(-.8rem * var(--camera-progress)));
+  }
   .desktop, .inset { display: none; }
   .art, .incoming { object-position: var(--phone-focus); transform: none; }
   .stage::after { background: linear-gradient(0deg,#081410e8 0%,#08141015 65%); }

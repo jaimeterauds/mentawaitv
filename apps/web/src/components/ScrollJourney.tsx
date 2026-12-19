@@ -44,9 +44,37 @@ export function ScrollJourney({ kind, locale, title, introLabel, chapters, ancho
   const following = current.phase === 3
     ? chapters[current.index + 1]?.shots[0]
     : chapter.shots[current.phase + 1];
+  const nextShot = following && following.src !== shot.src ? following : undefined;
   const panel = renderPanel(current.index, current.phase, false);
   const initialArt = current.index === 0 && current.phase === 0;
   const guideTurnsOn = chapter.id === "island-guide" && current.phase === 1;
+  const currentArt = (
+    <Image
+      key={"current-" + shot.src}
+      src={shot.src}
+      alt=""
+      fill
+      sizes="100vw"
+      priority={initialArt}
+      loading={initialArt ? undefined : "eager"}
+      className={styles.art}
+      data-image-placement={shot.placement}
+      style={imageStyle(shot)}
+    />
+  );
+  const incomingArt = nextShot ? (
+    <Image
+      key={"next-" + nextShot.src}
+      src={nextShot.src}
+      alt=""
+      fill
+      sizes="100vw"
+      loading="eager"
+      className={styles.incoming}
+      data-image-placement={nextShot.placement}
+      style={imageStyle(nextShot)}
+    />
+  ) : null;
 
   useEffect(() => {
     const root = track.current;
@@ -84,7 +112,11 @@ export function ScrollJourney({ kind, locale, title, introLabel, chapters, ancho
       root.style.setProperty("--shot-progress", String(progress));
       root.style.setProperty("--shot-fade", String(quiet.matches ? 0 : fade));
       if (kind === "home") {
-        root.style.setProperty("--parallax-progress", String(clamp(distance / Math.max(1, bounds.height))));
+        const crossing = phase === 3
+          ? clamp((distance - travel) / Math.max(1, hold))
+          : clamp((progress - end + 0.22) / 0.22);
+        root.style.setProperty("--camera-progress", String(clamp(distance / Math.max(1, bounds.height))));
+        root.style.setProperty("--scene-crossing", String(crossing * crossing * (3 - 2 * crossing)));
       }
       root.dataset.sceneProgress = String(Math.round(progress * 100));
       setCurrent(previous => previous.index === index && previous.phase === phase ? previous : { index, phase });
@@ -135,32 +167,13 @@ export function ScrollJourney({ kind, locale, title, introLabel, chapters, ancho
       <h1 id={titleId} className={styles.sr}>{title}</h1>
       <div ref={pin} className={styles.pin}>
         <div className={styles.stage}>
-          <div className={styles.media} aria-hidden="true">
-            <Image
-              key={"current-" + shot.src}
-              src={shot.src}
-              alt=""
-              fill
-              sizes="100vw"
-              priority={initialArt}
-              loading={initialArt ? undefined : "eager"}
-              className={styles.art}
-              data-image-placement={shot.placement}
-              style={imageStyle(shot)}
-            />
-            {following && following.src !== shot.src ? (
-              <Image
-                key={"next-" + following.src}
-                src={following.src}
-                alt=""
-                fill
-                sizes="100vw"
-                loading="eager"
-                className={styles.incoming}
-                data-image-placement={following.placement}
-                style={imageStyle(following)}
-              />
-            ) : null}
+          <div className={styles.media} aria-hidden="true" data-next-scene={kind === "home" && nextShot ? "" : undefined}>
+            {kind === "home" ? (
+              <>
+                <div className={styles.scene} data-scene="current">{currentArt}</div>
+                {incomingArt ? <div className={styles.scene} data-scene="incoming">{incomingArt}</div> : null}
+              </>
+            ) : <>{currentArt}{incomingArt}</>}
             {shot.inset ? (
               <div className={styles.inset}>
                 <Image src={shot.inset.src} alt="" fill sizes="32vw" style={imageStyle(shot.inset)} data-image-placement={shot.inset.placement} />
