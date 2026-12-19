@@ -39,7 +39,7 @@
         "items": [
           { "tag": "Create", "title": "Island studios", "body": "A proposed digital studio for capturing and post-producing performances, documentaries and events, linked to the performing arts campus." },
           { "tag": "Train", "title": "Local talent first", "body": "Training pathways in camera, sound, editing and broadcast technology, so the people telling Mentawai stories increasingly come from Mentawai." },
-          { "tag": "Share", "title": "On demand and live", "body": "A planned streaming library, livestreams of flagship events and partnerships with regional and international media for wider distribution." },
+          { "tag": "Share", "title": "On demand and live", "body": "Explore the pilot guide and sample music schedule for Mentawai TV’s planned livestreams and on-demand library.", "href": "/pilot" },
           { "tag": "Protect", "title": "Consent by design", "body": "Cultural protocols developed with Mentawai communities govern what is filmed, who owns it and how it may be shared." }
         ]
       },
@@ -89,7 +89,7 @@
         "items": [
           { "tag": "Cipta", "title": "Studio pulau", "body": "Studio digital yang diusulkan untuk merekam dan menyunting pertunjukan, dokumenter, dan acara, terhubung dengan kampus seni pertunjukan." },
           { "tag": "Latih", "title": "Talenta lokal lebih dulu", "body": "Jalur pelatihan kamera, suara, penyuntingan, dan teknologi penyiaran, agar pencerita kisah Mentawai semakin banyak berasal dari Mentawai sendiri." },
-          { "tag": "Bagikan", "title": "Sesuai permintaan dan langsung", "body": "Perpustakaan streaming yang direncanakan, siaran langsung acara unggulan, dan kemitraan dengan media regional serta internasional untuk distribusi yang lebih luas." },
+          { "tag": "Bagikan", "title": "Siaran langsung dan tayangan ulang", "body": "Jelajahi panduan uji coba dan contoh jadwal musik untuk siaran langsung dan pustaka tayangan Mentawai TV yang direncanakan.", "href": "/pilot" },
           { "tag": "Lindungi", "title": "Persetujuan sejak awal", "body": "Protokol budaya yang disusun bersama komunitas Mentawai mengatur apa yang direkam, siapa pemiliknya, dan bagaimana boleh dibagikan." }
         ]
       },

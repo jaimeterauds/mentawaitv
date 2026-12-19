@@ -21,6 +21,7 @@ function pick<T>(data: Localised<T>, locale: Locale): T {
 export type Link = { label: string; href: string };
 
 export type Block =
+  | { type: "pilot" }
   | { type: "hero"; eyebrow?: string; title: string; body?: string; media?: string; poster?: string; ctaLabel?: string; ctaHref?: string }
   | { type: "intro"; eyebrow?: string; title: string; body: string }
   | { type: "cards"; eyebrow?: string; title: string; body?: string; items: { title: string; body: string; href?: string; tag?: string }[] }

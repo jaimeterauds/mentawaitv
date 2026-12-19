@@ -1,7 +1,7 @@
 {
   "en": {
     "siteName": "Mentawai TV",
-    "siteUrl": "https://www.mentawai.tv",
+    "siteUrl": "https://www.mentawaitv.com",
     "tagline": "Stories from Siberut, told from Siberut",
     "description": "Mentawai TV is the planned media and broadcasting platform of Mentawai One: documentaries, live events, performing arts, surf and conservation stories from Siberut Island, produced with the communities who live them.",
     "disclaimer": "Mentawai TV is a planned initiative of the Mentawai One programme. Programmes, facilities, partnerships and timelines described on this site are proposed and subject to feasibility, approvals and community consultation. Imagery may include artist impressions, conceptual renders and AI-assisted visuals.",
@@ -20,6 +20,7 @@
           { "label": "The Vision", "href": "/vision" },
           { "label": "Programming", "href": "/programming" },
           { "label": "Live Events", "href": "/live-events" },
+          { "label": "Pilot", "href": "/pilot" },
           { "label": "Roadmap", "href": "/roadmap" }
         ]
       },
@@ -68,6 +69,7 @@
           { "label": "Visi", "href": "/vision" },
           { "label": "Program", "href": "/programming" },
           { "label": "Acara Langsung", "href": "/live-events" },
+          { "label": "Uji Coba", "href": "/pilot" },
           { "label": "Peta Jalan", "href": "/roadmap" }
         ]
       },
