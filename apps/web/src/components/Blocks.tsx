@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Block, Site, Strand } from "@/lib/content";
 import { localisedPath, type Locale } from "@/lib/i18n";
@@ -28,11 +29,13 @@ function renderBlock(block: Block, index: number, ctx: Ctx) {
       return <Pilot key={index} locale={locale} />;
     case "hero":
       return (
-        <section className="hero" key={index}>
+        <section className={block.poster && !block.media ? "hero hero--illustrated" : "hero"} key={index}>
           {block.media ? (
             <video className="hero__media" autoPlay muted loop playsInline poster={block.poster} aria-hidden="true">
               <source src={block.media} type="video/mp4" />
             </video>
+          ) : block.poster ? (
+            <Image src={block.poster} alt="" fill priority sizes="100vw" className="hero__still" />
           ) : (
             <div className="hero__signal" aria-hidden="true" />
           )}
@@ -44,6 +47,7 @@ function renderBlock(block: Block, index: number, ctx: Ctx) {
               </Link>
             ) : null}
           </div>
+          {block.posterCaption && block.poster ? <p className="hero__caption">{block.posterCaption}</p> : null}
         </section>
       );
     case "intro":

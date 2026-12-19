@@ -12,9 +12,9 @@ export function SiteHeader({ site, pages, locale }: { site: Site; pages: Page[];
         <span className="wordmark__name">Mentawai</span>
         <span className="wordmark__tv">TV</span>
       </Link>
-      <input type="checkbox" id="nav-toggle" className="nav-toggle" aria-hidden="true" />
+      <input type="checkbox" id="nav-toggle" className="nav-toggle" aria-controls="site-navigation" />
       <label htmlFor="nav-toggle" className="nav-toggle__button">{site.ui.menu}</label>
-      <nav className="site-nav" aria-label={site.ui.mainNav}>
+      <nav id="site-navigation" className="site-nav" aria-label={site.ui.mainNav}>
         {nav.map((page) => (
           <Link key={page.slug} href={localisedPath(locale, page.slug)}>
             {page.navLabel}

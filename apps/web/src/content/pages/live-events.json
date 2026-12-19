@@ -10,7 +10,9 @@
         "type": "hero",
         "eyebrow": "Live Events",
         "title": "Front row, from anywhere.",
-        "body": "Mentawai TV plans to broadcast and stream the island's flagship moments, so that audiences who cannot travel can still share them, and those who can are inspired to come."
+        "body": "Mentawai TV plans to broadcast and stream the island's flagship moments, so that audiences who cannot travel can still share them, and those who can are inspired to come.",
+        "poster": "/images/story/live-events.webp",
+        "posterCaption": "Concept imagery"
       },
       {
         "type": "cards",
@@ -52,7 +54,9 @@
         "type": "hero",
         "eyebrow": "Acara Langsung",
         "title": "Barisan terdepan, dari mana saja.",
-        "body": "Mentawai TV berencana menyiarkan dan mengalirkan momen-momen unggulan pulau, agar penonton yang tidak dapat datang tetap bisa ikut merasakannya, dan mereka yang bisa datang terinspirasi untuk berkunjung."
+        "body": "Mentawai TV berencana menyiarkan dan mengalirkan momen-momen unggulan pulau, agar penonton yang tidak dapat datang tetap bisa ikut merasakannya, dan mereka yang bisa datang terinspirasi untuk berkunjung.",
+        "poster": "/images/story/live-events.webp",
+        "posterCaption": "Ilustrasi konsep"
       },
       {
         "type": "cards",

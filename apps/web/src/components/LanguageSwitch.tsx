@@ -16,8 +16,9 @@ export function LanguageSwitch({ current, label }: { current: Locale; label: str
           lang={localeLabels[locale].htmlLang}
           title={localeLabels[locale].name}
           aria-current={locale === current ? "true" : undefined}
-          onClick={() => {
+          onClick={(event) => {
             document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; samesite=lax`;
+            if (window.location.hash) event.currentTarget.hash = window.location.hash;
           }}
         >
           {localeLabels[locale].short}

@@ -10,7 +10,9 @@
         "type": "hero",
         "eyebrow": "Studios & Technology",
         "title": "Built on the island's digital backbone.",
-        "body": "Mentawai TV is planned as part of Mentawai One's wider technology strategy, sharing its data centres, fibre and connectivity, and delivered in phases as that infrastructure comes online."
+        "body": "Mentawai TV is planned as part of Mentawai One's wider technology strategy, sharing its data centres, fibre and connectivity, and delivered in phases as that infrastructure comes online.",
+        "poster": "/images/story/studio.webp",
+        "posterCaption": "Concept imagery"
       },
       {
         "type": "cards",
@@ -52,7 +54,9 @@
         "type": "hero",
         "eyebrow": "Studio & Teknologi",
         "title": "Dibangun di atas tulang punggung digital pulau.",
-        "body": "Mentawai TV direncanakan sebagai bagian dari strategi teknologi Mentawai One yang lebih luas, berbagi pusat data, jaringan serat optik, dan konektivitasnya, serta diwujudkan secara bertahap seiring infrastruktur itu beroperasi."
+        "body": "Mentawai TV direncanakan sebagai bagian dari strategi teknologi Mentawai One yang lebih luas, berbagi pusat data, jaringan serat optik, dan konektivitasnya, serta diwujudkan secara bertahap seiring infrastruktur itu beroperasi.",
+        "poster": "/images/story/studio.webp",
+        "posterCaption": "Ilustrasi konsep"
       },
       {
         "type": "cards",
