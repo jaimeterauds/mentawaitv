@@ -79,7 +79,7 @@ const homeText: Record<Locale, ChapterText[]> = {
     { label: "After the show", titles: ["The room empties.", "Follow the room you found.", "Who earns from the next set?", "Give the next show a start."],
       detail: "A share of each subscription would return to the venue. The Universal Artist Fund would pool its share across stations to support agreed fees and travel." },
     { label: "The documentary", titles: ["Long before opening.", "The Making of Mentawai", "A record of the choices that shape a place.", "Follow the documentary."],
-      detail: "The documentary follows the development of Mentawai One through to launch, from early conversations and decisions to work on the ground and preparations to open." },
+      detail: "Can Mentawai One create opportunity while protecting what makes Siberut distinctive? Follow the people and decisions shaping that question through to opening." },
   ],
   id: [
     { label: "Tiba", titles: ["Fajar di Siberut.", "Kisah dari Siberut.", "Diceritakan dari Siberut.", "Sehari di pulau ini."],
@@ -93,7 +93,7 @@ const homeText: Record<Locale, ChapterText[]> = {
     { label: "Usai acara", titles: ["Ruangan mulai kosong.", "Ikuti panggung yang Anda temukan.", "Siapa yang menerima bagi hasil?", "Dukung pertunjukan berikutnya."],
       detail: "Sebagian langganan kembali ke pengelola tempat. Dana Artis Universal menghimpun bagiannya dari semua kanal untuk mendukung honor dan perjalanan sesuai kesepakatan." },
     { label: "Dokumenter", titles: ["Jauh sebelum pembukaan.", "The Making of Mentawai", "Catatan keputusan yang membentuk sebuah tempat.", "Ikuti dokumenternya."],
-      detail: "Dokumenter ini mengikuti pembangunan Mentawai One hingga peluncuran, dari percakapan awal dan keputusan hingga pekerjaan di lapangan dan persiapan pembukaan." },
+      detail: "Bisakah Mentawai One membuka peluang sambil menjaga keunikan Siberut? Ikuti kisah orang-orang dan keputusan yang menentukan jawabannya hingga pembukaan." },
   ],
 };
 

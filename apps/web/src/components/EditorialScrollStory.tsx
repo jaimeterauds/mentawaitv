@@ -17,8 +17,9 @@ const copy = {
     signals: ["Stage and house audio", "Camera and local capture", "Edit and rights review", "Island channel and replay"],
     pilot: "See this in the pilot", protocols: "Explore cultural protocols",
     creatorPath: "The creator pathway", makerSteps: ["Develop an idea", "Learn by doing", "Make and review", "Share and credit"],
-    connect: "Get involved", documentary: "Documentary in development", outline: "Working chapter",
-    documentarySteps: ["Opening field record", "Early visits and conversations", "Decisions and dated observations", "Testing and preparation", "Opening coverage when filmed"],
+    connect: "Get involved", documentary: "Documentary in development", outline: "Planned chapter",
+    documentarySteps: ["Why this story is being told", "Life on the island and what is changing", "From the first visit to the decisions ahead", "Restoration and the proposed park expansion", "Fieldwork and the first opening"],
+    conservationGoal: "Explore the conservation goal",
     fieldRecord: "Explore the field record",
   },
   id: {
@@ -31,7 +32,8 @@ const copy = {
     pilot: "Lihat penerapannya dalam uji coba", protocols: "Jelajahi protokol budaya",
     creatorPath: "Jalur kreator", makerSteps: ["Kembangkan gagasan", "Belajar dengan praktik", "Buat dan tinjau", "Bagikan dan beri kredit"],
     connect: "Ikut terlibat", documentary: "Dokumenter dalam pengembangan", outline: "Rancangan bab",
-    documentarySteps: ["Catatan lapangan pembuka", "Kunjungan dan percakapan awal", "Keputusan dan pengamatan bertanggal", "Pengujian dan persiapan", "Liputan pembukaan setelah direkam"],
+    documentarySteps: ["Mengapa kisah ini dituturkan", "Kehidupan di pulau dan perubahannya", "Dari kunjungan awal hingga keputusan mendatang", "Pemulihan hutan dan rencana perluasan taman nasional", "Pekerjaan lapangan dan pembukaan pertama"],
+    conservationGoal: "Lihat tujuan konservasi",
     fieldRecord: "Jelajahi catatan lapangan",
   },
 };
@@ -67,6 +69,7 @@ export function EditorialScrollStory({ kind, locale, title }: {
         <div className={styles.box}>
           <p className={styles.tag}>{ui.outline}</p>
           <p><strong>{ui.documentarySteps[index]}</strong></p>
+          {phase === 3 && index === 3 ? <a href="#conservation-goal" className={styles.quietLink}>{ui.conservationGoal} ↓</a> : null}
           {phase === 3 && index === 4 ? <a href="#documentary-chapters" className={styles.quietLink}>{ui.fieldRecord} ↓</a> : null}
         </div>
       );
