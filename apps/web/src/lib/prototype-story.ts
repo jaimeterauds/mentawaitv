@@ -2,7 +2,13 @@ import type { Locale } from "./i18n";
 
 export type ViewMode = "visit" | "watch";
 export type Phase = 0 | 1 | 2 | 3;
-export type Asset = { src: string; focus?: string; mobileFocus?: string };
+export type Asset = {
+  src: string;
+  placement?: string;
+  focus?: string;
+  mobileFocus?: string;
+  review?: "community" | "field-record";
+};
 export type Shot = Asset & { inset?: Asset };
 type Four<T> = readonly [T, T, T, T];
 
@@ -20,44 +26,44 @@ export type Chapter = {
 type ChapterLayout = Pick<Chapter, "id" | "desktop" | "mobile" | "mobilePanelAt" | "shots">;
 type ChapterText = Pick<Chapter, "label" | "titles" | "detail">;
 
-const concept = (name: string, focus?: string, mobileFocus?: string): Asset => ({
-  src: "/images/prototype/" + name + ".webp", focus, mobileFocus
+const concept = (placement: string, name: string, focus?: string, mobileFocus?: string): Asset => ({
+  src: "/images/prototype/" + name + ".webp", placement, focus, mobileFocus
 });
-const existing = (name: string, focus?: string, mobileFocus?: string): Asset => ({
-  src: "/images/story/" + name + ".webp", focus, mobileFocus
+const existing = (placement: string, name: string, focus?: string, mobileFocus?: string): Asset => ({
+  src: "/images/story/" + name + ".webp", placement, focus, mobileFocus
 });
 const hold = (shot: Shot): Four<Shot> => [shot, shot, shot, shot];
 
-const shoreline = concept("approach", "50% 49%", "58% 52%");
-const soundcheck = existing("listening-room", "51% 44%", "38% 46%");
-const camera = existing("beyond-the-room", "55% 44%", "59% 48%");
-const stage = existing("first-note", "61% 46%", "72% 50%");
-export const makingImage = concept("field-record", "60% 55%", "65% 55%");
+const shoreline = concept("H01", "approach", "50% 49%", "58% 52%");
+const soundcheck = existing("H04A", "listening-room", "51% 44%", "38% 46%");
+const camera = existing("H04B", "beyond-the-room", "55% 44%", "59% 48%");
+const stage = existing("P03", "first-note", "61% 46%", "72% 50%");
+const makingImage = concept("H06", "field-record", "60% 55%", "65% 55%");
 export const makingPath = "programming/building-mentawai-one";
 
 const homeLayout: ChapterLayout[] = [
   { id: "arrival", desktop: 85, mobile: 65, shots: hold(shoreline) },
   { id: "island-programmes", desktop: 115, mobile: 100, mobilePanelAt: 0.72, shots: [
-    concept("surf", "53% 49%"), concept("food", "51% 48%"),
-    concept("conservation", "59% 46%"), concept("waterfront", "53% 50%")
+    concept("H02A", "surf", "53% 49%"), concept("H02B", "food", "51% 48%"),
+    concept("H02C", "conservation", "59% 46%"), concept("H02D", "waterfront", "53% 50%")
   ] },
-  { id: "island-guide", desktop: 90, mobile: 70, mobilePanelAt: 0.54, shots: hold(concept("guide-room", "66% 48%", "67% 46%")) },
+  { id: "island-guide", desktop: 90, mobile: 70, mobilePanelAt: 0.54, shots: hold(concept("H03", "guide-room", "66% 48%", "67% 46%")) },
   { id: "beyond-the-room", desktop: 95, mobile: 76, mobilePanelAt: 0.66, shots: [
     soundcheck, soundcheck, { ...camera, inset: soundcheck }, camera
   ] },
-  { id: "after-the-show", desktop: 85, mobile: 66, mobilePanelAt: 0.64, shots: hold(existing("after-the-show", "52% 43%")) },
+  { id: "after-the-show", desktop: 85, mobile: 66, mobilePanelAt: 0.64, shots: hold(existing("H05", "after-the-show", "52% 43%")) },
   { id: "the-making", desktop: 95, mobile: 74, mobilePanelAt: 0.43, shots: hold(makingImage) },
 ];
 
 const pilotLayout: ChapterLayout[] = [
-  { id: "island-guide", desktop: 85, mobile: 66, mobilePanelAt: 0.66, shots: hold(concept("guest-room", "60% 50%", "66% 49%")) },
-  { id: "music-schedule", desktop: 100, mobile: 82, mobilePanelAt: 0.38, shots: hold(existing("arriving-at-dusk", "58% 45%", "57% 49%")) },
+  { id: "island-guide", desktop: 85, mobile: 66, mobilePanelAt: 0.66, shots: hold(concept("P01", "guest-room", "60% 50%", "66% 49%")) },
+  { id: "music-schedule", desktop: 100, mobile: 82, mobilePanelAt: 0.38, shots: hold(existing("P02", "arriving-at-dusk", "58% 45%", "57% 49%")) },
   { id: "friday-feature", desktop: 95, mobile: 76, mobilePanelAt: 0.68, shots: [
-    stage, stage, { ...stage, inset: camera }, stage
+    stage, stage, { ...stage, inset: { ...camera, placement: undefined } }, stage
   ] },
-  { id: "venue-station", desktop: 100, mobile: 78, mobilePanelAt: 0.57, shots: hold(concept("station", "59% 52%")) },
-  { id: "revenue-share", desktop: 110, mobile: 84, mobilePanelAt: 0.76, shots: hold(concept("settlement", "60% 46%", "66% 47%")) },
-  { id: "artist-fund", desktop: 95, mobile: 74, mobilePanelAt: 0.61, shots: hold(concept("artist-travel", "56% 46%")) },
+  { id: "venue-station", desktop: 100, mobile: 78, mobilePanelAt: 0.57, shots: hold(concept("P04", "station", "59% 52%")) },
+  { id: "revenue-share", desktop: 110, mobile: 84, mobilePanelAt: 0.76, shots: hold(concept("P05", "settlement", "60% 46%", "66% 47%")) },
+  { id: "artist-fund", desktop: 95, mobile: 74, mobilePanelAt: 0.61, shots: hold(concept("P06", "artist-travel", "56% 46%")) },
 ];
 
 const homeText: Record<Locale, ChapterText[]> = {

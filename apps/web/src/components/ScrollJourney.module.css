@@ -60,6 +60,8 @@
   color: #f6eee4;
   background: #071312da;
   font-size: .72rem;
+  max-width: 75%;
+  text-align: right;
 }
 .guideScreen {
   position: absolute;
@@ -110,7 +112,7 @@
 .rail { position: relative; background: #0c1d1cf9; border-top: 1px solid var(--line); }
 .railTrack { height: 2px; background: #d5eee324; }
 .railTrack > div { height: 100%; transform: scaleX(var(--scroll-progress)); transform-origin: left; background: var(--stage-accent); }
-.chapterLinks { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); max-width: 1400px; margin: 0 auto; padding: 0 clamp(.4rem, 4.6vw, 4.5rem); }
+.chapterLinks { display: grid; grid-template-columns: repeat(var(--chapter-count,6), minmax(0,1fr)); max-width: 1400px; margin: 0 auto; padding: 0 clamp(.4rem, 4.6vw, 4.5rem); }
 .chapterLinks a {
   padding: .62rem .3rem .58rem;
   border-bottom: 2px solid transparent;
@@ -206,6 +208,9 @@
 .slider input { width: 100%; min-height: 30px; accent-color: var(--stage-accent); cursor: pointer; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
 .pair span { border: 1px solid var(--line); padding: .42rem .5rem; border-radius: 4px; font-size: .8rem; }
+.path { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .32rem; padding: 0; margin: 0 0 .5rem; list-style: none; }
+.path li { padding: .35rem .52rem; border-radius: 4px; background: #b8dbcc16; color: var(--stage-muted); font-size: .8rem; line-height: 1.35; }
+.path li[aria-current="step"] { background: #ffd1b0; color: #173029; font-weight: 700; }
 
 @media (max-width: 1023px) {
   .journey { --pin-height: clamp(235px, 42svh, 380px); --chapter-hold: 8svh; }
@@ -215,7 +220,7 @@
   .mobileTitle { display: block; margin: 0; max-width: 20ch; padding: .6rem .95rem .78rem; font: 600 clamp(1.55rem, 5vw, 2.6rem)/1.02 var(--font-serif), Georgia, serif; }
   .caption { top: .55rem; right: .6rem; font-size: .66rem; }
   .guideScreen { top: 24%; right: 13%; width: min(58%, 17rem); }
-  .chapterLinks { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .chapterLinks { grid-template-columns: repeat(var(--phone-chapters,3),minmax(0,1fr)); }
   .chapterLinks a { padding: .44rem .25rem; }
   .steps { margin: 0; padding: 0; pointer-events: auto; }
   .beat { min-height: calc(var(--mobile-travel) + var(--chapter-hold)); scroll-margin-top: calc(var(--tv-header-height) + var(--pin-height)); }

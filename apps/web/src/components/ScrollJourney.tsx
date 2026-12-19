@@ -2,14 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { conceptLabel } from "@/lib/editorial-art";
 import type { Locale } from "@/lib/i18n";
 import type { Asset, Chapter, Phase } from "@/lib/prototype-story";
 import styles from "./ScrollJourney.module.css";
 
 type Props = {
-  kind: "home" | "pilot";
+  kind: "home" | "pilot" | "live-events" | "studios" | "creators" | "making";
   locale: Locale;
   title: string;
+  introLabel?: string;
   chapters: Chapter[];
   anchors?: Record<string, readonly string[]>;
   renderPanel: (index: number, phase: Phase, compact: boolean) => ReactNode;
@@ -19,8 +21,8 @@ const stops = [0, 0.35, 0.7, 1] as const;
 const clamp = (number: number) => Math.min(1, Math.max(0, number));
 
 const ui = {
-  en: { navigation: "Story chapters", concept: "Concept imagery", continue: "Scroll to continue", status: "Review prototype", guide: "Island guide", channels: "Transport · Dining · Activities · Music" },
-  id: { navigation: "Bab cerita", concept: "Ilustrasi konsep", continue: "Gulir untuk melanjutkan", status: "Prototipe untuk ditinjau", guide: "Panduan pulau", channels: "Transportasi · Kuliner · Aktivitas · Musik" }
+  en: { navigation: "Story chapters", continue: "Scroll to continue", status: "Review preview", guide: "Island guide", channels: "Transport · Dining · Activities · Music" },
+  id: { navigation: "Bab cerita", continue: "Gulir untuk melanjutkan", status: "Pratinjau untuk ditinjau", guide: "Panduan pulau", channels: "Transportasi · Kuliner · Aktivitas · Musik" }
 };
 
 function imageStyle(image: Asset) {
@@ -30,7 +32,7 @@ function imageStyle(image: Asset) {
   } as CSSProperties;
 }
 
-export function ScrollJourney({ kind, locale, title, chapters, anchors, renderPanel }: Props) {
+export function ScrollJourney({ kind, locale, title, introLabel, chapters, anchors, renderPanel }: Props) {
   const labels = ui[locale];
   const titleId = useId();
   const track = useRef<HTMLElement>(null);
@@ -125,6 +127,7 @@ export function ScrollJourney({ kind, locale, title, chapters, anchors, renderPa
       data-journey={kind}
       data-scroll-chapter-current={chapter.id}
       data-scroll-phase={current.phase}
+      style={{ "--chapter-count": chapters.length, "--phone-chapters": Math.ceil(chapters.length / 2) } as CSSProperties}
     >
       <h1 id={titleId} className={styles.sr}>{title}</h1>
       <div ref={pin} className={styles.pin}>
@@ -139,6 +142,7 @@ export function ScrollJourney({ kind, locale, title, chapters, anchors, renderPa
               priority={initialArt}
               loading={initialArt ? undefined : "eager"}
               className={styles.art}
+              data-image-placement={shot.placement}
               style={imageStyle(shot)}
             />
             {following && following.src !== shot.src ? (
@@ -150,20 +154,21 @@ export function ScrollJourney({ kind, locale, title, chapters, anchors, renderPa
                 sizes="100vw"
                 loading="eager"
                 className={styles.incoming}
+                data-image-placement={following.placement}
                 style={imageStyle(following)}
               />
             ) : null}
             {shot.inset ? (
               <div className={styles.inset}>
-                <Image src={shot.inset.src} alt="" fill sizes="32vw" style={imageStyle(shot.inset)} />
+                <Image src={shot.inset.src} alt="" fill sizes="32vw" style={imageStyle(shot.inset)} data-image-placement={shot.inset.placement} />
               </div>
             ) : null}
           </div>
-          <span className={styles.caption}>{labels.concept}</span>
+          <span className={styles.caption}>{conceptLabel(locale, shot.review)}</span>
           {guideTurnsOn ? <div className={styles.guideScreen} aria-hidden="true"><strong>{labels.guide}</strong><span>{labels.channels}</span></div> : null}
           <div className={styles.desktop} data-panel={Boolean(panel)}>
             <div className={styles.headline}>
-              <p className={styles.eyebrow}>{current.index === 0 ? labels.status : chapter.label}</p>
+              <p className={styles.eyebrow}>{current.index === 0 ? introLabel ?? labels.status : chapter.label}</p>
               <h2 data-frame-title>{chapter.titles[current.phase]}</h2>
               <p>{chapter.detail}</p>
               {current.index === 0 && current.phase === 0 ? (
@@ -200,8 +205,8 @@ export function ScrollJourney({ kind, locale, title, chapters, anchors, renderPa
               {index === 0 ? <span className={styles.opening} id={item.id + "-opening"} /> : null}
               <div className={styles.reading}>
                 <figure className={styles.staticArt}>
-                  <Image src={item.shots[0].src} alt="" fill sizes="(max-width: 640px) 100vw, 70vw" style={imageStyle(item.shots[0])} />
-                  <figcaption>{labels.concept}</figcaption>
+                  <Image src={item.shots[0].src} alt="" fill sizes="(max-width: 640px) 100vw, 70vw" style={imageStyle(item.shots[0])} data-image-placement={item.shots[0].placement} />
+                  <figcaption>{conceptLabel(locale, item.shots[0].review)}</figcaption>
                 </figure>
                 <div className={styles.readingLead}>
                   <div>
