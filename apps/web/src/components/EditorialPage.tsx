@@ -5,7 +5,7 @@ import type { Page, Site, Strand } from "@/lib/content";
 import { localisedPath, type Locale } from "@/lib/i18n";
 import { Blocks } from "./Blocks";
 import { EditorialScrollStory } from "./EditorialScrollStory";
-import { EditorialBand, EditorialCover, ProgrammeShelf } from "./EditorialVisuals";
+import { EditorialBand, EditorialCover, ProgrammeCollaboration, ProgrammeShelf } from "./EditorialVisuals";
 import styles from "./EditorialVisuals.module.css";
 
 type Props = { page: Page; site: Site; locale: Locale; strands: Strand[] };
@@ -48,14 +48,19 @@ export function EditorialPage({ page, site, locale, strands }: Props) {
           </div>
         ) : heroAction}
       </EditorialCover>
-      {content.map((block, index) => (
-        <Fragment key={index}>
-          {slug === "programming" && block.type === "strands" ? (
-            <ProgrammeShelf strands={strands} locale={locale} title={block.title} eyebrow={block.eyebrow} />
-          ) : <Blocks blocks={[block]} {...context} />}
-          {index === anchor ? <EditorialBand images={supporting} locale={locale} /> : null}
-        </Fragment>
-      ))}
+      {content.map((block, index) => {
+        if (hasPerformanceSection && block.type === "cards" && block.id === "performance-and-learning") {
+          return <ProgrammeCollaboration key={block.id} block={block} locale={locale} />;
+        }
+        return (
+          <Fragment key={index}>
+            {slug === "programming" && block.type === "strands" ? (
+              <ProgrammeShelf strands={strands} locale={locale} title={block.title} eyebrow={block.eyebrow} />
+            ) : <Blocks blocks={[block]} {...context} />}
+            {index === anchor ? <EditorialBand images={supporting} locale={locale} /> : null}
+          </Fragment>
+        );
+      })}
       {content.length === 0 ? <EditorialBand images={supporting} locale={locale} /> : null}
     </>
   );

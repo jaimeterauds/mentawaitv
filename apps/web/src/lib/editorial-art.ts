@@ -90,6 +90,11 @@ export const programmeCovers: Readonly<Partial<Record<string, EditorialArt>>> = 
   "building-mentawai-one": art.G07,
 };
 
+export const programmeCollaborationCovers: Readonly<Partial<Record<string, EditorialArt>>> = {
+  "/live-events": art.L02,
+  "/creators": art.M02,
+};
+
 export const strandArt: Readonly<Partial<Record<string, readonly [EditorialArt, EditorialArt]>>> = {
   "indigenous-stories": [art.I01, art.I02],
   surf: [art.SU01, art.SU02],

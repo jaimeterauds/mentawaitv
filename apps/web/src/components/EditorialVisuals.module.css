@@ -54,6 +54,8 @@
 .band:not([data-paired="true"]) .picture { aspect-ratio: 17/7; }
 
 .shelf { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.15rem; }
+.collaborationCards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.15rem; }
+.collaborationCards .cardCopy { padding: 1.15rem clamp(1rem,3vw,1.6rem) 1.4rem; }
 .shelfCard {
   display: grid;
   align-content: start;
@@ -80,6 +82,7 @@
   .shelf { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 760px) {
+  .collaborationCards { grid-template-columns: 1fr; }
   .art { object-position: var(--art-phone-focus, var(--art-focus, center)); }
   .heading { padding: clamp(13rem,52vw,21rem) 1.1rem 2.55rem; }
   .heading h1 { font-size: clamp(3rem,10.5vw,5.25rem); }
