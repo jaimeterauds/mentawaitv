@@ -160,7 +160,7 @@
   transform: scale(calc(1.15 - var(--receive) * .15));
 }
 
-.venue, .capture, .channel {
+.venue, .capture, .receivingLabels {
   position: absolute;
   top: calc(100% + .45rem);
   left: 0;
@@ -170,25 +170,24 @@
 
 .venue { opacity: calc(1 - var(--capture)); transform: translateX(calc((1 - var(--capture)) * 22%)); }
 .capture { opacity: var(--capture); }
+.receivingLabels { display: grid; gap: .27rem; }
 .channel { opacity: var(--receive); }
 .replay {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  margin-top: 2.5em;
   color: var(--hot);
+  font-weight: 500;
   opacity: var(--replay);
   transform: translateY(calc((1 - var(--replay)) * 10px));
 }
 
-.credit { position: absolute; top: .7rem; left: 1rem; font-size: .65rem; }
 .summary { display: none; }
 .sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 1023px) {
-  .deck { --device-width: min(37%, 29svh); inset-block-start: 1.55rem; width: 94%; height: 55%; }
-  .credit { top: .5rem; left: .65rem; }
+  .deck { --device-width: min(37%, 29svh); inset-block-start: 1.55rem; width: 94%; height: 51%; }
+}
+
+@media (max-width: 1023px) and (max-height: 700px) {
+  .deck { inset-block-start: 1.25rem; height: 45%; font-size: .72rem; }
 }
 
 @media (max-width: 1023px) and (max-height: 570px), (prefers-reduced-motion: reduce) {

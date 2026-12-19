@@ -54,7 +54,7 @@ export function HomeJourney({ locale, title, strands }: {
   function panel(index: number, phase: Phase, compact: boolean) {
     switch (index) {
       case 0:
-        return phase >= (compact ? 3 : 2) ? (
+        return phase >= 2 ? (
           <div className={styles.actions}>
             <Link className={styles.action} href={url("pilot")}>{copy.pilot} ↗</Link>
             <Link className={styles.quietLink} href={url(makingPath)}>{copy.making}</Link>

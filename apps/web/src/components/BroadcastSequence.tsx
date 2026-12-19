@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { conceptLabel } from "@/lib/editorial-art";
 import type { Locale } from "@/lib/i18n";
 import styles from "./BroadcastSequence.module.css";
 
@@ -47,11 +46,12 @@ export function BroadcastSequence({ locale }: { locale: Locale }) {
               <Image src={setImage} alt="" fill sizes="(max-width: 1023px) 38vw, 24vw" className={styles.picture} />
             </div>
           </div>
-          <div className={styles.channel}>{labels.channel}</div>
-          <div className={styles.replay}>{labels.replay}</div>
+          <div className={styles.receivingLabels}>
+            <span className={styles.channel}>{labels.channel}</span>
+            <span className={styles.replay}>{labels.replay}</span>
+          </div>
         </div>
       </div>
-      <span className={styles.credit} aria-hidden="true">{conceptLabel(locale)}</span>
       <ol className={styles.sr}>
         <li>{labels.venue}</li>
         <li>{labels.camera}</li>

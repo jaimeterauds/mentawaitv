@@ -120,6 +120,7 @@
 }
 
 @media (max-width: 700px) {
+  .route { animation-range: entry 13% exit 35%; }
   .steps { grid-template-columns: 1fr; }
   .step { padding: 0 0 .6rem 1.35rem; }
   .step::before { top: 0; }
