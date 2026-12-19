@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Blocks } from "@/components/Blocks";
+import { EditorialCover, EditorialFigure } from "@/components/EditorialVisuals";
+import { MakingDocumentary } from "@/components/MakingDocumentary";
 import { getSite, getStrand, getStrands, strandSlugs } from "@/lib/content";
+import { strandArt } from "@/lib/editorial-art";
 import { isLocale, localisedPath, locales } from "@/lib/i18n";
 import { alternates } from "@/lib/meta";
 
@@ -26,24 +29,30 @@ export default async function StrandPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const item = getStrand(strand, locale);
   if (!item) notFound();
+  if (strand === "building-mentawai-one") return <MakingDocumentary locale={locale} />;
   const site = getSite(locale);
+  const images = strandArt[strand];
+  const eyebrow = <><Link href={localisedPath(locale, "programming")}>{site.ui.programming}</Link> / {item.status}</>;
   return (
     <>
-      <section className="hero hero--compact">
-        <div className="hero__signal" aria-hidden="true" />
-        <div className="hero__content">
-          <p className="eyebrow">
-            <Link href={localisedPath(locale, "programming")}>{site.ui.programming}</Link> / {item.status}
-          </p>
-          <h1>{item.title}</h1>
-          <p className="lede">{item.tagline}</p>
-        </div>
-      </section>
+      {images ? (
+        <EditorialCover art={images[0]} locale={locale} title={item.title} body={item.tagline} eyebrow={eyebrow} />
+      ) : (
+        <section className="hero hero--compact">
+          <div className="hero__signal" aria-hidden="true" />
+          <div className="hero__content">
+            <p className="eyebrow">{eyebrow}</p>
+            <h1>{item.title}</h1>
+            <p className="lede">{item.tagline}</p>
+          </div>
+        </section>
+      )}
       <section className="section split">
         <div className="prose">
           {item.description.split(/\n\n+/).map((para, i) => (
             <p key={i}>{para}</p>
           ))}
+          {images ? <EditorialFigure art={images[1]} locale={locale} sizes="(max-width: 760px) 100vw, 52vw" /> : null}
         </div>
         <aside className="facts">
           <p className="facts__heading">{site.ui.plannedFormats}</p>

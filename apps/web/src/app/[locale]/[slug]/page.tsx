@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Blocks } from "@/components/Blocks";
+import { EditorialPage } from "@/components/EditorialPage";
 import { getPage, getSite, getStrands, pageSlugs } from "@/lib/content";
 import { isLocale, locales } from "@/lib/i18n";
 import { alternates } from "@/lib/meta";
@@ -25,5 +25,5 @@ export default async function ContentPage({ params }: Props) {
   if (!isLocale(locale) || slug === "home") notFound();
   const page = getPage(slug, locale);
   if (!page) notFound();
-  return <Blocks blocks={page.blocks} locale={locale} site={getSite(locale)} strands={getStrands(locale)} />;
+  return <EditorialPage page={page} locale={locale} site={getSite(locale)} strands={getStrands(locale)} />;
 }

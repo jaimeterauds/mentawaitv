@@ -10,7 +10,9 @@
         "type": "hero",
         "eyebrow": "Programming",
         "title": "What is planned on screen.",
-        "body": "Six programme strands are proposed, each rooted in a part of island life and linked to an institution or venue in the Mentawai One masterplan. Formats range from long-form documentary to livestreams, short films and podcasts."
+        "body": "Six programme strands are proposed, each rooted in a part of island life and linked to an institution or venue in the Mentawai One masterplan. Formats range from long-form documentary to livestreams, short films and podcasts.",
+        "ctaLabel": "The Making of Mentawai",
+        "ctaHref": "/programming/building-mentawai-one"
       },
       {
         "type": "strands",
@@ -41,7 +43,9 @@
         "type": "hero",
         "eyebrow": "Program",
         "title": "Apa yang direncanakan tayang.",
-        "body": "Enam alur program diusulkan, masing-masing berakar pada satu sisi kehidupan pulau dan terhubung dengan lembaga atau tempat dalam rencana induk Mentawai One. Formatnya mulai dari dokumenter panjang hingga siaran langsung, film pendek, dan podcast."
+        "body": "Enam alur program diusulkan, masing-masing berakar pada satu sisi kehidupan pulau dan terhubung dengan lembaga atau tempat dalam rencana induk Mentawai One. Formatnya mulai dari dokumenter panjang hingga siaran langsung, film pendek, dan podcast.",
+        "ctaLabel": "The Making of Mentawai",
+        "ctaHref": "/programming/building-mentawai-one"
       },
       {
         "type": "strands",
