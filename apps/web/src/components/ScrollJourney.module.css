@@ -30,6 +30,20 @@
 .media { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: #172f2b; }
 .art, .incoming { object-fit: cover; object-position: var(--focus); transform: scale(calc(1 + .045 * var(--shot-progress))); }
 .incoming { opacity: var(--shot-fade); transform: scale(1.012); }
+.journey[data-journey="home"] {
+  --parallax-progress: 0;
+  --parallax-span: 11%;
+  --parallax-scale: 1.14;
+}
+.journey[data-journey="home"] :is(.art, .incoming) {
+  transform: translate3d(0, calc((.5 - var(--parallax-progress)) * var(--parallax-span)), 0) scale(var(--parallax-scale));
+}
+.journey[data-journey="home"][data-scroll-phase="3"] .incoming {
+  transform: translate3d(0, calc(.5 * var(--parallax-span)), 0) scale(var(--parallax-scale));
+}
+.journey[data-journey="home"] :is(.headline, .mobileTitle) {
+  transform: translateY(calc(-10px * var(--parallax-progress)));
+}
 .stage::after {
   position: absolute;
   z-index: -1;
@@ -214,6 +228,7 @@
 
 @media (max-width: 1023px) {
   .journey { --pin-height: clamp(235px, 42svh, 380px); --chapter-hold: 8svh; }
+  .journey[data-journey="home"] { --parallax-span: 9%; --parallax-scale: 1.12; }
   .desktop, .inset { display: none; }
   .art, .incoming { object-position: var(--phone-focus); transform: none; }
   .stage::after { background: linear-gradient(0deg,#081410e8 0%,#08141015 65%); }

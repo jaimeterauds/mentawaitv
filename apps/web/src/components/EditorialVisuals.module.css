@@ -10,6 +10,12 @@
 }
 .art { object-fit: cover; object-position: var(--art-focus, center); }
 .cover > .art { z-index: -2; }
+.coverMotion { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .coverMotion .art {
+    transform: translate3d(0, calc((var(--cover-progress, 0) - .4) * 13%), 0) scale(1.17);
+  }
+}
 .cover::after {
   position: absolute;
   inset: 0;
@@ -87,6 +93,7 @@
   .heading { padding: clamp(13rem,52vw,21rem) 1.1rem 2.55rem; }
   .heading h1 { font-size: clamp(3rem,10.5vw,5.25rem); }
   .cover { min-height: 28rem; }
+  .coverMotion { bottom: auto; height: clamp(16rem,54vw,23rem); }
   .cover > .art { max-height: clamp(16rem,54vw,23rem); }
   .cover::after { height: clamp(16rem,54vw,23rem); background: linear-gradient(0deg,#112421,#11242121 64%); }
   .band[data-paired="true"] { grid-template-columns: 1fr; }

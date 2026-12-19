@@ -83,6 +83,9 @@ export function ScrollJourney({ kind, locale, title, introLabel, chapters, ancho
       root.style.setProperty("--scroll-progress", String((index + progress) / chapters.length));
       root.style.setProperty("--shot-progress", String(progress));
       root.style.setProperty("--shot-fade", String(quiet.matches ? 0 : fade));
+      if (kind === "home") {
+        root.style.setProperty("--parallax-progress", String(clamp(distance / Math.max(1, bounds.height))));
+      }
       root.dataset.sceneProgress = String(Math.round(progress * 100));
       setCurrent(previous => previous.index === index && previous.phase === phase ? previous : { index, phase });
     }
@@ -117,7 +120,7 @@ export function ScrollJourney({ kind, locale, title, introLabel, chapters, ancho
       short.removeEventListener("change", schedule);
       quiet.removeEventListener("change", motionPreference);
     };
-  }, [chapters.length]);
+  }, [chapters.length, kind]);
 
   return (
     <section

@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Block, Strand } from "@/lib/content";
 import { conceptLabel, programmeCollaborationCovers, programmeCovers, type EditorialArt } from "@/lib/editorial-art";
 import { localisedPath, type Locale } from "@/lib/i18n";
+import { ParallaxCoverImage } from "./ParallaxCoverImage";
 import styles from "./EditorialVisuals.module.css";
 
 function focalPoint(art: EditorialArt) {
@@ -13,17 +14,20 @@ function focalPoint(art: EditorialArt) {
   } as CSSProperties;
 }
 
-export function EditorialCover({ art, locale, title, body, eyebrow, children }: {
+export function EditorialCover({ art, locale, title, body, eyebrow, parallax, children }: {
   art: EditorialArt;
   locale: Locale;
   title: string;
   body?: string;
   eyebrow?: ReactNode;
+  parallax?: boolean;
   children?: ReactNode;
 }) {
   return (
     <section className={styles.cover} style={focalPoint(art)}>
-      <Image src={art.src} alt="" fill priority sizes="100vw" className={styles.art} data-image-placement={art.placement} />
+      {parallax ? (
+        <ParallaxCoverImage src={art.src} placement={art.placement} />
+      ) : <Image src={art.src} alt="" fill priority sizes="100vw" className={styles.art} data-image-placement={art.placement} />}
       <span className={styles.imageStatus}>{conceptLabel(locale, art.review)}</span>
       <div className={styles.heading}>
         {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
