@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import type { Strand } from "@/lib/content";
-import { conceptLabel, programmeCovers, type EditorialArt } from "@/lib/editorial-art";
+import type { Block, Strand } from "@/lib/content";
+import { conceptLabel, programmeCollaborationCovers, programmeCovers, type EditorialArt } from "@/lib/editorial-art";
 import { localisedPath, type Locale } from "@/lib/i18n";
 import styles from "./EditorialVisuals.module.css";
 
@@ -60,6 +60,43 @@ export function EditorialBand({ images, locale }: { images: readonly EditorialAr
   );
 }
 
+function CardPicture({ cover, locale, sizes }: { cover: EditorialArt; locale: Locale; sizes: string }) {
+  return (
+    <div className={styles.cardPicture} style={focalPoint(cover)}>
+      <Image src={cover.src} alt="" fill sizes={sizes} className={styles.art} data-image-placement={cover.placement} />
+      <span className={styles.imageStatus}>{conceptLabel(locale, cover.review)}</span>
+    </div>
+  );
+}
+
+export function ProgrammeCollaboration({ block, locale }: { block: Extract<Block, { type: "cards" }>; locale: Locale }) {
+  return (
+    <section className="section" id={block.id} style={{ scrollMarginTop: "var(--tv-header-height)" }}>
+      <div className="heading">
+        <h2>{block.title}</h2>
+        {block.body ? <p className="lede">{block.body}</p> : null}
+      </div>
+      <div className={styles.collaborationCards}>
+        {block.items.map(item => {
+          const cover = item.href ? programmeCollaborationCovers[item.href] : undefined;
+          const body = (
+            <>
+              {cover ? <CardPicture cover={cover} locale={locale} sizes="(max-width: 760px) 100vw, 48vw" /> : null}
+              <div className={styles.cardCopy}>
+                <h3>{item.title} {item.href ? <span aria-hidden="true">↗</span> : null}</h3>
+                <span>{item.body}</span>
+              </div>
+            </>
+          );
+          return item.href ? (
+            <Link className={styles.shelfCard} key={item.title} href={item.href.startsWith("/") ? localisedPath(locale, item.href) : item.href}>{body}</Link>
+          ) : <article className={styles.shelfCard} key={item.title}>{body}</article>;
+        })}
+      </div>
+    </section>
+  );
+}
+
 export function ProgrammeShelf({ strands, locale, title, eyebrow }: {
   strands: Strand[]; locale: Locale; title: string; eyebrow?: string;
 }) {
@@ -80,13 +117,9 @@ export function ProgrammeShelf({ strands, locale, title, eyebrow }: {
               key={strand.slug}
               href={localisedPath(locale, "programming/" + strand.slug)}
               data-featured={strand.slug === documentarySlug}
-              style={cover ? focalPoint(cover) : undefined}
             >
               {cover ? (
-                <div className={styles.cardPicture}>
-                  <Image src={cover.src} alt="" fill sizes={strand.slug === documentarySlug ? "(max-width: 760px) 100vw, 60vw" : "(max-width: 760px) 100vw, 32vw"} className={styles.art} data-image-placement={cover.placement} />
-                  <span className={styles.imageStatus}>{conceptLabel(locale, cover.review)}</span>
-                </div>
+                <CardPicture cover={cover} locale={locale} sizes={strand.slug === documentarySlug ? "(max-width: 760px) 100vw, 60vw" : "(max-width: 760px) 100vw, 32vw"} />
               ) : null}
               <div className={styles.cardCopy}>
                 <p>{strand.status}</p>

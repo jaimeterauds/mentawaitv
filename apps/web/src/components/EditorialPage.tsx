@@ -5,7 +5,8 @@ import type { Page, Site, Strand } from "@/lib/content";
 import { localisedPath, type Locale } from "@/lib/i18n";
 import { Blocks } from "./Blocks";
 import { EditorialScrollStory } from "./EditorialScrollStory";
-import { EditorialBand, EditorialCover, ProgrammeShelf } from "./EditorialVisuals";
+import { EditorialBand, EditorialCover, ProgrammeCollaboration, ProgrammeShelf } from "./EditorialVisuals";
+import styles from "./EditorialVisuals.module.css";
 
 type Props = { page: Page; site: Site; locale: Locale; strands: Strand[] };
 
@@ -30,20 +31,36 @@ export function EditorialPage({ page, site, locale, strands }: Props) {
   const illustrationAfter = slug === "roadmap" ? "timeline" : slug === "partners" ? "cards" : "intro";
   const anchor = Math.max(0, content.findIndex(block => block.type === illustrationAfter));
   const target = hero.ctaHref && (hero.ctaHref.startsWith("/") ? localisedPath(locale, hero.ctaHref) : hero.ctaHref);
+  const hasPerformanceSection = slug === "programming" && content.some(block => block.type === "cards" && block.id === "performance-and-learning");
+  const heroAction = target && hero.ctaLabel ? (
+    <Link className={hasPerformanceSection ? styles.coverLink : "button"} href={target}>{hero.ctaLabel} ↗</Link>
+  ) : null;
 
   return (
     <>
       <EditorialCover art={cover} locale={locale} title={hero.title} eyebrow={hero.eyebrow} body={hero.body}>
-        {target && hero.ctaLabel ? <Link className="button" href={target}>{hero.ctaLabel} ↗</Link> : null}
+        {hasPerformanceSection ? (
+          <div className={styles.coverActions}>
+            <a className="button" href="#performance-and-learning">
+              {locale === "id" ? "Pertunjukan dan pembelajaran" : "Performance and learning"} ↓
+            </a>
+            {heroAction}
+          </div>
+        ) : heroAction}
       </EditorialCover>
-      {content.map((block, index) => (
-        <Fragment key={index}>
-          {slug === "programming" && block.type === "strands" ? (
-            <ProgrammeShelf strands={strands} locale={locale} title={block.title} eyebrow={block.eyebrow} />
-          ) : <Blocks blocks={[block]} {...context} />}
-          {index === anchor ? <EditorialBand images={supporting} locale={locale} /> : null}
-        </Fragment>
-      ))}
+      {content.map((block, index) => {
+        if (hasPerformanceSection && block.type === "cards" && block.id === "performance-and-learning") {
+          return <ProgrammeCollaboration key={block.id} block={block} locale={locale} />;
+        }
+        return (
+          <Fragment key={index}>
+            {slug === "programming" && block.type === "strands" ? (
+              <ProgrammeShelf strands={strands} locale={locale} title={block.title} eyebrow={block.eyebrow} />
+            ) : <Blocks blocks={[block]} {...context} />}
+            {index === anchor ? <EditorialBand images={supporting} locale={locale} /> : null}
+          </Fragment>
+        );
+      })}
       {content.length === 0 ? <EditorialBand images={supporting} locale={locale} /> : null}
     </>
   );
