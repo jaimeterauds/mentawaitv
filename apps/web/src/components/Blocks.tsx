@@ -63,7 +63,7 @@ function renderBlock(block: Block, index: number, ctx: Ctx) {
       );
     case "cards":
       return (
-        <section className="section" key={index}>
+        <section className="section" id={block.id} style={{ scrollMarginTop: "var(--tv-header-height)" }} key={index}>
           <Heading eyebrow={block.eyebrow} title={block.title} body={block.body} />
           <div className="cards">
             {block.items.map((item) => {

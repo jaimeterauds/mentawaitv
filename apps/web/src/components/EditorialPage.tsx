@@ -6,6 +6,7 @@ import { localisedPath, type Locale } from "@/lib/i18n";
 import { Blocks } from "./Blocks";
 import { EditorialScrollStory } from "./EditorialScrollStory";
 import { EditorialBand, EditorialCover, ProgrammeShelf } from "./EditorialVisuals";
+import styles from "./EditorialVisuals.module.css";
 
 type Props = { page: Page; site: Site; locale: Locale; strands: Strand[] };
 
@@ -30,11 +31,22 @@ export function EditorialPage({ page, site, locale, strands }: Props) {
   const illustrationAfter = slug === "roadmap" ? "timeline" : slug === "partners" ? "cards" : "intro";
   const anchor = Math.max(0, content.findIndex(block => block.type === illustrationAfter));
   const target = hero.ctaHref && (hero.ctaHref.startsWith("/") ? localisedPath(locale, hero.ctaHref) : hero.ctaHref);
+  const hasPerformanceSection = slug === "programming" && content.some(block => block.type === "cards" && block.id === "performance-and-learning");
+  const heroAction = target && hero.ctaLabel ? (
+    <Link className={hasPerformanceSection ? styles.coverLink : "button"} href={target}>{hero.ctaLabel} ↗</Link>
+  ) : null;
 
   return (
     <>
       <EditorialCover art={cover} locale={locale} title={hero.title} eyebrow={hero.eyebrow} body={hero.body}>
-        {target && hero.ctaLabel ? <Link className="button" href={target}>{hero.ctaLabel} ↗</Link> : null}
+        {hasPerformanceSection ? (
+          <div className={styles.coverActions}>
+            <a className="button" href="#performance-and-learning">
+              {locale === "id" ? "Pertunjukan dan pembelajaran" : "Performance and learning"} ↓
+            </a>
+            {heroAction}
+          </div>
+        ) : heroAction}
       </EditorialCover>
       {content.map((block, index) => (
         <Fragment key={index}>

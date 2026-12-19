@@ -4,15 +4,25 @@
     "showInNav": true,
     "navLabel": "Programming",
     "title": "Programming",
-    "description": "The planned programme strands of Mentawai TV, from Indigenous storytelling and surf to performing arts, conservation and food.",
+    "description": "A return to the real through live performance, creative education and stories made with the people of Mentawai.",
     "blocks": [
       {
         "type": "hero",
         "eyebrow": "Programming",
-        "title": "What is planned on screen.",
-        "body": "Six programme strands are proposed, each rooted in a part of island life and linked to an institution or venue in the Mentawai One masterplan. Formats range from long-form documentary to livestreams, short films and podcasts.",
+        "title": "A return to the real.",
+        "body": "A song played for a room full of people. A skill passed from one artist to another. Mentawai TV would bring the island’s live performances and the work of learning a craft to the screen.",
         "ctaLabel": "The Making of Mentawai",
         "ctaHref": "/programming/building-mentawai-one"
+      },
+      {
+        "type": "cards",
+        "id": "performance-and-learning",
+        "title": "From rehearsal to the stage",
+        "body": "Mentawai TV plans to work with the Mentawai Academy of Performing Arts, Moho @ Mentawai and Mentawai Fringe. Artists would help shape what gets performed, filmed and taught.",
+        "items": [
+          { "title": "Live performance", "body": "With artists and venue crews, Mentawai TV would film selected concerts, theatre, dance and festival sets. The channel would stream shows and share replays on terms agreed with the performers.", "href": "/live-events" },
+          { "title": "Creative education", "body": "Artists would lead workshops with the Academy, from songwriting to stagecraft. Learners could work with local crews on sound, camera and editing, and viewers could follow selected lessons on the channel.", "href": "/creators" }
+        ]
       },
       {
         "type": "strands",
@@ -37,15 +47,25 @@
   "id": {
     "navLabel": "Program",
     "title": "Program",
-    "description": "Alur program Mentawai TV yang direncanakan, dari penceritaan adat dan selancar hingga seni pertunjukan, konservasi, dan kuliner.",
+    "description": "Kembali pada yang nyata lewat pertunjukan langsung, pendidikan kreatif, dan kisah yang dibuat bersama masyarakat Mentawai.",
     "blocks": [
       {
         "type": "hero",
         "eyebrow": "Program",
-        "title": "Apa yang direncanakan tayang.",
-        "body": "Enam alur program diusulkan, masing-masing berakar pada satu sisi kehidupan pulau dan terhubung dengan lembaga atau tempat dalam rencana induk Mentawai One. Formatnya mulai dari dokumenter panjang hingga siaran langsung, film pendek, dan podcast.",
+        "title": "Kembali pada yang nyata.",
+        "body": "Lagu dimainkan di hadapan penonton. Keterampilan diteruskan dari satu seniman ke seniman lain. Mentawai TV ingin membawa pertunjukan langsung dan proses belajar berkarya di pulau ini ke layar.",
         "ctaLabel": "The Making of Mentawai",
         "ctaHref": "/programming/building-mentawai-one"
+      },
+      {
+        "type": "cards",
+        "id": "performance-and-learning",
+        "title": "Dari ruang latihan ke panggung",
+        "body": "Mentawai TV berencana bekerja sama dengan Mentawai Academy of Performing Arts, Moho @ Mentawai, dan Mentawai Fringe. Para seniman ikut menentukan apa yang dipentaskan, direkam, dan diajarkan.",
+        "items": [
+          { "title": "Pertunjukan langsung", "body": "Mentawai TV berencana merekam konser, teater, tari, dan pertunjukan festival pilihan bersama seniman dan kru setempat. Siaran langsung dan tayangan ulang akan disajikan sesuai kesepakatan dengan para penampil.", "href": "/live-events" },
+          { "title": "Pendidikan kreatif", "body": "Bersama Akademi, para seniman akan memandu lokakarya, dari penulisan lagu hingga keterampilan panggung. Peserta bisa belajar tata suara, kamera, dan penyuntingan bersama kru lokal. Penonton bisa mengikuti sesi pilihan di kanal Mentawai TV.", "href": "/creators" }
+        ]
       },
       {
         "type": "strands",

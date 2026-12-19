@@ -28,6 +28,8 @@
   text-wrap: balance;
 }
 .heading :global(.lede) { max-width: 42rem; color: #edf0e8; }
+.coverActions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.35rem; }
+.coverLink { color: #f9f2e6; text-underline-offset: .25em; font-weight: 650; }
 .imageStatus {
   position: absolute;
   z-index: 1;

@@ -4,12 +4,12 @@
     "showInNav": false,
     "navLabel": "Home",
     "title": "Mentawai TV",
-    "description": "The planned media and broadcasting platform of Mentawai One, bringing the stories, performances, waves and wild places of Siberut Island to the world.",
+    "description": "A return to the real. Mentawai TV would share the stories, live performances and creative learning of Siberut with audiences on and beyond the island.",
     "blocks": [
       {
         "type": "hero",
         "eyebrow": "A planned Mentawai One initiative",
-        "title": "Stories from Siberut, told from Siberut.",
+        "title": "A return to the real.",
         "body": "Follow an imagined evening on Siberut and see how Mentawai TV would take live music from one room to the rest of the island."
       },
       {
@@ -29,12 +29,12 @@
   },
   "id": {
     "navLabel": "Beranda",
-    "description": "Platform media dan penyiaran yang direncanakan oleh Mentawai One, membawa kisah, pertunjukan, ombak, dan alam liar Pulau Siberut ke seluruh dunia.",
+    "description": "Kembali pada yang nyata. Mentawai TV ingin membagikan kisah, pertunjukan langsung, dan proses belajar berkarya dari Siberut kepada penonton di pulau dan sekitarnya.",
     "blocks": [
       {
         "type": "hero",
         "eyebrow": "Inisiatif Mentawai One yang direncanakan",
-        "title": "Kisah dari Siberut, diceritakan dari Siberut.",
+        "title": "Kembali pada yang nyata.",
         "body": "Ikuti gambaran satu malam di Siberut dan lihat bagaimana Mentawai TV dapat membawa musik langsung dari panggung ke layar di seluruh pulau."
       },
       {

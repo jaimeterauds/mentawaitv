@@ -24,6 +24,7 @@ const text = {
     guide: "Island guide", rooms: "Live music", services: ["Transport", "Dining", "Activities"],
     tonight: "Friday evening · 19:30 WIB", schedule: "See the sample week",
     programme: ["Explore surf", "Explore food", "Explore conservation"], feature: "See the featured set",
+    performanceAndLearning: "Explore performance and learning",
     free: "Free opening on the island channel", full: "Full set and replay on the venue station",
     support: "Where the subscription goes", recipients: ["Venue", "Mentawai TV", "Universal Artist Fund"],
     fund: "See the worked payout", doc: "Documentary in development",
@@ -34,6 +35,7 @@ const text = {
     guide: "Panduan pulau", rooms: "Musik langsung", services: ["Transportasi", "Kuliner", "Aktivitas"],
     tonight: "Jumat malam · 19.30 WIB", schedule: "Lihat contoh jadwal mingguan",
     programme: ["Jelajahi selancar", "Jelajahi kuliner", "Jelajahi konservasi"], feature: "Lihat siaran pilihan",
+    performanceAndLearning: "Jelajahi pertunjukan dan pembelajaran",
     free: "Bagian pembuka gratis di kanal pulau", full: "Siaran lengkap dan tayangan ulang di kanal tempat",
     support: "Ke mana dana langganan mengalir", recipients: ["Pengelola tempat", "Mentawai TV", "Dana Artis Universal"],
     fund: "Lihat contoh bagi hasil", doc: "Dokumenter dalam pengembangan",
@@ -93,7 +95,10 @@ export function HomeJourney({ locale, title, strands }: {
         return phase >= 2 ? (
           <div className={styles.box}>
             <ul className={styles.rows}><li>{copy.free}</li><li>{copy.full}</li></ul>
-            {phase === 3 ? <div className={styles.actions}><Link className={styles.action} href={url("pilot#friday-feature")}>{copy.feature} ↗</Link></div> : null}
+            <div className={styles.actions}>
+              {phase === 3 ? <Link className={styles.action} href={url("pilot#friday-feature")}>{copy.feature} ↗</Link> : null}
+              <Link className={phase === 3 ? styles.quietLink : styles.action} href={url("programming#performance-and-learning")}>{copy.performanceAndLearning} ↗</Link>
+            </div>
           </div>
         ) : null;
       case 4:

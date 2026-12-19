@@ -48,7 +48,7 @@ const homeLayout: ChapterLayout[] = [
     concept("H02C", "conservation", "59% 46%"), concept("H02D", "waterfront", "53% 50%")
   ] },
   { id: "island-guide", desktop: 90, mobile: 70, mobilePanelAt: 0.54, shots: hold(concept("H03", "guide-room", "66% 48%", "67% 46%")) },
-  { id: "beyond-the-room", desktop: 95, mobile: 76, mobilePanelAt: 0.66, shots: [
+  { id: "beyond-the-room", desktop: 95, mobile: 76, mobilePanelAt: 0.98, shots: [
     soundcheck, soundcheck, { ...camera, inset: soundcheck }, camera
   ] },
   { id: "after-the-show", desktop: 85, mobile: 66, mobilePanelAt: 0.64, shots: hold(existing("H05", "after-the-show", "52% 43%")) },
@@ -68,28 +68,28 @@ const pilotLayout: ChapterLayout[] = [
 
 const homeText: Record<Locale, ChapterText[]> = {
   en: [
-    { label: "Arrival", titles: ["Siberut, at first light.", "Stories from Siberut.", "Told from Siberut.", "A day on the island."],
-      detail: "A channel shaped by the people who live here. Mentawai TV would bring the island’s stories, performances and everyday life into view." },
+    { label: "Arrival", titles: ["A return to the real.", "Siberut, at first light.", "Stories told from the island.", "A day on the island."],
+      detail: "An island home for people who make, perform and learn together. Mentawai TV would share that life through stories and performances made with the people who live here." },
     { label: "Island life", titles: ["First light on the water.", "Where our food comes from.", "The work of conservation.", "Six ways into island life."],
       detail: "Life on the island reaches the screen through surf, food, conservation, Indigenous stories, performance and the making of Mentawai One." },
     { label: "Island guide", titles: ["Turn on the TV.", "Find your way around Siberut.", "Who’s playing tonight?", "Open the weekly guide."],
       detail: "On a participating television, the proposed guide would open at startup. One free screen for transport, food, activities and tonight’s music." },
-    { label: "The live set", titles: ["One last check before the set.", "Then the room goes quiet.", "The room meets the camera.", "The set can travel."],
-      detail: "A local crew carries the sound of the room to another screen. The island channel would carry the featured opening, and venue stations would offer the full set and agreed replays." },
+    { label: "The live set", titles: ["It begins in rehearsal.", "Then the room goes quiet.", "A local crew brings the set to the screen.", "The next performers learn the craft."],
+      detail: "With the island’s planned arts and music institutions, Mentawai TV would film live sets and share how they’re made, from rehearsal and soundcheck to workshops led by artists." },
     { label: "After the show", titles: ["The room empties.", "Follow the room you found.", "Who earns from the next set?", "Give the next show a start."],
       detail: "A share of each subscription would return to the venue. The Universal Artist Fund would pool its share across stations to support agreed fees and travel." },
     { label: "The documentary", titles: ["Long before opening.", "The Making of Mentawai", "A record of the choices that shape a place.", "Follow the documentary."],
       detail: "Can Mentawai One create opportunity while protecting what makes Siberut distinctive? Follow the people and decisions shaping that question through to opening." },
   ],
   id: [
-    { label: "Tiba", titles: ["Fajar di Siberut.", "Kisah dari Siberut.", "Diceritakan dari Siberut.", "Sehari di pulau ini."],
-      detail: "Sebuah kanal yang dibentuk oleh orang-orang yang tinggal di sini. Mentawai TV direncanakan membawa kisah, pertunjukan, dan kehidupan sehari-hari di pulau ini ke layar." },
+    { label: "Tiba", titles: ["Kembali pada yang nyata.", "Fajar di Siberut.", "Kisah yang dituturkan dari pulau.", "Sehari di pulau ini."],
+      detail: "Sebuah rumah bagi mereka yang berkarya, tampil, dan belajar bersama. Mentawai TV ingin membawa kehidupan itu ke layar lewat kisah dan pertunjukan yang dibuat bersama warga pulau." },
     { label: "Kehidupan pulau", titles: ["Cahaya pertama di laut.", "Dari mana makanan kita berasal.", "Kerja konservasi.", "Enam cara mengenal kehidupan pulau."],
       detail: "Kehidupan pulau hadir di layar lewat selancar, kuliner, konservasi, kisah masyarakat adat, seni pertunjukan, dan perjalanan pembangunan Mentawai One." },
     { label: "Panduan pulau", titles: ["Nyalakan TV.", "Temukan jalan Anda di Siberut.", "Siapa yang tampil malam ini?", "Buka panduan mingguan."],
       detail: "Panduan ini direncanakan terbuka saat TV peserta uji coba dinyalakan. Informasi transportasi, tempat makan, kegiatan, dan musik malam ini dapat diakses gratis." },
-    { label: "Pertunjukan", titles: ["Pemeriksaan terakhir sebelum tampil.", "Lalu ruangan hening.", "Pertunjukan masuk ke bingkai kamera.", "Musik terdengar lebih jauh."],
-      detail: "Kru lokal membawa suara panggung ke layar lain. Kanal pulau akan menayangkan bagian pembuka, sementara kanal tempat pertunjukan menyediakan siaran lengkap dan tayangan ulang yang disetujui." },
+    { label: "Pertunjukan", titles: ["Semuanya bermula dari latihan.", "Lalu ruangan hening.", "Kru lokal membawa pertunjukan ke layar.", "Generasi berikutnya belajar berkarya."],
+      detail: "Bersama lembaga seni dan musik yang direncanakan di pulau, Mentawai TV ingin merekam pertunjukan langsung dan berbagi proses di baliknya, dari latihan dan pemeriksaan suara hingga lokakarya yang dipandu seniman." },
     { label: "Usai acara", titles: ["Ruangan mulai kosong.", "Ikuti panggung yang Anda temukan.", "Siapa yang menerima bagi hasil?", "Dukung pertunjukan berikutnya."],
       detail: "Sebagian langganan kembali ke pengelola tempat. Dana Artis Universal menghimpun bagiannya dari semua kanal untuk mendukung honor dan perjalanan sesuai kesepakatan." },
     { label: "Dokumenter", titles: ["Jauh sebelum pembukaan.", "The Making of Mentawai", "Catatan keputusan yang membentuk sebuah tempat.", "Ikuti dokumenternya."],
