@@ -107,5 +107,5 @@ export const storyArt = {
   "live-events": [art.L01, art.L02, art.L03],
   studios: [art.S01, art.S02, art.S03],
   creators: [art.C01, art.C02, art.C03],
-  making: [art.D01, art.D02, art.D03, art.D04],
+  making: [art.D01, art.D02, art.D03, art.CO01, art.D04],
 } as const;

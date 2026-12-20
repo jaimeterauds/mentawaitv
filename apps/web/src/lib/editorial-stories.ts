@@ -16,7 +16,7 @@ const still = (image: Shot): Chapter["shots"] => [image, image, image, image];
 const [stage, microphone, replay] = storyArt["live-events"];
 const [desk, feed, editor] = storyArt.studios;
 const [maker, mentor, screening] = storyArt.creators;
-const [record, questions, plans, readiness] = storyArt.making;
+const [record, questions, plans, forest, readiness] = storyArt.making;
 
 const beats: Record<EditorialStoryKind, Beat[]> = {
   "live-events": [
@@ -132,14 +132,14 @@ const beats: Record<EditorialStoryKind, Beat[]> = {
         "Mentawai One berawal dari kunjungan Boedi Sentosa terkait program beasiswa pada 2014 dan kemitraan yang terbentuk pada 2024. Serial ini mengikuti pilihan yang lahir dari perjalanan itu dan keputusan yang masih harus diambil."]
     },
     {
-      id: "getting-ready", pace: [89, 70], shots: [plans, readiness, readiness, readiness],
+      id: "getting-ready", pace: [89, 70], shots: [plans, forest, forest, forest],
       en: ["Forest protection", ["A larger park is the long-term goal.", "Start with the forest that stands today.", "Follow the work to restore what was lost.", "What would lasting protection look like?"],
         "Mentawai One aims to help extend Siberut National Park to cover 85% of the island and restore degraded forest. The film will follow how communities shape that work and what is delivered over time."],
       idCopy: ["Perlindungan hutan", ["Memperluas taman nasional adalah tujuan jangka panjang.", "Mulai dari hutan yang masih berdiri.", "Ikuti upaya memulihkan hutan.", "Seperti apa perlindungan yang bertahan lama?"],
         "Mentawai One bertujuan membantu memperluas Taman Nasional Siberut hingga mencakup 85% pulau dan memulihkan hutan yang rusak. Film ini akan mengikuti peran masyarakat dalam membentuk upaya tersebut dan hasilnya dari waktu ke waktu."]
     },
     {
-      id: "launch-record", pace: [86, 64], shots: still(readiness),
+      id: "launch-record", pace: [96, 77], shots: [readiness, readiness, readiness, record],
       en: ["To opening", ["Follow the work through to opening.", "See what gets tested and changed.", "Find out what is ready to open.", "Return to the people who were there at the start."],
         "The film returns to the same people and places through setbacks, fieldwork and preparations to open. At opening, it asks what was delivered and what still needs work."],
       idCopy: ["Menuju pembukaan", ["Ikuti prosesnya hingga pembukaan.", "Lihat apa yang diuji dan diubah.", "Cari tahu apa yang siap dibuka.", "Temui kembali orang-orang yang mengikuti proses ini sejak awal."],

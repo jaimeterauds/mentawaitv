@@ -1,14 +1,17 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { localisedPath, type Locale } from "@/lib/i18n";
 import { EditorialScrollStory } from "./EditorialScrollStory";
+import styles from "./DocumentaryMotion.module.css";
+
+const parkCoverage = 47.3;
+const parkGoal = 85;
 
 const copy = {
   en: {
     conservation: "What protection would mean for Siberut",
     conservationBody: "For communities on Siberut, the forest is tied to food, water, livelihoods and ways of life. The documentary will follow how residents want the forest protected, how conservation is funded, and what happens as work on the ground begins.",
-    baseline: "47.3%",
     parkToday: "Siberut National Park today, approximately 190,500 hectares",
-    target: "85%",
     parkGoal: "Mentawai One’s long-term target for national park coverage",
     parkSource: "Siberut National Park profile",
     goalSource: "Mentawai One’s conservation goal",
@@ -27,9 +30,7 @@ const copy = {
   id: {
     conservation: "Apa arti perlindungan bagi Siberut?",
     conservationBody: "Bagi masyarakat Siberut, hutan berkaitan erat dengan pangan, air, mata pencaharian, dan cara hidup. Dokumenter ini akan mengikuti bagaimana warga ingin hutannya dilindungi, bagaimana konservasi didanai, dan apa yang terjadi saat pekerjaan di lapangan dimulai.",
-    baseline: "47,3%",
     parkToday: "Cakupan Taman Nasional Siberut saat ini, sekitar 190.500 hektare",
-    target: "85%",
     parkGoal: "Target jangka panjang Mentawai One untuk cakupan taman nasional",
     parkSource: "Profil Taman Nasional Siberut",
     goalSource: "Tujuan konservasi Mentawai One",
@@ -49,6 +50,7 @@ const copy = {
 
 export function MakingDocumentary({ locale }: { locale: Locale }) {
   const text = copy[locale];
+  const format = new Intl.NumberFormat(locale === "id" ? "id-ID" : "en-GB");
   return (
     <article data-documentary>
       <EditorialScrollStory kind="making" locale={locale} title="The Making of Mentawai" />
@@ -61,13 +63,17 @@ export function MakingDocumentary({ locale }: { locale: Locale }) {
           <dl className="stats">
             <div>
               <dt>{text.parkToday}</dt>
-              <dd>{text.baseline}</dd>
+              <dd>{format.format(parkCoverage)}%</dd>
             </div>
             <div>
               <dt>{text.parkGoal}</dt>
-              <dd>{text.target}</dd>
+              <dd>{format.format(parkGoal)}%</dd>
             </div>
           </dl>
+          <div className={styles.parkScale} data-park-scale aria-hidden="true" style={{ "--park-covered": parkCoverage + "%", "--park-extension": parkGoal - parkCoverage + "%" } as CSSProperties}>
+            <span className={styles.parkNow} />
+            <span className={styles.parkExtension} data-park-extension />
+          </div>
           <p style={{ margin: "1rem 0 0" }}>
             <a className="text-link" href="https://ksdae.kehutanan.go.id/kawasan-konservasi/100241003/">{text.parkSource} ↗</a>
             {" · "}

@@ -16,6 +16,7 @@ type Props = {
   introLabel?: string;
   chapters: Chapter[];
   anchors?: Record<string, readonly string[]>;
+  overlay?: ReactNode;
   renderPanel: (index: number, phase: Phase, compact: boolean) => ReactNode;
 };
 
@@ -31,7 +32,7 @@ function imageStyle(image: Asset) {
   } as CSSProperties;
 }
 
-export function ScrollJourney({ kind, locale, title, introLabel, chapters, anchors, renderPanel }: Props) {
+export function ScrollJourney({ kind, locale, title, introLabel, chapters, anchors, overlay, renderPanel }: Props) {
   const labels = ui[locale];
   const titleId = useId();
   const track = useRef<HTMLElement>(null);
@@ -41,6 +42,7 @@ export function ScrollJourney({ kind, locale, title, introLabel, chapters, ancho
   const { frames, insets } = useMemo(() => frameCues(chapters), [chapters]);
   const chapter = chapters[current.index];
   const guideIndex = chapters.findIndex(item => item.id === "island-guide");
+  const hasOverlay = Boolean(overlay);
   const panel = renderPanel(current.index, current.phase, false);
 
   useEffect(() => {
@@ -82,11 +84,12 @@ export function ScrollJourney({ kind, locale, title, introLabel, chapters, ancho
       if (!quiet.matches) {
         const visual = playback.paint(target, now);
         frame = visual.active;
+        if (hasOverlay) root.style.setProperty("--story-position", String(visual.position / chapterSpan));
         if (kind === "home") {
           root.style.setProperty("--arrival-progress", String(clamp(visual.position)));
           root.style.setProperty("--arrival-exit", String(ease((visual.position - 1.025) / .245)));
         }
-        if (guideIndex >= 0) {
+        if (guideIndex >= 0 && !hasOverlay) {
           const cue = visual.position - guideIndex * chapterSpan;
           root.style.setProperty("--guide-presence", String(ease((cue - .28) / .16) * (1 - ease((cue - .65) / .16))));
         }
@@ -131,7 +134,7 @@ export function ScrollJourney({ kind, locale, title, introLabel, chapters, ancho
       short.removeEventListener("change", schedule);
       quiet.removeEventListener("change", motionPreference);
     };
-  }, [chapters.length, frames, guideIndex, insets, kind]);
+  }, [chapters.length, frames, guideIndex, hasOverlay, insets, kind]);
 
   return (
     <section
@@ -145,7 +148,7 @@ export function ScrollJourney({ kind, locale, title, introLabel, chapters, ancho
     >
       <h1 id={titleId} className={styles.sr}>{title}</h1>
       <div ref={pin} className={styles.pin}>
-        <div className={styles.stage}>
+        <div className={styles.stage} data-story-overlay={hasOverlay || undefined}>
           <div className={styles.media} aria-hidden="true">
             {frames.map(({ asset, at }, index) => (
               <div key={at} className={styles.scene} data-journey-frame data-buffered={index === 0 ? "" : undefined} data-visible={index === 0 ? "" : undefined}>
@@ -160,7 +163,8 @@ export function ScrollJourney({ kind, locale, title, introLabel, chapters, ancho
           </div>
           <span className={styles.caption}>{conceptLabel(locale, frames[current.frame].asset.review)}</span>
           {kind === "home" ? <BroadcastSequence locale={locale} active={current.index === 0} /> : null}
-          {guideIndex >= 0 ? <div className={styles.guideScreen} aria-hidden="true"><strong>{labels.guide}</strong><span>{labels.channels}</span></div> : null}
+          {guideIndex >= 0 && !hasOverlay ? <div className={styles.guideScreen} aria-hidden="true"><strong>{labels.guide}</strong><span>{labels.channels}</span></div> : null}
+          {overlay}
           <div className={styles.desktop} data-panel={Boolean(panel)}>
             <div className={styles.headline}>
               <p className={styles.eyebrow}>{current.index === 0 ? introLabel ?? labels.status : chapter.label}</p>
