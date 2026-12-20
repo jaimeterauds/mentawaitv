@@ -74,7 +74,7 @@
 }
 
 .window { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 4px; background: #152f2b; }
-.window img { object-fit: cover; filter: brightness(calc(.67 + var(--stage-on) * .33)); }
+.window img { object-fit: cover; }
 .step h3 { margin: .64rem 0 .35rem; font-size: clamp(1.05rem, 2vw, 1.4rem); }
 .step p { margin: 0; color: #d4e0d8; font-size: .89rem; }
 .levels, .edit {

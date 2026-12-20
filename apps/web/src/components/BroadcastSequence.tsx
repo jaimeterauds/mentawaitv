@@ -3,6 +3,7 @@ import type { Locale } from "@/lib/i18n";
 import styles from "./BroadcastSequence.module.css";
 
 const setImage = "/images/story/listening-room.webp";
+const setSizes = "(max-width: 1023px) 43vw, 340px";
 const copy = {
   en: {
     flow: "How the pilot would bring a live set to the screen",
@@ -20,10 +21,10 @@ const copy = {
   },
 };
 
-export function BroadcastSequence({ locale }: { locale: Locale }) {
+export function BroadcastSequence({ locale, active }: { locale: Locale; active: boolean }) {
   const labels = copy[locale];
   return (
-    <figure className={styles.sequence} data-broadcast-sequence>
+    <figure className={styles.sequence} data-broadcast-sequence aria-hidden={!active}>
       <figcaption className={styles.sr}>{labels.flow}</figcaption>
       <div className={styles.deck} aria-hidden="true">
         <div className={styles.cable}>
@@ -33,7 +34,7 @@ export function BroadcastSequence({ locale }: { locale: Locale }) {
         <div className={styles.camera} data-broadcast-camera>
           <div className={styles.housing} />
           <div className={styles.viewfinder} data-broadcast-viewfinder>
-            <Image src={setImage} alt="" fill sizes="(max-width: 1023px) 45vw, 28vw" className={styles.picture} />
+            <Image src={setImage} alt="" fill loading="eager" sizes={setSizes} className={styles.picture} />
             <div className={styles.frame} />
             <div className={styles.recording} />
           </div>
@@ -43,7 +44,7 @@ export function BroadcastSequence({ locale }: { locale: Locale }) {
         <div className={styles.receiver}>
           <div className={styles.screen}>
             <div className={styles.feed} data-broadcast-feed>
-              <Image src={setImage} alt="" fill sizes="(max-width: 1023px) 38vw, 24vw" className={styles.picture} />
+              <Image src={setImage} alt="" fill loading="eager" sizes={setSizes} className={styles.picture} />
             </div>
           </div>
           <div className={styles.receivingLabels}>

@@ -1,16 +1,17 @@
 .sequence {
-  --enter: clamp(0, (var(--shot-progress) - .015) * 10, 1);
-  --capture: clamp(0, (var(--shot-progress) - .1) * 4.35, 1);
-  --send: clamp(0, (var(--shot-progress) - .34) * 2.95, 1);
-  --receive: clamp(0, (var(--shot-progress) - .68) * 8, 1);
-  --replay: clamp(0, (var(--shot-progress) - .84) * 8, 1);
+  --entry-progress: clamp(0, (var(--arrival-progress) - .02) * 7, 1);
+  --enter: calc(var(--entry-progress) * var(--entry-progress) * (3 - 2 * var(--entry-progress)));
+  --capture: clamp(0, (var(--arrival-progress) - .1) * 4.35, 1);
+  --send: clamp(0, (var(--arrival-progress) - .34) * 2.95, 1);
+  --receive: clamp(0, (var(--arrival-progress) - .68) * 8, 1);
+  --replay: clamp(0, (var(--arrival-progress) - .84) * 8, 1);
   --ink: #e5eae1;
   --hot: #ffa17e;
   position: absolute;
   inset: 0 0 0;
   margin: 0;
   pointer-events: none;
-  opacity: var(--enter);
+  opacity: calc(var(--enter) * (1 - var(--arrival-exit)));
   background: linear-gradient(180deg, #071816e8 0%, #071816fc 70%, #07181600 100%);
 }
 
@@ -26,6 +27,7 @@
   color: var(--ink);
   font-size: clamp(.78rem, 1.35vw, 1rem);
   line-height: 1.2;
+  transform: translateY(calc(12px * (1 - var(--enter)) - 16px * var(--arrival-exit)));
 }
 
 .camera, .receiver {
@@ -156,8 +158,7 @@
 
 .feed img {
   opacity: var(--receive);
-  clip-path: inset(calc((1 - var(--receive)) * 49%) 0);
-  transform: scale(calc(1.15 - var(--receive) * .15));
+  transform: scale(calc(1.055 - var(--receive) * .055));
 }
 
 .venue, .capture, .receivingLabels {

@@ -14,12 +14,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .coverMotion .art {
     transform: translate3d(
-      calc(-11% * var(--cover-progress, 0)),
-      calc(6% * var(--cover-progress, 0)), 0
-    ) scale(calc(1.10 + .19 * var(--cover-progress, 0)));
-  }
-  .coverMotion {
-    clip-path: inset(0 calc(6% * var(--cover-progress, 0)) 0 0);
+      calc(-5% * var(--cover-progress, 0)),
+      calc(3% * var(--cover-progress, 0)), 0
+    ) scale(calc(1.08 + .07 * var(--cover-progress, 0)));
   }
 }
 .cover::after {
@@ -74,17 +71,15 @@
     .collaborationCards .cardPicture .art {
       animation: programme-arrival linear both;
       animation-timeline: --programme-card;
-      animation-range: entry 0% cover 37%;
+      animation-range: entry 0% cover 65%;
     }
-    .collaborationCards .shelfCard:nth-child(even) { --programme-arrival-x: 10%; }
+    .collaborationCards .shelfCard:nth-child(even) { --programme-arrival-x: 4%; }
     @keyframes programme-arrival {
       from {
-        transform: translate3d(var(--programme-arrival-x, -10%), 9%, 0) scale(1.24);
-        clip-path: inset(17% 0 0);
+        transform: translate3d(var(--programme-arrival-x, -4%), 4%, 0) scale(1.13);
       }
       to {
         transform: translate3d(0, 0, 0) scale(1);
-        clip-path: inset(0);
       }
     }
   }
