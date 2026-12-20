@@ -91,8 +91,8 @@ export const programmeCovers: Readonly<Partial<Record<string, EditorialArt>>> = 
 };
 
 export const programmeCollaborationCovers: Readonly<Partial<Record<string, EditorialArt>>> = {
-  "/live-events": art.L02,
-  "/creators": art.M02,
+  "/live-events": art.L01,
+  "/creators": art.M01,
 };
 
 export const strandArt: Readonly<Partial<Record<string, readonly [EditorialArt, EditorialArt]>>> = {

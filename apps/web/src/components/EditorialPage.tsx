@@ -38,7 +38,7 @@ export function EditorialPage({ page, site, locale, strands }: Props) {
 
   return (
     <>
-      <EditorialCover art={cover} locale={locale} title={hero.title} eyebrow={hero.eyebrow} body={hero.body}>
+      <EditorialCover art={cover} locale={locale} title={hero.title} eyebrow={hero.eyebrow} body={hero.body} parallax={slug === "programming"}>
         {hasPerformanceSection ? (
           <div className={styles.coverActions}>
             <a className="button" href="#performance-and-learning">

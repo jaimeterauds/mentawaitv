@@ -10,6 +10,15 @@
 }
 .art { object-fit: cover; object-position: var(--art-focus, center); }
 .cover > .art { z-index: -2; }
+.coverMotion { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .coverMotion .art {
+    transform: translate3d(
+      calc(-5% * var(--cover-progress, 0)),
+      calc(3% * var(--cover-progress, 0)), 0
+    ) scale(calc(1.08 + .07 * var(--cover-progress, 0)));
+  }
+}
 .cover::after {
   position: absolute;
   inset: 0;
@@ -56,6 +65,25 @@
 .shelf { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.15rem; }
 .collaborationCards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.15rem; }
 .collaborationCards .cardCopy { padding: 1.15rem clamp(1rem,3vw,1.6rem) 1.4rem; }
+@supports (view-timeline-name: --programme-card) {
+  @media (prefers-reduced-motion: no-preference) {
+    .collaborationCards .shelfCard { view-timeline-name: --programme-card; }
+    .collaborationCards .cardPicture .art {
+      animation: programme-arrival linear both;
+      animation-timeline: --programme-card;
+      animation-range: entry 0% cover 65%;
+    }
+    .collaborationCards .shelfCard:nth-child(even) { --programme-arrival-x: 4%; }
+    @keyframes programme-arrival {
+      from {
+        transform: translate3d(var(--programme-arrival-x, -4%), 4%, 0) scale(1.13);
+      }
+      to {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+  }
+}
 .shelfCard {
   display: grid;
   align-content: start;
@@ -69,7 +97,7 @@
 }
 .shelfCard:hover { border-color: var(--signal); }
 .shelfCard[data-featured="true"] { grid-column: span 2; }
-.cardPicture { position: relative; aspect-ratio: 16/9; min-height: 170px; background: #142a25; }
+.cardPicture { position: relative; aspect-ratio: 16/9; min-height: 170px; overflow: hidden; background: #142a25; }
 .shelfCard[data-featured="true"] .cardPicture { aspect-ratio: 23/9; }
 .cardPicture .imageStatus { top: .48rem; right: .5rem; font-size: .68rem; }
 .cardCopy { padding: .88rem clamp(.9rem,2vw,1.35rem) 1.1rem; }
@@ -87,6 +115,7 @@
   .heading { padding: clamp(13rem,52vw,21rem) 1.1rem 2.55rem; }
   .heading h1 { font-size: clamp(3rem,10.5vw,5.25rem); }
   .cover { min-height: 28rem; }
+  .coverMotion { bottom: auto; height: clamp(16rem,54vw,23rem); }
   .cover > .art { max-height: clamp(16rem,54vw,23rem); }
   .cover::after { height: clamp(16rem,54vw,23rem); background: linear-gradient(0deg,#112421,#11242121 64%); }
   .band[data-paired="true"] { grid-template-columns: 1fr; }
