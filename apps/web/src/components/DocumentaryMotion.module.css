@@ -1,0 +1,74 @@
+.filmstrip {
+  --cursor: clamp(0, var(--story-position), var(--film-frames) - 1);
+  position: absolute;
+  inset: clamp(3.3rem, 9vh, 6rem) 0 auto;
+  width: min(77%, 43rem);
+  margin-inline: auto;
+  color: #f6e8d7;
+  background: #081c1bdf;
+  border-radius: .42rem;
+  font-size: clamp(.72rem, 1.27vw, .97rem);
+  line-height: 1.13;
+  pointer-events: none;
+}
+
+.reelLabel { padding: .48rem; color: #ffd0ac; font-size: .83em; text-align: center; }
+.gate { position: relative; overflow: hidden; padding: .35rem 0 .3rem; }
+.film {
+  position: relative;
+  left: calc(100% / 3);
+  display: grid;
+  grid-template-columns: repeat(var(--film-frames), minmax(0, 1fr));
+  width: calc(100% * var(--film-frames) / 3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  transform: translate3d(calc(-100% * var(--cursor) / var(--film-frames)), 0, 0);
+}
+.film li { display: grid; gap: .38rem; align-content: start; padding: .18rem .45rem; text-align: center; }
+.frame { position: relative; aspect-ratio: 1.95; overflow: hidden; border: 1px solid #b6d5c09e; border-radius: 3px; background: #132626; }
+.frame img { object-fit: cover; }
+.focus {
+  position: absolute;
+  inset: 0 0 .05rem;
+  background: linear-gradient(90deg, #071611cc, transparent 37% 63%, #071611cc);
+}
+.focus::after {
+  position: absolute;
+  inset: .02rem calc(100% / 3) .02rem;
+  border: 1px solid #ffb08fcc;
+  border-radius: .3rem;
+  box-shadow: 0 0 1rem #241e15a3;
+  content: "";
+}
+
+.parkScale {
+  position: relative;
+  display: flex;
+  height: .72rem;
+  margin: .9rem 0 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #5d766d64;
+}
+.parkNow { width: var(--park-covered); background: #a9cfb9; }
+.parkExtension {
+  width: var(--park-extension);
+  border-right: 2px solid #ffe0c8;
+  background: repeating-linear-gradient(120deg, #ffaf8899 0 5px, #d3876d49 5px 10px);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parkScale { view-timeline-name: --park-view; }
+    .parkExtension { animation: trace-park-goal linear both; animation-timeline: --park-view; animation-range: entry 8% cover 38%; }
+    @keyframes trace-park-goal { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}
+
+@media (max-width: 1023px) {
+  .filmstrip { width: 94%; inset-block-start: 2.35rem; }
+  .film li { padding-inline: .25rem; }
+}
+@media (max-width: 1023px) and (max-height: 570px) { .filmstrip { display: none; } }

@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { exampleDeduction, guideChannels, pilotCopy, revenueShares, schedule, stationPrice, venues } from "@/lib/pilot";
+import { exampleDeduction, featuredSet, guideChannels, pilotCopy, revenueShares, schedule, stationPrice, venues } from "@/lib/pilot";
 import { chapters, type Phase, type ViewMode } from "@/lib/prototype-story";
 import { localisedPath, type Locale } from "@/lib/i18n";
 import { ScrollJourney } from "./ScrollJourney";
+import { PilotStoryFlow } from "./PilotStoryFlow";
 import styles from "./ScrollJourney.module.css";
 
 const choiceKey = "mentawaitv-pilot-viewing-choice";
 const venueKey = "mentawaitv-pilot-venue";
-const featuredSet = schedule[2];
 type Venue = (typeof venues)[number];
 type GuideChannel = (typeof guideChannels)[number];
 
@@ -212,7 +212,11 @@ export function Pilot({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <ScrollJourney kind="pilot" locale={locale} title={copy.title} chapters={chapters.pilot[locale]} anchors={{ "venue-station": venues }} renderPanel={panel} />
+      <ScrollJourney
+        kind="pilot" locale={locale} title={copy.title} introLabel={copy.eyebrow} chapters={chapters.pilot[locale]}
+        anchors={{ "venue-station": venues }} overlay={<PilotStoryFlow locale={locale} net={net} rupiah={rupiah} />}
+        renderPanel={panel}
+      />
       <section className="section" id="pilot-checklist">
         <p className="eyebrow">{ui.programme}</p>
         <h2>{copy.proofTitle}</h2>

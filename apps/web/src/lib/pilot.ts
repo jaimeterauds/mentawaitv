@@ -19,6 +19,7 @@ export const schedule = [
 ] as const;
 
 export const guideChannels = ["music", "transport", "food", "activities"] as const;
+export const featuredSet = schedule[2];
 
 export const pilotCopy = {
   en: {

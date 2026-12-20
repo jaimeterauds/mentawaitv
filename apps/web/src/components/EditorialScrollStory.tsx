@@ -5,6 +5,7 @@ import { editorialChapters, type EditorialStoryKind } from "@/lib/editorial-stor
 import { localisedPath, type Locale } from "@/lib/i18n";
 import type { Phase } from "@/lib/prototype-story";
 import { ScrollJourney } from "./ScrollJourney";
+import { DocumentaryFilmstrip } from "./DocumentaryFilmstrip";
 import styles from "./ScrollJourney.module.css";
 
 const copy = {
@@ -45,6 +46,7 @@ export function EditorialScrollStory({ kind, locale, title }: {
 }) {
   const ui = copy[locale];
   const url = (path: string) => localisedPath(locale, path);
+  const chapters = editorialChapters(kind, locale);
 
   function panel(index: number, phase: Phase) {
     if (phase === 0) return null;
@@ -103,7 +105,8 @@ export function EditorialScrollStory({ kind, locale, title }: {
       locale={locale}
       title={title}
       introLabel={kind === "making" ? ui.documentary : title}
-      chapters={editorialChapters(kind, locale)}
+      chapters={chapters}
+      overlay={kind === "making" ? <DocumentaryFilmstrip chapters={chapters} locale={locale} /> : undefined}
       renderPanel={panel}
     />
   );
