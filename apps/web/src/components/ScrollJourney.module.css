@@ -266,6 +266,7 @@
 
 @media (max-width: 1023px) and (min-height: 571px) and (max-height: 700px) {
   .journey:is([data-journey="home"], [data-journey="pilot"], [data-journey="making"]) { --pin-height: 50svh; }
+  .stage[data-story-overlay] .mobileTitle { max-width: 100%; }
 }
 
 @media (max-width:1023px) and (max-height:570px) {
