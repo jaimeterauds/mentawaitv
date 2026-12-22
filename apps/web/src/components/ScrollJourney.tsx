@@ -10,10 +10,10 @@ import { chapterSpan, clamp, connectJourneyFrames, ease, frameCues, stops } from
 import styles from "./ScrollJourney.module.css";
 
 type Props = {
-  kind: "home" | "pilot" | "live-events" | "studios" | "creators" | "making" | "vision" | "cultural-protocols" | "roadmap" | "partners";
+  kind: "home" | "pilot" | "live-events" | "studios" | "creators" | "making" | "vision" | "cultural-protocols" | "roadmap" | "partners" | "programme";
   locale: Locale;
   title: string;
-  introLabel?: string;
+  introLabel?: ReactNode;
   chapters: Chapter[];
   anchors?: Record<string, readonly string[]>;
   overlay?: ReactNode;
