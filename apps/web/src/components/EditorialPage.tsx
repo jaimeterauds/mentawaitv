@@ -5,6 +5,7 @@ import type { Page, Site, Strand } from "@/lib/content";
 import { localisedPath, type Locale } from "@/lib/i18n";
 import { Blocks } from "./Blocks";
 import { EditorialScrollStory } from "./EditorialScrollStory";
+import { InstitutionalStory, isInstitutionalStory } from "./InstitutionalStory";
 import { EditorialBand, EditorialCover, ProgrammeCollaboration, ProgrammeShelf } from "./EditorialVisuals";
 import styles from "./EditorialVisuals.module.css";
 
@@ -27,6 +28,16 @@ export function EditorialPage({ page, site, locale, strands }: Props) {
 
   const artwork = pageArt[slug];
   if (!artwork || !hero || hero.media) return <Blocks blocks={blocks} {...context} />;
+  if (isInstitutionalStory(slug) && !hero.ctaHref) {
+    return (
+      <>
+        <InstitutionalStory kind={slug} title={title} locale={locale} hero={hero} blocks={content} />
+        <div id="story-details" style={{ scrollMarginTop: "var(--tv-header-height)" }}>
+          <Blocks blocks={content} {...context} />
+        </div>
+      </>
+    );
+  }
   const [cover, ...supporting] = artwork;
   const illustrationAfter = slug === "roadmap" ? "timeline" : slug === "partners" ? "cards" : "intro";
   const anchor = Math.max(0, content.findIndex(block => block.type === illustrationAfter));

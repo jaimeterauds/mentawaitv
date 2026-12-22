@@ -10,7 +10,7 @@ import { chapterSpan, clamp, connectJourneyFrames, ease, frameCues, stops } from
 import styles from "./ScrollJourney.module.css";
 
 type Props = {
-  kind: "home" | "pilot" | "live-events" | "studios" | "creators" | "making";
+  kind: "home" | "pilot" | "live-events" | "studios" | "creators" | "making" | "vision" | "cultural-protocols" | "roadmap" | "partners";
   locale: Locale;
   title: string;
   introLabel?: string;
