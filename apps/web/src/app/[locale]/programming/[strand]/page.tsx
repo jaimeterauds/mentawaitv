@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Blocks } from "@/components/Blocks";
 import { EditorialCover, EditorialFigure } from "@/components/EditorialVisuals";
 import { MakingDocumentary } from "@/components/MakingDocumentary";
+import { ProgrammeStory } from "@/components/ProgrammeStory";
 import { getSite, getStrand, getStrands, strandSlugs } from "@/lib/content";
 import { strandArt } from "@/lib/editorial-art";
 import { isLocale, localisedPath, locales } from "@/lib/i18n";
@@ -33,9 +34,12 @@ export default async function StrandPage({ params }: Props) {
   const site = getSite(locale);
   const images = strandArt[strand];
   const eyebrow = <><Link href={localisedPath(locale, "programming")}>{site.ui.programming}</Link> / {item.status}</>;
+  const hasStory = strand === "indigenous-stories" || strand === "surf" || strand === "food" || strand === "conservation" || strand === "performing-arts-music";
   return (
     <>
-      {images ? (
+      {hasStory ? (
+        <ProgrammeStory slug={strand} title={item.title} tagline={item.tagline} eyebrow={eyebrow} locale={locale} />
+      ) : images ? (
         <EditorialCover art={images[0]} locale={locale} title={item.title} body={item.tagline} eyebrow={eyebrow} />
       ) : (
         <section className="hero hero--compact">
@@ -47,12 +51,13 @@ export default async function StrandPage({ params }: Props) {
           </div>
         </section>
       )}
-      <section className="section split">
+      <section className="section split" id={hasStory ? "story-details" : undefined} style={hasStory ? { scrollMarginTop: "var(--tv-header-height)" } : undefined}>
         <div className="prose">
           {item.description.split(/\n\n+/).map((para, i) => (
             <p key={i}>{para}</p>
           ))}
-          {images ? <EditorialFigure art={images[1]} locale={locale} sizes="(max-width: 760px) 100vw, 52vw" /> : null}
+          {images && !hasStory ? <EditorialFigure art={images[1]} locale={locale} sizes="(max-width: 760px) 100vw, 52vw" /> : null}
+          {hasStory ? <Link className="text-link" href={localisedPath(locale, "programming")}>{site.ui.programming} ↗</Link> : null}
         </div>
         <aside className="facts">
           <p className="facts__heading">{site.ui.plannedFormats}</p>
