@@ -33,9 +33,6 @@ const stories = {
 };
 
 type Kind = keyof typeof stories;
-export function isInstitutionalStory(slug: string): slug is Kind {
-  return Object.prototype.hasOwnProperty.call(stories, slug);
-}
 
 type Detail = { title: string; body?: string };
 

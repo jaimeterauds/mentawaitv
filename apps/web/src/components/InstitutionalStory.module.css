@@ -33,7 +33,7 @@
 .lanes span { padding: .28rem; border-bottom: 2px solid var(--accent); transform: translateY(calc((1 - var(--in)) * 6px)); }
 .lanes span:first-child { opacity: calc(1 - .55 * var(--end)); }
 .lanes span:last-child { opacity: calc(.38 + .62 * var(--end)); }
-[data-institutional-flow="roadmap"] li { background: #b5daa014; }
+.track[data-institutional-flow="roadmap"] li { background: #b5daa014; }
 [data-institutional-flow="cultural-protocols"] .annotation {
   opacity: calc(.35 + .65 * var(--end));
   transform: translateY(calc((1 - var(--end)) * 5px));

@@ -5,7 +5,7 @@ import type { Page, Site, Strand } from "@/lib/content";
 import { localisedPath, type Locale } from "@/lib/i18n";
 import { Blocks } from "./Blocks";
 import { EditorialScrollStory } from "./EditorialScrollStory";
-import { InstitutionalStory, isInstitutionalStory } from "./InstitutionalStory";
+import { InstitutionalStory } from "./InstitutionalStory";
 import { EditorialBand, EditorialCover, ProgrammeCollaboration, ProgrammeShelf } from "./EditorialVisuals";
 import styles from "./EditorialVisuals.module.css";
 
@@ -28,7 +28,7 @@ export function EditorialPage({ page, site, locale, strands }: Props) {
 
   const artwork = pageArt[slug];
   if (!artwork || !hero || hero.media) return <Blocks blocks={blocks} {...context} />;
-  if (isInstitutionalStory(slug) && !hero.ctaHref) {
+  if ((slug === "vision" || slug === "cultural-protocols" || slug === "roadmap" || slug === "partners") && !hero.ctaHref) {
     return (
       <>
         <InstitutionalStory kind={slug} title={title} locale={locale} hero={hero} blocks={content} />
