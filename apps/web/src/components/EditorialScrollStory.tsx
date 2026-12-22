@@ -6,6 +6,7 @@ import { localisedPath, type Locale } from "@/lib/i18n";
 import type { Phase } from "@/lib/prototype-story";
 import { ScrollJourney } from "./ScrollJourney";
 import { DocumentaryFilmstrip } from "./DocumentaryFilmstrip";
+import { EditorialProductionFlow } from "./EditorialProductionFlow";
 import styles from "./ScrollJourney.module.css";
 
 const copy = {
@@ -48,7 +49,7 @@ export function EditorialScrollStory({ kind, locale, title }: {
   const url = (path: string) => localisedPath(locale, path);
   const chapters = editorialChapters(kind, locale);
 
-  function panel(index: number, phase: Phase) {
+  function panel(index: number, phase: Phase, compact: boolean) {
     if (phase === 0) return null;
     if (kind === "live-events") {
       return (
@@ -80,15 +81,21 @@ export function EditorialScrollStory({ kind, locale, title }: {
     const studio = kind === "studios";
     const items = studio ? ui.signals : ui.makerSteps;
     const active = phase === 3 && index < items.length - 1 ? index + 1 : index;
+    const showLink = phase === 3 && index >= 2;
+    if (!compact && !showLink) return null;
     return (
       <div className={styles.box}>
-        <p className={styles.tag}>{studio ? ui.signal : ui.creatorPath}</p>
-        <ol className={styles.path} aria-label={studio ? ui.signal : ui.creatorPath}>
-          {items.map((item, itemIndex) =>
-            <li key={item} aria-current={active === itemIndex ? "step" : undefined}>{item}</li>
-          )}
-        </ol>
-        {phase === 3 && index >= 2 ? (
+        {compact ? (
+          <>
+            <p className={styles.tag}>{studio ? ui.signal : ui.creatorPath}</p>
+            <ol className={styles.path} aria-label={studio ? ui.signal : ui.creatorPath}>
+              {items.map((item, itemIndex) =>
+                <li key={item} aria-current={active === itemIndex ? "step" : undefined}>{item}</li>
+              )}
+            </ol>
+          </>
+        ) : null}
+        {showLink ? (
           <div className={styles.actions}>
             <Link className={styles.quietLink} href={url(studio ? "pilot" : index === 2 ? "cultural-protocols" : "partners")}>
               {studio ? ui.pilot : index === 2 ? ui.protocols : ui.connect} ↗
@@ -106,7 +113,7 @@ export function EditorialScrollStory({ kind, locale, title }: {
       title={title}
       introLabel={kind === "making" ? ui.documentary : title}
       chapters={chapters}
-      overlay={kind === "making" ? <DocumentaryFilmstrip chapters={chapters} locale={locale} /> : undefined}
+      overlay={kind === "making" ? <DocumentaryFilmstrip chapters={chapters} locale={locale} /> : <EditorialProductionFlow kind={kind} locale={locale} />}
       renderPanel={panel}
     />
   );

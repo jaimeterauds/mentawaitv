@@ -35,7 +35,7 @@ const beats: Record<EditorialStoryKind, Beat[]> = {
         "Kru memeriksa suara ruangan dan rekaman terpisah. Dalam uji coba, perekaman di lokasi membantu tim meninjau dan menerbitkan pertunjukan dengan persetujuan artis."]
     },
     {
-      id: "through-the-camera", pace: [96, 75], shots: [stage, stage, { ...stage, inset: replay }, replay],
+      id: "through-the-camera", pace: [96, 75], shots: [stage, stage, stage, replay],
       en: ["The live set", ["The room goes quiet.", "The first note carries.", "The set reaches another screen.", "The night can be shared."],
         "In the pilot example the island channel would carry the featured opening. The participating venue’s station would offer its full streams and agreed replays."],
       idCopy: ["Siaran langsung", ["Ruangan mulai hening.", "Nada pertama terdengar.", "Pertunjukan sampai ke layar lain.", "Malam ini bisa dibagikan."],
@@ -58,7 +58,7 @@ const beats: Record<EditorialStoryKind, Beat[]> = {
         "Studio yang direncanakan menghubungkan tempat pertunjukan dengan kanal. Ikuti perjalanan sebuah pertunjukan dari sumber suara hingga sampai ke penonton."]
     },
     {
-      id: "capture", pace: [90, 71], shots: [feed, feed, { ...feed, inset: desk }, editor],
+      id: "capture", pace: [90, 71], shots: [feed, feed, feed, editor],
       en: ["Capture and mix", ["Capture both sound and picture.", "Frame the room from two positions.", "Keep a local recording.", "Send the stream from the venue."],
         "A shared producer would coordinate cameras, a dedicated audio mix and a local backup for the pilot. That recording gives the team a way to recover an agreed replay."],
       idCopy: ["Perekaman", ["Rekam suara dan gambar.", "Ambil gambar dari dua posisi.", "Simpan rekaman di lokasi.", "Kirim siaran dari tempat acara."],
@@ -95,7 +95,7 @@ const beats: Record<EditorialStoryKind, Beat[]> = {
         "Pendampingan berfokus pada praktik, mulai dari suara dan kamera hingga penyuntingan dan kerja yang bertanggung jawab bersama kontributor."]
     },
     {
-      id: "make-the-work", pace: [91, 71], shots: [mentor, mentor, { ...mentor, inset: maker }, screening],
+      id: "make-the-work", pace: [91, 71], shots: [mentor, mentor, maker, screening],
       en: ["Make the work", ["Work with your contributors.", "Agree what can be recorded.", "Make the film, performance or programme.", "Bring a version back for review."],
         "A creator needs a clear brief, time with collaborators and permission for the material they use. The process keeps contributors and credit visible."],
       idCopy: ["Berkarya", ["Bekerja bersama kontributor.", "Sepakati apa yang boleh direkam.", "Buat film, pertunjukan, atau programnya.", "Bawa kembali hasilnya untuk ditinjau."],
